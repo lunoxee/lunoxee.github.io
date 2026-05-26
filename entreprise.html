@@ -39,7 +39,6 @@
             color: #ffffff;
         }
 
-        .music-theme-toggle,
         .language-toggle {
             position: fixed;
             top: 18px;
@@ -57,34 +56,18 @@
             transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
         }
 
-        .music-theme-toggle {
-            left: 18px;
-            width: 48px;
-            border-radius: 50%;
-            font-size: 1.7rem;
-            line-height: 1;
-        }
-
         .language-toggle {
-            left: 78px;
+            left: 18px;
             width: 52px;
             border-radius: 24px;
             font-size: 0.86rem;
             font-weight: 700;
         }
 
-        .music-theme-toggle:hover,
         .language-toggle:hover {
             transform: scale(1.06);
             border-color: rgba(255, 255, 255, 0.8);
             background: rgba(10, 10, 10, 0.78);
-        }
-
-        body.music-theme .music-theme-toggle {
-            background: rgba(17, 22, 34, 0.86);
-            border-color: rgba(210, 220, 255, 0.72);
-            color: #dfe7ff;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24), 0 0 18px rgba(210, 220, 255, 0.2);
         }
 
         body.music-theme .language-toggle {
@@ -208,7 +191,6 @@
     </style>
 </head>
 <body>
-    <button class="music-theme-toggle" type="button" aria-label="Activer le theme musique" title="Theme musique">♪</button>
     <button class="language-toggle" type="button" aria-label="Changer la langue" title="Changer la langue">FR</button>
     <div class="moon-top"></div>
     <div class="moon-bottom"></div>
@@ -224,8 +206,6 @@
     </main>
 
     <script>
-        const savedTheme = localStorage.getItem('portfolio-theme');
-        const themeButton = document.querySelector('.music-theme-toggle');
         const languageButton = document.querySelector('.language-toggle');
         const translations = {
             fr: {
@@ -264,22 +244,6 @@
         languageButton?.addEventListener('click', () => {
             const currentLanguage = localStorage.getItem('portfolio-language') || 'fr';
             applyLanguage(currentLanguage === 'fr' ? 'en' : 'fr');
-        });
-
-        if (savedTheme !== 'moon') {
-            document.body.classList.add('music-theme');
-            themeButton?.setAttribute('aria-label', 'Desactiver le theme musique');
-            if (themeButton) themeButton.textContent = '☾';
-        } else if (themeButton) {
-            themeButton.textContent = '♪';
-        }
-
-        themeButton?.addEventListener('click', () => {
-            document.body.classList.toggle('music-theme');
-            const musicEnabled = document.body.classList.contains('music-theme');
-            localStorage.setItem('portfolio-theme', musicEnabled ? 'music' : 'moon');
-            themeButton.setAttribute('aria-label', musicEnabled ? 'Desactiver le theme musique' : 'Activer le theme musique');
-            themeButton.textContent = musicEnabled ? '☾' : '♪';
         });
 
         window.addEventListener('scroll', () => {
