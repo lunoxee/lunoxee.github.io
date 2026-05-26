@@ -1,38 +1,42 @@
 @echo off
-cd /d "c:\Users\gilma\Desktop\portfolio.github.io-main\portfolio.github.io-main"
+cd /d "%~dp0"
+
+set "GIT_PATH=C:\Program Files\Git\bin\git.exe"
 
 echo Verification de Git...
-"C:\Program Files\Git\bin\git.exe" --version
+"%GIT_PATH%" --version || (
+    echo Git n'est pas trouve a %GIT_PATH%.
+    echo Installez Git ou ajoutez-le au PATH, puis relancez ce script.
+    pause
+    exit /b 1
+)
 
 echo.
-echo Configuration de Git...
-"C:\Program Files\Git\bin\git.exe" config --global user.name "Mathis Gil"
-REM Ne pas configurer d'adresse email publique ici (supprimée pour confidentialité)
+echo Preparation du depot local...
+"%GIT_PATH%" init
+"%GIT_PATH%" branch -M main
 
 echo.
-echo Initialisation du depot Git...
-"C:\Program Files\Git\bin\git.exe" init
+echo Ajout du fichier entreprise.html...
+"%GIT_PATH%" add entreprise.html
 
 echo.
-echo Ajout de tous les fichiers...
-"C:\Program Files\Git\bin\git.exe" add .
+echo Creation du commit...
+"%GIT_PATH%" commit -m "Ajout du résumé ATSI sur la page entreprise" || echo Aucun changement a committer.
 
 echo.
-echo Creation du commit initial...
-"C:\Program Files\Git\bin\git.exe" commit -m "Modernisation du portfolio: ajout des lunes PNG, animations et glassmorphism"
-
-echo.
-echo Configuration de la branche principale...
-"C:\Program Files\Git\bin\git.exe" branch -M main
-
-echo.
-echo Ajout de la telecommande (remote) GitHub...
-"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/lunoxee/portfolio.github.io.git
+echo Configuration du remote GitHub...
+"%GIT_PATH%" remote get-url origin >nul 2>&1
+if %errorlevel% equ 0 (
+    "%GIT_PATH%" remote set-url origin https://github.com/lunoxee/lunoxee.github.io.git
+) else (
+    "%GIT_PATH%" remote add origin https://github.com/lunoxee/lunoxee.github.io.git
+)
 
 echo.
 echo Push vers GitHub...
-"C:\Program Files\Git\bin\git.exe" push -u origin main
+"%GIT_PATH%" push -u origin main
 
 echo.
-echo Fait! Les fichiers ont ete envoyes sur GitHub.
+echo Fait! Si push a reussi, votre page entreprise est publiee.
 pause
