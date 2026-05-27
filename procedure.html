@@ -206,6 +206,46 @@
 
         .procedure-section {
             padding: clamp(24px, 4vw, 42px);
+            margin-bottom: 18px;
+        }
+
+        .procedure-section summary {
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .procedure-section summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .procedure-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .procedure-summary::after {
+            content: "+";
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .procedure-section[open] .procedure-summary::after {
+            content: "-";
+        }
+
+        .procedure-body {
+            margin-top: 24px;
         }
 
         .meta {
@@ -352,17 +392,24 @@
 
     <main class="container">
         <h1 data-i18n="procedure.title">Proc&eacute;dures</h1>
-        <p class="intro" data-i18n="procedure.intro">Retrouvez ici les proc&eacute;dures techniques utiles. Pour l'instant, une premi&egrave;re proc&eacute;dure est disponible : le d&eacute;ploiement d'une image avec FOG.</p>
+        <p class="intro" data-i18n="procedure.intro">Retrouvez ici les proc&eacute;dures techniques utiles. Les fiches restent repli&eacute;es pour garder la page claire, m&ecirc;me quand la liste s'agrandit.</p>
 
         <section class="procedure-list" aria-label="Liste des proc&eacute;dures">
             <a class="procedure-card" href="#fog-deployment">
                 <h2 data-i18n="procedure.fogCardTitle">Proc&eacute;dure de d&eacute;ploiement avec FOG</h2>
                 <p data-i18n="procedure.fogCardText">Ajouter une machine dans FOG, choisir une image, lancer une t&acirc;che de d&eacute;ploiement et d&eacute;marrer le poste en PXE.</p>
             </a>
+            <a class="procedure-card" href="#magicinfo-install">
+                <h2 data-i18n="procedure.magicCardTitle">Installation de MagicINFO</h2>
+                <p data-i18n="procedure.magicCardText">T&eacute;l&eacute;charger MagicINFO, installer PostgreSQL, puis lancer l'installation du serveur MagicINFO.</p>
+            </a>
         </section>
 
-        <article class="procedure-section" id="fog-deployment">
-            <h2 data-i18n="fog.title">Proc&eacute;dure pour d&eacute;ployer une image avec FOG</h2>
+        <details class="procedure-section" id="fog-deployment">
+            <summary class="procedure-summary">
+                <h2 data-i18n="fog.title">Proc&eacute;dure pour d&eacute;ployer une image avec FOG</h2>
+            </summary>
+            <div class="procedure-body">
             <div class="meta">
                 <span class="pill">Auteur : Mathis Gil</span>
                 <span class="pill">Date : 05/02/2026</span>
@@ -461,7 +508,91 @@
                     </div>
                 </section>
             </div>
-        </article>
+            </div>
+        </details>
+
+        <details class="procedure-section" id="magicinfo-install">
+            <summary class="procedure-summary">
+                <h2 data-i18n="magic.title">Installation de MagicINFO</h2>
+            </summary>
+            <div class="procedure-body">
+                <div class="meta">
+                    <span class="pill">Source : MagicINFO copie.docx</span>
+                    <span class="pill">Outil : MagicINFO V9</span>
+                    <span class="pill">Base de donn&eacute;es : PostgreSQL</span>
+                </div>
+
+                <div class="steps">
+                    <section class="step">
+                        <h3>1. T&eacute;l&eacute;charger MagicINFO</h3>
+                        <p>Ouvrez le lien suivant dans la barre d'adresse du navigateur : <strong>https://www.magicinfoservices.com/magicinfo-software-download</strong>.</p>
+                        <p>Une fois sur la page, descendez un peu et compl&eacute;tez le formulaire de t&eacute;l&eacute;chargement. Les informations sensibles de la capture ci-dessous ont &eacute;t&eacute; volontairement masqu&eacute;es.</p>
+                        <p><strong>Attention :</strong> le choix de licence est important. Il faut s&eacute;lectionner <strong>I want to use the 25 free Lite licences</strong>, puis cliquer sur <strong>Submit</strong> et sur <strong>Download</strong>.</p>
+                        <div class="media-grid">
+                            <figure>
+                                <img src="assets/procedure-magicinfo/image1.png" alt="Formulaire de t&eacute;l&eacute;chargement MagicINFO avec informations masqu&eacute;es">
+                                <figcaption>Formulaire MagicINFO, informations sensibles masqu&eacute;es.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="assets/procedure-magicinfo/image2.png" alt="Choix de licence gratuite MagicINFO Lite">
+                                <figcaption>Choix des 25 licences Lite gratuites.</figcaption>
+                            </figure>
+                            <figure class="wide">
+                                <img src="assets/procedure-magicinfo/image3.png" alt="Liste des t&eacute;l&eacute;chargements MagicINFO V9">
+                                <figcaption>Page de t&eacute;l&eacute;chargement MagicINFO V9.</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="step">
+                        <h3>2. Installer PostgreSQL</h3>
+                        <p>Sur la page de t&eacute;l&eacute;chargement, commencez par t&eacute;l&eacute;charger <strong>PostgreSQL</strong> en cliquant sur la fl&egrave;che correspondante.</p>
+                        <p>Une fois le fichier t&eacute;l&eacute;charg&eacute;, ouvrez l'explorateur de fichiers et double-cliquez sur l'installateur PostgreSQL. Cliquez sur <strong>Suivant</strong> jusqu'&agrave; la demande du mot de passe.</p>
+                        <p>Demandez le mot de passe &agrave; une personne qui le conna&icirc;t, laissez le port par d&eacute;faut, puis lancez l'installation. &Agrave; la fin, d&eacute;cochez la case affich&eacute;e avant de cliquer sur <strong>Terminer</strong>.</p>
+                        <div class="media-grid">
+                            <figure class="wide">
+                                <img src="assets/procedure-magicinfo/image4.png" alt="T&eacute;l&eacute;chargement PostgreSQL">
+                                <figcaption>T&eacute;l&eacute;chargement de PostgreSQL.</figcaption>
+                            </figure>
+                            <figure class="wide">
+                                <img src="assets/procedure-magicinfo/image5.png" alt="T&eacute;l&eacute;chargement MagicINFO V9 server">
+                                <figcaption>T&eacute;l&eacute;chargement de MagicINFO V9 server.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="assets/procedure-magicinfo/image6.png" alt="Fichier d'installation PostgreSQL">
+                                <figcaption>Fichier d'installation PostgreSQL.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="assets/procedure-magicinfo/image7.png" alt="Case &agrave; d&eacute;cocher &agrave; la fin de PostgreSQL">
+                                <figcaption>Case &agrave; d&eacute;cocher avant de terminer PostgreSQL.</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="step">
+                        <h3>3. Installer MagicINFO V9 Server</h3>
+                        <p>Retournez dans le dossier de t&eacute;l&eacute;chargement, extrayez l'archive MagicINFO, ouvrez le dossier d&eacute;zipp&eacute;, puis lancez le <strong>setup</strong>.</p>
+                        <p>Si Windows SmartScreen s'affiche, cliquez sur <strong>Informations compl&eacute;mentaires</strong>, puis sur <strong>Ex&eacute;cuter quand m&ecirc;me</strong>.</p>
+                        <p>Choisissez la langue <strong>fran&ccedil;ais</strong>, cliquez sur <strong>OK</strong>, puis confirmez avec <strong>Oui</strong>. Continuez avec <strong>Suivant</strong> jusqu'&agrave; la demande du mot de passe PostgreSQL, et renseignez le m&ecirc;me mot de passe que pendant l'installation de PostgreSQL.</p>
+                        <p>Apr&egrave;s avoir saisi le mot de passe, continuez sans modifier les options jusqu'&agrave; l'installation, puis poursuivez jusqu'&agrave; la fin.</p>
+                        <div class="media-grid">
+                            <figure>
+                                <img src="assets/procedure-magicinfo/image8.png" alt="Fichier setup MagicINFO">
+                                <figcaption>Lancement du setup MagicINFO.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="assets/procedure-magicinfo/image9.png" alt="Alerte Windows SmartScreen">
+                                <figcaption>Fen&ecirc;tre Windows SmartScreen.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="assets/procedure-magicinfo/image10.png" alt="Confirmation d'installation MagicINFO">
+                                <figcaption>Confirmation avant l'installation.</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </details>
     </main>
 
     <script>
@@ -476,10 +607,13 @@
                 'nav.company': 'Entreprise',
                 'nav.job': 'JOB',
                 'procedure.title': 'Proc&eacute;dures',
-                'procedure.intro': 'Retrouvez ici les proc&eacute;dures techniques utiles. Pour l&rsquo;instant, une premi&egrave;re proc&eacute;dure est disponible : le d&eacute;ploiement d&rsquo;une image avec FOG.',
+                'procedure.intro': 'Retrouvez ici les proc&eacute;dures techniques utiles. Les fiches restent repli&eacute;es pour garder la page claire, m&ecirc;me quand la liste s&rsquo;agrandit.',
                 'procedure.fogCardTitle': 'Proc&eacute;dure de d&eacute;ploiement avec FOG',
                 'procedure.fogCardText': 'Ajouter une machine dans FOG, choisir une image, lancer une t&acirc;che de d&eacute;ploiement et d&eacute;marrer le poste en PXE.',
-                'fog.title': 'Proc&eacute;dure pour d&eacute;ployer une image avec FOG'
+                'procedure.magicCardTitle': 'Installation de MagicINFO',
+                'procedure.magicCardText': 'T&eacute;l&eacute;charger MagicINFO, installer PostgreSQL, puis lancer l&rsquo;installation du serveur MagicINFO.',
+                'fog.title': 'Proc&eacute;dure pour d&eacute;ployer une image avec FOG',
+                'magic.title': 'Installation de MagicINFO'
             },
             en: {
                 title: 'Procedures | Mathis',
@@ -490,10 +624,13 @@
                 'nav.company': 'Company',
                 'nav.job': 'JOB',
                 'procedure.title': 'Procedures',
-                'procedure.intro': 'This page gathers useful technical procedures. For now, one procedure is available: deploying an image with FOG.',
+                'procedure.intro': 'This page gathers useful technical procedures. Procedure panels stay folded to keep the page easy to scan as the list grows.',
                 'procedure.fogCardTitle': 'FOG deployment procedure',
                 'procedure.fogCardText': 'Add a machine in FOG, choose an image, launch a deployment task and boot the workstation with PXE.',
-                'fog.title': 'Procedure for deploying an image with FOG'
+                'procedure.magicCardTitle': 'MagicINFO installation',
+                'procedure.magicCardText': 'Download MagicINFO, install PostgreSQL, then run the MagicINFO server installation.',
+                'fog.title': 'Procedure for deploying an image with FOG',
+                'magic.title': 'MagicINFO installation'
             }
         };
 
@@ -513,6 +650,20 @@
 
         const savedLanguage = localStorage.getItem('portfolio-language') || localStorage.getItem('portfolio-lang') || 'fr';
         applyLanguage(savedLanguage);
+
+        function openProcedureFromHash() {
+            const id = window.location.hash.slice(1);
+            if (!id) return;
+
+            const target = document.getElementById(id);
+            if (target?.tagName === 'DETAILS') {
+                target.open = true;
+                setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+            }
+        }
+
+        openProcedureFromHash();
+        window.addEventListener('hashchange', openProcedureFromHash);
 
         languageButton?.addEventListener('click', () => {
             const currentLanguage = localStorage.getItem('portfolio-language') || localStorage.getItem('portfolio-lang') || 'fr';
