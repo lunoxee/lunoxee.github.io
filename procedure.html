@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proc&eacute;dures | Mathis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #101527;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --text-main: #f3f7ff;
+            --text-sub: rgba(232, 239, 255, 0.82);
+            --border: rgba(255, 255, 255, 0.16);
+            --accent: #c9dcff;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background:
+                radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(1px 1px at 22% 48%, rgba(238, 238, 238, 0.9), transparent),
+                radial-gradient(1px 1px at 35% 70%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(1px 1px at 52% 13%, rgba(238, 238, 238, 0.85), transparent),
+                radial-gradient(1px 1px at 66% 38%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(1px 1px at 83% 74%, rgba(238, 238, 238, 0.85), transparent),
+                radial-gradient(2px 2px at 12% 86%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2px 2px at 44% 31%, rgba(238, 238, 238, 0.9), transparent),
+                radial-gradient(2px 2px at 76% 18%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(circle at 18% 12%, rgba(116, 158, 255, 0.19), transparent 30%),
+                radial-gradient(circle at 82% 78%, rgba(210, 190, 255, 0.15), transparent 34%),
+                linear-gradient(135deg, #060914 0%, #17233f 52%, #0b1022 100%);
+            background-size: 520px 520px, 590px 590px, 660px 660px, 730px 730px, 800px 800px,
+                             870px 870px, 760px 760px, 840px 840px, 920px 920px, auto, auto, auto;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        .language-toggle {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            width: 52px;
+            height: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 24px;
+            background: rgba(20, 20, 20, 0.62);
+            color: white;
+            cursor: pointer;
+            z-index: 1002;
+            display: grid;
+            place-items: center;
+            font-size: 0.86rem;
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .site-nav {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            width: min(920px, calc(100% - 108px));
+            display: flex;
+            justify-content: center;
+            gap: clamp(8px, 2vw, 22px);
+            flex-wrap: wrap;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: rgba(20, 20, 20, 0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            transform: translateX(-50%);
+            z-index: 1001;
+        }
+
+        .site-nav a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            white-space: nowrap;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 4px;
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .site-nav a:hover,
+        .site-nav a[aria-current="page"] {
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.62);
+        }
+
+        .moon-top,
+        .moon-bottom {
+            position: fixed;
+            pointer-events: none;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.66;
+            z-index: 0;
+            filter: drop-shadow(0 0 34px rgba(210, 220, 255, 0.28));
+        }
+
+        .moon-top {
+            top: 28px;
+            right: 28px;
+            width: 145px;
+            height: 145px;
+            background-image: url("Lune 1 transparent.png");
+        }
+
+        .moon-bottom {
+            left: 22px;
+            bottom: 18px;
+            width: 190px;
+            height: 190px;
+            background-image: url("Lune 2 transparent.png");
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: min(1120px, calc(100% - 32px));
+            margin: 112px auto 72px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Cinzel Decorative', serif;
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            line-height: 0.96;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-size: clamp(1.55rem, 3vw, 2.25rem);
+            margin-bottom: 12px;
+        }
+
+        h3 {
+            color: white;
+            font-size: 1.22rem;
+            margin-bottom: 8px;
+        }
+
+        p,
+        li {
+            color: var(--text-sub);
+            font-size: 1.02rem;
+        }
+
+        .intro {
+            max-width: 780px;
+            margin-bottom: 28px;
+            font-size: 1.08rem;
+        }
+
+        .procedure-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-bottom: 34px;
+        }
+
+        .procedure-card,
+        .procedure-section,
+        .step,
+        figure {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+        }
+
+        .procedure-card {
+            display: block;
+            padding: 20px;
+            color: inherit;
+            text-decoration: none;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .procedure-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.42);
+        }
+
+        .procedure-section {
+            padding: clamp(24px, 4vw, 42px);
+        }
+
+        .meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 10px 0 26px;
+        }
+
+        .pill {
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 6px 12px;
+            color: var(--text-sub);
+            background: rgba(255, 255, 255, 0.06);
+            font-size: 0.88rem;
+        }
+
+        .steps {
+            display: grid;
+            gap: 18px;
+        }
+
+        .step {
+            padding: 20px;
+        }
+
+        ul,
+        ol {
+            padding-left: 22px;
+            margin-top: 10px;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        figure {
+            overflow: hidden;
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        figcaption {
+            padding: 10px 12px;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        .wide {
+            grid-column: 1 / -1;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 1001;
+            background-image:
+                radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2px 2px at 28% 72%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(3px 3px at 44% 34%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(2px 2px at 63% 22%, rgba(220, 230, 255, 0.9), transparent),
+                radial-gradient(3px 3px at 78% 64%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(2px 2px at 91% 42%, rgba(255, 255, 255, 0.95), transparent);
+        }
+
+        body.star-flash::before {
+            animation: starFlash 650ms ease-out;
+        }
+
+        .star-dust {
+            position: fixed;
+            left: var(--dust-x);
+            top: var(--dust-y);
+            width: var(--dust-size);
+            height: var(--dust-size);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 10px rgba(230, 235, 255, 0.9), 0 0 18px rgba(255, 255, 255, 0.45);
+            animation: starDustFall var(--dust-duration) ease-in forwards;
+        }
+
+        @keyframes starFlash {
+            0% { opacity: 0; }
+            28% { opacity: 0.95; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes starDustFall {
+            0% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(var(--dust-drift), var(--dust-fall), 0) scale(0.25);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .site-nav {
+                left: auto;
+                right: 12px;
+                width: calc(100% - 86px);
+                transform: none;
+            }
+
+            .site-nav a {
+                font-size: 0.78rem;
+            }
+
+            .moon-top,
+            .moon-bottom {
+                opacity: 0.34;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <button class="language-toggle" type="button" aria-label="Changer la langue" title="Changer la langue">FR</button>
+    <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html#top" data-i18n="nav.home">Accueil</a>
+        <a href="index.html#raspberry" data-i18n="nav.project">Projet</a>
+        <a href="veille.html" data-i18n="nav.watch">Veille techno</a>
+        <a href="procedure.html" data-i18n="nav.procedure" aria-current="page">Proc&eacute;dure</a>
+        <a href="entreprise.html" data-i18n="nav.company">Entreprise</a>
+        <a href="job.html" data-i18n="nav.job">JOB</a>
+    </nav>
+    <div class="moon-top"></div>
+    <div class="moon-bottom"></div>
+
+    <main class="container">
+        <h1 data-i18n="procedure.title">Proc&eacute;dures</h1>
+        <p class="intro" data-i18n="procedure.intro">Retrouvez ici les proc&eacute;dures techniques utiles. Pour l'instant, une premi&egrave;re proc&eacute;dure est disponible : le d&eacute;ploiement d'une image avec FOG.</p>
+
+        <section class="procedure-list" aria-label="Liste des proc&eacute;dures">
+            <a class="procedure-card" href="#fog-deployment">
+                <h2 data-i18n="procedure.fogCardTitle">Proc&eacute;dure de d&eacute;ploiement avec FOG</h2>
+                <p data-i18n="procedure.fogCardText">Ajouter une machine dans FOG, choisir une image, lancer une t&acirc;che de d&eacute;ploiement et d&eacute;marrer le poste en PXE.</p>
+            </a>
+        </section>
+
+        <article class="procedure-section" id="fog-deployment">
+            <h2 data-i18n="fog.title">Proc&eacute;dure pour d&eacute;ployer une image avec FOG</h2>
+            <div class="meta">
+                <span class="pill">Auteur : Mathis Gil</span>
+                <span class="pill">Date : 05/02/2026</span>
+                <span class="pill">Outil : FOG Project</span>
+            </div>
+            <div class="media-grid">
+                <figure>
+                    <img src="assets/procedure-fog/image1.png" alt="Illustration de la proc&eacute;dure FOG">
+                    <figcaption>Illustration extraite du document de proc&eacute;dure.</figcaption>
+                </figure>
+            </div>
+
+            <div class="steps">
+                <section class="step">
+                    <h3>1. Pr&eacute;requis</h3>
+                    <p>Avant de commencer, v&eacute;rifiez que le poste ou le serveur FOG est bien allum&eacute; et que l'interface web est accessible depuis le r&eacute;seau de l'entreprise.</p>
+                    <ul>
+                        <li>Le poste &agrave; d&eacute;ployer doit &ecirc;tre branch&eacute; en c&acirc;ble r&eacute;seau.</li>
+                        <li>Le Secure Boot doit &ecirc;tre d&eacute;sactiv&eacute; dans le BIOS.</li>
+                        <li>L'acc&egrave;s au BIOS se fait souvent avec <strong>F2</strong> ou <strong>F10</strong>, selon la marque de l'ordinateur.</li>
+                        <li>Le menu de d&eacute;marrage se lance souvent avec <strong>F12</strong>.</li>
+                    </ul>
+                </section>
+
+                <section class="step">
+                    <h3>2. Ajouter la machine dans FOG</h3>
+                    <p>Pour capturer ou d&eacute;ployer une image avec FOG, la machine doit d'abord &ecirc;tre ajout&eacute;e dans l'inventaire.</p>
+                    <ol>
+                        <li>D&eacute;marrez le poste et ouvrez le Boot Menu avec <strong>F12</strong>.</li>
+                        <li>S&eacute;lectionnez <strong>Onboard NIC</strong> ou <strong>Boot PXE</strong> pour d&eacute;marrer sur le r&eacute;seau.</li>
+                        <li>Dans le menu FOG, choisissez <strong>Enregistrement et inventaire rapides</strong>.</li>
+                        <li>La machine s'enregistre dans FOG, puis red&eacute;marre automatiquement une fois l'op&eacute;ration termin&eacute;e.</li>
+                    </ol>
+
+                    <div class="media-grid">
+                        <figure>
+                            <img src="assets/procedure-fog/image2.png" alt="Logo FOG">
+                            <figcaption>Acc&egrave;s &agrave; l'environnement FOG.</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <img src="assets/procedure-fog/image3.png" alt="Menu FOG pour l'enregistrement rapide">
+                            <figcaption>S&eacute;lection de l'enregistrement rapide dans le menu FOG.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="step">
+                    <h3>3. Lancer la t&acirc;che sur FOG</h3>
+                    <p>Une fois la machine inventori&eacute;e, connectez-vous &agrave; l'interface web FOG avec les identifiants disponibles dans Dashlane, puis ouvrez l'onglet <strong>Host</strong>.</p>
+                    <ol>
+                        <li>Allez dans <strong>List All Hosts</strong> pour afficher les machines inventori&eacute;es.</li>
+                        <li>Rep&eacute;rez le poste ajout&eacute;. Attention : son nom peut &ecirc;tre g&eacute;n&eacute;r&eacute; automatiquement au format <strong>ATSIDESXXX</strong>.</li>
+                        <li>V&eacute;rifiez l'adresse MAC pour &ecirc;tre certain de modifier le bon poste.</li>
+                        <li>Ouvrez les param&egrave;tres du poste, changez son nom si besoin, puis choisissez l'image &agrave; d&eacute;ployer.</li>
+                        <li>Dans <strong>Basic Tasks</strong>, choisissez <strong>Deploy</strong> et lancez la t&acirc;che.</li>
+                        <li>Red&eacute;marrez ensuite l'ordinateur en PXE : le d&eacute;ploiement d&eacute;marrera automatiquement.</li>
+                    </ol>
+
+                    <div class="media-grid">
+                        <figure>
+                            <img src="assets/procedure-fog/image4.png" alt="Onglet Host dans FOG">
+                            <figcaption>Onglet Host de l'interface FOG.</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <img src="assets/procedure-fog/image5.png" alt="Liste des h&ocirc;tes FOG">
+                            <figcaption>Acc&egrave;s &agrave; la liste des h&ocirc;tes.</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <img src="assets/procedure-fog/image6.png" alt="Poste ajout&eacute; dans l'inventaire FOG">
+                            <figcaption>Identification du poste dans l'inventaire FOG.</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <img src="assets/procedure-fog/image7.png" alt="Bouton de modification du poste FOG">
+                            <figcaption>Acc&egrave;s aux options du poste.</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/procedure-fog/image8.png" alt="Ic&ocirc;ne de configuration">
+                            <figcaption>Bouton de configuration.</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <img src="assets/procedure-fog/image9.png" alt="Param&egrave;tres de d&eacute;ploiement FOG">
+                            <figcaption>Choix du nom de machine et de l'image &agrave; descendre.</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/procedure-fog/image10.png" alt="Bouton Basic Tasks">
+                            <figcaption>Acc&egrave;s aux t&acirc;ches de base.</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <img src="assets/procedure-fog/image11.png" alt="Choix de la t&acirc;che Deploy">
+                            <figcaption>S&eacute;lection de la t&acirc;che Deploy.</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <img src="assets/procedure-fog/image12.png" alt="Bouton Force Task pour HP ProBook">
+                            <figcaption>Pour les HP ProBook, utilisez Force Task afin d'&eacute;viter les probl&egrave;mes de lancement.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        const languageButton = document.querySelector('.language-toggle');
+        const translations = {
+            fr: {
+                title: 'Proc&eacute;dures | Mathis',
+                'nav.home': 'Accueil',
+                'nav.project': 'Projet',
+                'nav.watch': 'Veille techno',
+                'nav.procedure': 'Proc&eacute;dure',
+                'nav.company': 'Entreprise',
+                'nav.job': 'JOB',
+                'procedure.title': 'Proc&eacute;dures',
+                'procedure.intro': 'Retrouvez ici les proc&eacute;dures techniques utiles. Pour l&rsquo;instant, une premi&egrave;re proc&eacute;dure est disponible : le d&eacute;ploiement d&rsquo;une image avec FOG.',
+                'procedure.fogCardTitle': 'Proc&eacute;dure de d&eacute;ploiement avec FOG',
+                'procedure.fogCardText': 'Ajouter une machine dans FOG, choisir une image, lancer une t&acirc;che de d&eacute;ploiement et d&eacute;marrer le poste en PXE.',
+                'fog.title': 'Proc&eacute;dure pour d&eacute;ployer une image avec FOG'
+            },
+            en: {
+                title: 'Procedures | Mathis',
+                'nav.home': 'Home',
+                'nav.project': 'Project',
+                'nav.watch': 'Tech watch',
+                'nav.procedure': 'Procedures',
+                'nav.company': 'Company',
+                'nav.job': 'JOB',
+                'procedure.title': 'Procedures',
+                'procedure.intro': 'This page gathers useful technical procedures. For now, one procedure is available: deploying an image with FOG.',
+                'procedure.fogCardTitle': 'FOG deployment procedure',
+                'procedure.fogCardText': 'Add a machine in FOG, choose an image, launch a deployment task and boot the workstation with PXE.',
+                'fog.title': 'Procedure for deploying an image with FOG'
+            }
+        };
+
+        function applyLanguage(language) {
+            const dictionary = translations[language] || translations.fr;
+            document.documentElement.lang = language;
+            document.title = dictionary.title;
+            document.querySelectorAll('[data-i18n]').forEach((element) => {
+                const key = element.dataset.i18n;
+                if (dictionary[key]) {
+                    element.innerHTML = dictionary[key];
+                }
+            });
+            languageButton.textContent = language.toUpperCase();
+            localStorage.setItem('portfolio-language', language);
+        }
+
+        const savedLanguage = localStorage.getItem('portfolio-language') || localStorage.getItem('portfolio-lang') || 'fr';
+        applyLanguage(savedLanguage);
+
+        languageButton?.addEventListener('click', () => {
+            const currentLanguage = localStorage.getItem('portfolio-language') || localStorage.getItem('portfolio-lang') || 'fr';
+            applyLanguage(currentLanguage === 'fr' ? 'en' : 'fr');
+        });
+
+        document.addEventListener('click', function(event) {
+            const clickedLink = event.target.closest('a[href]');
+
+            document.body.classList.remove('star-flash');
+            void document.body.offsetWidth;
+            document.body.classList.add('star-flash');
+            setTimeout(() => document.body.classList.remove('star-flash'), 680);
+
+            for (let i = 0; i < 34; i++) {
+                const dust = document.createElement('span');
+                const size = Math.random() * 3 + 2;
+                dust.className = 'star-dust';
+                dust.style.setProperty('--dust-x', `${event.clientX + (Math.random() - 0.5) * 22}px`);
+                dust.style.setProperty('--dust-y', `${event.clientY + (Math.random() - 0.5) * 14}px`);
+                dust.style.setProperty('--dust-size', `${size}px`);
+                dust.style.setProperty('--dust-drift', `${(Math.random() - 0.5) * 90}px`);
+                dust.style.setProperty('--dust-fall', `${Math.random() * 85 + 45}px`);
+                dust.style.setProperty('--dust-duration', `${Math.random() * 500 + 650}ms`);
+                document.body.appendChild(dust);
+                dust.addEventListener('animationend', () => dust.remove(), { once: true });
+            }
+
+            if (clickedLink && !event.metaKey && !event.ctrlKey && !event.shiftKey && clickedLink.target !== '_blank') {
+                const href = clickedLink.getAttribute('href');
+
+                if (href && !href.startsWith('#')) {
+                    event.preventDefault();
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 180);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
