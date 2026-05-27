@@ -183,7 +183,7 @@
         }
 
         h2 {
-            margin-top: 30px;
+            margin-top: 0;
             margin-bottom: 10px;
             font-size: 1.3rem;
             font-weight: 600;
@@ -194,6 +194,25 @@
             max-width: 620px;
             font-size: 1.05rem;
             line-height: 1.7;
+        }
+
+        .info-block {
+            max-width: 720px;
+            margin-top: 22px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .info-block:first-of-type {
+            margin-top: 0;
+        }
+
+        .day-text {
+            font-size: clamp(1.55rem, 4vw, 2.25rem);
+            font-weight: 600;
+            line-height: 1.3;
         }
     </style>
 </head>
@@ -209,11 +228,17 @@
 
     <main class="container">
         <h1 data-i18n="company.title">Entreprise</h1>
-        <p data-i18n="company.summary">Le Groupe ATSI, cr&eacute;&eacute; en 1988, est un r&eacute;seau national sp&eacute;cialis&eacute; dans la formation et le conseil en pr&eacute;vention des risques professionnels. L'entreprise compte 230 collaborateurs, dont plus de 160 formateurs, et s'appuie sur 29 centres de formation, 33 000 m&sup2; d'ateliers techniques et 250 engins de manutention pour former environ 100 000 professionnels chaque ann&eacute;e. Elle propose des formations r&eacute;glementaires comme le CACES&reg;, l'habilitation &eacute;lectrique, les travaux en hauteur, l'AIPR, l'ATEX, l'IRVE ou les risques amiante, plomb et silice, ainsi que des formations m&eacute;tiers dans le BTP, la logistique et le g&eacute;nie &eacute;lectrique. ATSI dispose aussi d'un bureau d'&eacute;tudes pour accompagner les entreprises sur les probl&eacute;matiques li&eacute;es &agrave; l'amiante et &agrave; la d&eacute;pollution des sols.</p>
-        <h2 data-i18n="company.roleTitle">Mon r&ocirc;le</h2>
-        <p data-i18n="company.roleText">Mon r&ocirc;le consiste &agrave; d&eacute;panner les utilisateurs par t&eacute;l&eacute;phone, &agrave; d&eacute;ployer des solutions pour aider l'entreprise, &agrave; g&eacute;rer le domaine de l'entreprise, ainsi qu'&agrave; assurer les mises &agrave; jour des serveurs et des logiciels afin de s&eacute;curiser les failles de s&eacute;curit&eacute;.</p>
-        <h2 data-i18n="company.dayTitle">Journ&eacute;e type</h2>
-        <p data-i18n="company.dayText">&Agrave; moi la parole.</p>
+        <section class="info-block">
+            <p data-i18n="company.summary">Le Groupe ATSI, cr&eacute;&eacute; en 1988, est un r&eacute;seau national sp&eacute;cialis&eacute; dans la formation et le conseil en pr&eacute;vention des risques professionnels. L'entreprise compte 230 collaborateurs, dont plus de 160 formateurs, et s'appuie sur 29 centres de formation, 33 000 m&sup2; d'ateliers techniques et 250 engins de manutention pour former environ 100 000 professionnels chaque ann&eacute;e. Elle propose des formations r&eacute;glementaires comme le CACES&reg;, l'habilitation &eacute;lectrique, les travaux en hauteur, l'AIPR, l'ATEX, l'IRVE ou les risques amiante, plomb et silice, ainsi que des formations m&eacute;tiers dans le BTP, la logistique et le g&eacute;nie &eacute;lectrique. ATSI dispose aussi d'un bureau d'&eacute;tudes pour accompagner les entreprises sur les probl&eacute;matiques li&eacute;es &agrave; l'amiante et &agrave; la d&eacute;pollution des sols.</p>
+        </section>
+        <section class="info-block">
+            <h2 data-i18n="company.roleTitle">Mon r&ocirc;le</h2>
+            <p data-i18n="company.roleText">Mon r&ocirc;le consiste &agrave; d&eacute;panner les utilisateurs par t&eacute;l&eacute;phone, &agrave; d&eacute;ployer des solutions pour aider l'entreprise, &agrave; g&eacute;rer le domaine de l'entreprise, ainsi qu'&agrave; assurer les mises &agrave; jour des serveurs et des logiciels afin de s&eacute;curiser les failles de s&eacute;curit&eacute;. Je participe aussi &agrave; la pr&eacute;vention aupr&egrave;s des utilisateurs sur les virus et les applications malveillantes, &agrave; l'installation de mat&eacute;riel r&eacute;seau comme le Wi-Fi, les routeurs, les switchs et les imprimantes, &agrave; la pr&eacute;paration des postes des nouveaux utilisateurs et &agrave; la pr&eacute;paration d'images Windows pour faciliter le d&eacute;ploiement.</p>
+        </section>
+        <section class="info-block">
+            <h2 data-i18n="company.dayTitle">Journ&eacute;e type</h2>
+            <p class="day-text" data-i18n="company.dayText">&Agrave; moi la parole.</p>
+        </section>
     </main>
 
     <script>
@@ -225,7 +250,7 @@
                 'company.title': 'Entreprise',
                 'company.summary': 'Le Groupe ATSI, cr&eacute;&eacute; en 1988, est un r&eacute;seau national sp&eacute;cialis&eacute; dans la formation et le conseil en pr&eacute;vention des risques professionnels. L\'entreprise compte 230 collaborateurs, dont plus de 160 formateurs, et s\'appuie sur 29 centres de formation, 33 000 m&sup2; d\'ateliers techniques et 250 engins de manutention pour former environ 100 000 professionnels chaque ann&eacute;e. Elle propose des formations r&eacute;glementaires comme le CACES&reg;, l\'habilitation &eacute;lectrique, les travaux en hauteur, l\'AIPR, l\'ATEX, l\'IRVE ou les risques amiante, plomb et silice, ainsi que des formations m&eacute;tiers dans le BTP, la logistique et le g&eacute;nie &eacute;lectrique. ATSI dispose aussi d\'un bureau d\'&eacute;tudes pour accompagner les entreprises sur les probl&eacute;matiques li&eacute;es &agrave; l\'amiante et &agrave; la d&eacute;pollution des sols.',
                 'company.roleTitle': 'Mon r&ocirc;le',
-                'company.roleText': 'Mon r&ocirc;le consiste &agrave; d&eacute;panner les utilisateurs par t&eacute;l&eacute;phone, &agrave; d&eacute;ployer des solutions pour aider l\'entreprise, &agrave; g&eacute;rer le domaine de l\'entreprise, ainsi qu\'&agrave; assurer les mises &agrave; jour des serveurs et des logiciels afin de s&eacute;curiser les failles de s&eacute;curit&eacute;.',
+                'company.roleText': 'Mon r&ocirc;le consiste &agrave; d&eacute;panner les utilisateurs par t&eacute;l&eacute;phone, &agrave; d&eacute;ployer des solutions pour aider l\'entreprise, &agrave; g&eacute;rer le domaine de l\'entreprise, ainsi qu\'&agrave; assurer les mises &agrave; jour des serveurs et des logiciels afin de s&eacute;curiser les failles de s&eacute;curit&eacute;. Je participe aussi &agrave; la pr&eacute;vention aupr&egrave;s des utilisateurs sur les virus et les applications malveillantes, &agrave; l\'installation de mat&eacute;riel r&eacute;seau comme le Wi-Fi, les routeurs, les switchs et les imprimantes, &agrave; la pr&eacute;paration des postes des nouveaux utilisateurs et &agrave; la pr&eacute;paration d\'images Windows pour faciliter le d&eacute;ploiement.',
                 'company.dayTitle': 'Journ&eacute;e type',
                 'company.dayText': '&Agrave; moi la parole.'
             },
@@ -235,7 +260,7 @@
                 'company.title': 'Company',
                 'company.summary': 'Groupe ATSI, founded in 1988, is a national network specializing in training and consulting for occupational risk prevention. The company has 230 employees, including more than 160 trainers, and relies on 29 training centres, 33,000 m&sup2; of technical workshops and 250 handling machines to train around 100,000 professionals every year. It offers regulatory training such as CACES&reg;, electrical authorization, working at height, AIPR, ATEX, IRVE and asbestos, lead and silica risks, along with job-specific training in construction, logistics and electrical engineering. ATSI also has an engineering office supporting companies on asbestos-related topics and soil decontamination.',
                 'company.roleTitle': 'My role',
-                'company.roleText': 'My role is to troubleshoot user issues by phone, deploy solutions to support the company, manage the company domain, and keep servers and software updated to help secure security vulnerabilities.',
+                'company.roleText': 'My role is to troubleshoot user issues by phone, deploy solutions to support the company, manage the company domain, and keep servers and software updated to help secure security vulnerabilities. I also help raise user awareness about viruses and malicious applications, install network equipment such as Wi-Fi, routers, switches and printers, prepare workstations for new users, and prepare Windows images to make deployment easier.',
                 'company.dayTitle': 'Typical day',
                 'company.dayText': 'Over to me.'
             }
