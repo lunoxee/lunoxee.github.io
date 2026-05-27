@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille techno | Mathis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #0c0c1d;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --text-main: #f6f2ff;
+            --text-sub: rgba(246, 242, 255, 0.78);
+            --border: rgba(255, 255, 255, 0.16);
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background:
+                radial-gradient(circle at 18% 12%, rgba(173, 156, 255, 0.22), transparent 30%),
+                radial-gradient(circle at 82% 78%, rgba(124, 211, 255, 0.14), transparent 34%),
+                linear-gradient(135deg, #080817 0%, #14142f 52%, #0b1024 100%);
+            overflow-x: hidden;
+        }
+
+        .language-toggle {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            width: 52px;
+            height: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 24px;
+            background: rgba(20, 20, 20, 0.62);
+            color: white;
+            cursor: pointer;
+            z-index: 1002;
+            display: grid;
+            place-items: center;
+            font-size: 0.86rem;
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .site-nav {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            width: min(820px, calc(100% - 108px));
+            display: flex;
+            justify-content: center;
+            gap: clamp(8px, 2.4vw, 24px);
+            flex-wrap: wrap;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: rgba(20, 20, 20, 0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            transform: translateX(-50%);
+            z-index: 1001;
+        }
+
+        .site-nav a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            white-space: nowrap;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 4px;
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .site-nav a:hover {
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .moon-top,
+        .moon-bottom {
+            position: fixed;
+            pointer-events: none;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.72;
+            z-index: 0;
+            filter: drop-shadow(0 0 34px rgba(210, 220, 255, 0.28));
+        }
+
+        .moon-top {
+            top: 24px;
+            right: 28px;
+            width: 145px;
+            height: 145px;
+            background-image: url("Lune 1 transparent.png");
+        }
+
+        .moon-bottom {
+            left: 22px;
+            bottom: 18px;
+            width: 190px;
+            height: 190px;
+            background-image: url("Lune 2 transparent.png");
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: min(1040px, calc(100% - 32px));
+            margin: 112px auto 72px;
+            padding: clamp(28px, 5vw, 56px);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            line-height: 0.96;
+            margin-bottom: 18px;
+        }
+
+        .intro {
+            max-width: 760px;
+            margin-bottom: 24px;
+            color: var(--text-sub);
+            font-size: 1.08rem;
+            line-height: 1.7;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .pill {
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 6px 12px;
+            color: var(--text-sub);
+            background: rgba(255, 255, 255, 0.06);
+            font-size: 0.88rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        p {
+            color: var(--text-sub);
+            font-size: 1.02rem;
+            line-height: 1.7;
+        }
+
+        .source-link {
+            display: inline-block;
+            margin-top: 28px;
+            color: white;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.48);
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-weight: 600;
+        }
+
+        .source-link:hover {
+            background: white;
+            color: #111;
+        }
+
+        @media (max-width: 600px) {
+            .site-nav {
+                left: auto;
+                right: 12px;
+                width: calc(100% - 86px);
+                transform: none;
+            }
+
+            .site-nav a {
+                font-size: 0.78rem;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <button class="language-toggle" type="button" aria-label="Changer la langue" title="Changer la langue">FR</button>
+    <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html#top" data-i18n="nav.home">Accueil</a>
+        <a href="index.html#raspberry" data-i18n="nav.project">Projet</a>
+        <a href="veille.html" data-i18n="nav.watch">Veille techno</a>
+        <a href="entreprise.html" data-i18n="nav.company">Entreprise</a>
+        <a href="job.html" data-i18n="nav.job">JOB</a>
+    </nav>
+    <div class="moon-top"></div>
+    <div class="moon-bottom"></div>
+
+    <main class="container">
+        <h1 data-i18n="watch.title">Veille techno</h1>
+        <p class="intro" data-i18n="watch.intro">Article suivi : IT-Connect annonce que Microsoft Deployment Toolkit n'est plus disponible au t&eacute;l&eacute;chargement depuis janvier 2026. Cette information est importante pour les administrateurs syst&egrave;me, car MDT &eacute;tait encore utilis&eacute; pour automatiser le d&eacute;ploiement de Windows en entreprise.</p>
+        <div class="article-meta">
+            <span class="pill" data-i18n="watch.source">Source : IT-Connect</span>
+            <span class="pill" data-i18n="watch.date">Date : janvier 2026</span>
+            <span class="pill" data-i18n="watch.topic">Sujet : d&eacute;ploiement Windows</span>
+        </div>
+
+        <div class="info-grid">
+            <section class="info-card">
+                <h2 data-i18n="watch.contextTitle">Ce qui change</h2>
+                <p data-i18n="watch.contextText">Microsoft Deployment Toolkit, souvent appel&eacute; MDT, permettait de cr&eacute;er et d'automatiser des images Windows. Selon l'article, Microsoft a retir&eacute; les liens de t&eacute;l&eacute;chargement officiels, alors que l'outil n'avait d&eacute;j&agrave; plus vraiment &eacute;volu&eacute; depuis plusieurs ann&eacute;es.</p>
+            </section>
+            <section class="info-card">
+                <h2 data-i18n="watch.impactTitle">Impact pour les entreprises</h2>
+                <p data-i18n="watch.impactText">Les entreprises qui utilisaient MDT doivent anticiper une transition. L'outil reste connu et appr&eacute;ci&eacute;, mais il devient moins adapt&eacute; aux versions r&eacute;centes de Windows et aux environnements modernes, notamment avec Windows 11, les d&eacute;ploiements cloud et la fin progressive de certains composants historiques.</p>
+            </section>
+            <section class="info-card">
+                <h2 data-i18n="watch.alternativesTitle">Alternatives possibles</h2>
+                <p data-i18n="watch.alternativesText">Pour remplacer MDT, les pistes les plus logiques sont Microsoft Intune, Windows Autopilot ou Microsoft Configuration Manager. L'article cite aussi des solutions tierces comme WAPT DeployR. L'objectif est de passer vers des outils plus maintenus, plus modernes et mieux adapt&eacute;s &agrave; la gestion d'un parc informatique actuel.</p>
+            </section>
+        </div>
+
+        <a class="source-link" href="https://www.it-connect.fr/mdt-plus-disponible-au-telechargement-rip-janvier-2026/" target="_blank" rel="noopener" data-i18n="watch.readSource">Lire l'article source</a>
+    </main>
+
+    <script>
+        const languageButton = document.querySelector('.language-toggle');
+        const translations = {
+            fr: {
+                title: 'Veille techno | Mathis',
+                'nav.home': 'Accueil',
+                'nav.project': 'Projet',
+                'nav.watch': 'Veille techno',
+                'nav.company': 'Entreprise',
+                'nav.job': 'JOB',
+                'watch.title': 'Veille techno',
+                'watch.intro': 'Article suivi : IT-Connect annonce que Microsoft Deployment Toolkit n\'est plus disponible au t&eacute;l&eacute;chargement depuis janvier 2026. Cette information est importante pour les administrateurs syst&egrave;me, car MDT &eacute;tait encore utilis&eacute; pour automatiser le d&eacute;ploiement de Windows en entreprise.',
+                'watch.source': 'Source : IT-Connect',
+                'watch.date': 'Date : janvier 2026',
+                'watch.topic': 'Sujet : d&eacute;ploiement Windows',
+                'watch.contextTitle': 'Ce qui change',
+                'watch.contextText': 'Microsoft Deployment Toolkit, souvent appel&eacute; MDT, permettait de cr&eacute;er et d\'automatiser des images Windows. Selon l\'article, Microsoft a retir&eacute; les liens de t&eacute;l&eacute;chargement officiels, alors que l\'outil n\'avait d&eacute;j&agrave; plus vraiment &eacute;volu&eacute; depuis plusieurs ann&eacute;es.',
+                'watch.impactTitle': 'Impact pour les entreprises',
+                'watch.impactText': 'Les entreprises qui utilisaient MDT doivent anticiper une transition. L\'outil reste connu et appr&eacute;ci&eacute;, mais il devient moins adapt&eacute; aux versions r&eacute;centes de Windows et aux environnements modernes, notamment avec Windows 11, les d&eacute;ploiements cloud et la fin progressive de certains composants historiques.',
+                'watch.alternativesTitle': 'Alternatives possibles',
+                'watch.alternativesText': 'Pour remplacer MDT, les pistes les plus logiques sont Microsoft Intune, Windows Autopilot ou Microsoft Configuration Manager. L\'article cite aussi des solutions tierces comme WAPT DeployR. L\'objectif est de passer vers des outils plus maintenus, plus modernes et mieux adapt&eacute;s &agrave; la gestion d\'un parc informatique actuel.',
+                'watch.readSource': 'Lire l\'article source'
+            },
+            en: {
+                title: 'Tech watch | Mathis',
+                'nav.home': 'Home',
+                'nav.project': 'Project',
+                'nav.watch': 'Tech watch',
+                'nav.company': 'Company',
+                'nav.job': 'JOB',
+                'watch.title': 'Tech watch',
+                'watch.intro': 'Tracked article: IT-Connect reports that Microsoft Deployment Toolkit is no longer available for download as of January 2026. This matters for system administrators because MDT was still used to automate Windows deployment in business environments.',
+                'watch.source': 'Source: IT-Connect',
+                'watch.date': 'Date: January 2026',
+                'watch.topic': 'Topic: Windows deployment',
+                'watch.contextTitle': 'What changed',
+                'watch.contextText': 'Microsoft Deployment Toolkit, usually called MDT, was used to create and automate Windows images. According to the article, Microsoft removed the official download links, while the tool had already seen little evolution for several years.',
+                'watch.impactTitle': 'Business impact',
+                'watch.impactText': 'Companies that relied on MDT need to prepare for a transition. The tool is still well known, but it is less suited to recent Windows versions and modern environments, especially with Windows 11, cloud deployment and the gradual removal of older components.',
+                'watch.alternativesTitle': 'Possible alternatives',
+                'watch.alternativesText': 'To replace MDT, the most logical options are Microsoft Intune, Windows Autopilot or Microsoft Configuration Manager. The article also mentions third-party options such as WAPT DeployR. The goal is to move toward maintained, modern tools that better fit current device management.',
+                'watch.readSource': 'Read the source article'
+            }
+        };
+
+        function applyLanguage(language) {
+            const dictionary = translations[language] || translations.fr;
+            document.documentElement.lang = language;
+            document.title = dictionary.title;
+            document.querySelectorAll('[data-i18n]').forEach((element) => {
+                const key = element.dataset.i18n;
+                if (dictionary[key]) {
+                    element.innerHTML = dictionary[key];
+                }
+            });
+            languageButton.textContent = language.toUpperCase();
+            localStorage.setItem('portfolio-language', language);
+        }
+
+        const savedLanguage = localStorage.getItem('portfolio-language') || localStorage.getItem('portfolio-lang') || 'fr';
+        applyLanguage(savedLanguage);
+
+        languageButton?.addEventListener('click', () => {
+            const currentLanguage = localStorage.getItem('portfolio-language') || localStorage.getItem('portfolio-lang') || 'fr';
+            applyLanguage(currentLanguage === 'fr' ? 'en' : 'fr');
+        });
+    </script>
+</body>
+</html>
