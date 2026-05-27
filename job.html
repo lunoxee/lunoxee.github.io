@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB | Mathis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #0c0c1d;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --text-main: #f6f2ff;
+            --text-sub: rgba(246, 242, 255, 0.78);
+            --border: rgba(255, 255, 255, 0.16);
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background:
+                radial-gradient(circle at 18% 12%, rgba(173, 156, 255, 0.22), transparent 30%),
+                radial-gradient(circle at 82% 78%, rgba(124, 211, 255, 0.14), transparent 34%),
+                linear-gradient(135deg, #080817 0%, #14142f 52%, #0b1024 100%);
+            overflow-x: hidden;
+        }
+
+        .language-toggle {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            width: 52px;
+            height: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 24px;
+            background: rgba(20, 20, 20, 0.62);
+            color: white;
+            cursor: pointer;
+            z-index: 1002;
+            display: grid;
+            place-items: center;
+            font-size: 0.86rem;
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .site-nav {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            width: min(720px, calc(100% - 108px));
+            display: flex;
+            justify-content: center;
+            gap: clamp(10px, 3vw, 30px);
+            flex-wrap: wrap;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: rgba(20, 20, 20, 0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            transform: translateX(-50%);
+            z-index: 1001;
+        }
+
+        .site-nav a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            white-space: nowrap;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 4px;
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .site-nav a:hover {
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .moon-top,
+        .moon-bottom {
+            position: fixed;
+            pointer-events: none;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.72;
+            z-index: 0;
+            filter: drop-shadow(0 0 34px rgba(210, 220, 255, 0.28));
+        }
+
+        .moon-top {
+            top: 24px;
+            right: 28px;
+            width: 145px;
+            height: 145px;
+            background-image: url("Lune 1 transparent.png");
+        }
+
+        .moon-bottom {
+            left: 22px;
+            bottom: 18px;
+            width: 190px;
+            height: 190px;
+            background-image: url("Lune 2 transparent.png");
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: min(1040px, calc(100% - 32px));
+            margin: 112px auto 72px;
+            padding: clamp(28px, 5vw, 56px);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .activity-card {
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        p {
+            color: var(--text-sub);
+            font-size: 1.02rem;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .site-nav {
+                left: auto;
+                right: 12px;
+                width: calc(100% - 86px);
+                transform: none;
+            }
+
+            .site-nav a {
+                font-size: 0.82rem;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <button class="language-toggle" type="button" aria-label="Changer la langue" title="Changer la langue">FR</button>
+    <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html#top" data-i18n="nav.home">Accueil</a>
+        <a href="index.html#raspberry" data-i18n="nav.project">Projet</a>
+        <a href="entreprise.html" data-i18n="nav.company">Entreprise</a>
+        <a href="job.html" data-i18n="nav.job">JOB</a>
+    </nav>
+    <div class="moon-top"></div>
+    <div class="moon-bottom"></div>
+
+    <main class="container">
+        <h1 data-i18n="job.title">JOB</h1>
+        <div class="activity-grid">
+            <section class="activity-card">
+                <h2 data-i18n="job.activity1Title">Pr&eacute;paration de tablettes</h2>
+                <p data-i18n="job.activity1Text">Lors de mon arriv&eacute;e chez ATSI, environ 200 tablettes Samsung Galaxy Tab A9+ devaient &ecirc;tre pr&eacute;par&eacute;es pour les stagiaires. Sans solution MDM, les param&egrave;tres ont &eacute;t&eacute; configur&eacute;s manuellement &agrave; partir de deux tablettes MASTER, puis copi&eacute;s avec Smart Switch avant l'&eacute;tiquetage et l'envoi dans les diff&eacute;rentes r&eacute;gions.</p>
+            </section>
+            <section class="activity-card">
+                <h2 data-i18n="job.activity2Title">Postes formateurs</h2>
+                <p data-i18n="job.activity2Text">J'ai particip&eacute; &agrave; la pr&eacute;paration d'ordinateurs HP ProBook 455 G10 pour les nouveaux formateurs. Cette activit&eacute; comprend l'installation des applications utiles, notamment TeamViewer, afin de permettre au service informatique de prendre la main &agrave; distance et de r&eacute;soudre rapidement les incidents utilisateurs.</p>
+            </section>
+            <section class="activity-card">
+                <h2 data-i18n="job.activity3Title">Migration Linux</h2>
+                <p data-i18n="job.activity3Text">Mon tuteur m'a confi&eacute; une tablette Getac T800 &agrave; migrer de Windows vers Linux. Cette mission m'a permis de d&eacute;couvrir l'environnement Linux, d'apprendre l'utilisation du terminal, de tester plusieurs distributions et de retenir Ubuntu comme solution adapt&eacute;e pour donner une seconde vie au mat&eacute;riel.</p>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const languageButton = document.querySelector('.language-toggle');
+        const translations = {
+            fr: {
+                title: 'JOB | Mathis',
+                'nav.home': 'Accueil',
+                'nav.project': 'Projet',
+                'nav.company': 'Entreprise',
+                'nav.job': 'JOB',
+                'job.title': 'JOB',
+                'job.activity1Title': 'Pr&eacute;paration de tablettes',
+                'job.activity1Text': 'Lors de mon arriv&eacute;e chez ATSI, environ 200 tablettes Samsung Galaxy Tab A9+ devaient &ecirc;tre pr&eacute;par&eacute;es pour les stagiaires. Sans solution MDM, les param&egrave;tres ont &eacute;t&eacute; configur&eacute;s manuellement &agrave; partir de deux tablettes MASTER, puis copi&eacute;s avec Smart Switch avant l\'&eacute;tiquetage et l\'envoi dans les diff&eacute;rentes r&eacute;gions.',
+                'job.activity2Title': 'Postes formateurs',
+                'job.activity2Text': 'J\'ai particip&eacute; &agrave; la pr&eacute;paration d\'ordinateurs HP ProBook 455 G10 pour les nouveaux formateurs. Cette activit&eacute; comprend l\'installation des applications utiles, notamment TeamViewer, afin de permettre au service informatique de prendre la main &agrave; distance et de r&eacute;soudre rapidement les incidents utilisateurs.',
+                'job.activity3Title': 'Migration Linux',
+                'job.activity3Text': 'Mon tuteur m\'a confi&eacute; une tablette Getac T800 &agrave; migrer de Windows vers Linux. Cette mission m\'a permis de d&eacute;couvrir l\'environnement Linux, d\'apprendre l\'utilisation du terminal, de tester plusieurs distributions et de retenir Ubuntu comme solution adapt&eacute;e pour donner une seconde vie au mat&eacute;riel.'
+            },
+            en: {
+                title: 'JOB | Mathis',
+                'nav.home': 'Home',
+                'nav.project': 'Project',
+                'nav.company': 'Company',
+                'nav.job': 'JOB',
+                'job.title': 'JOB',
+                'job.activity1Title': 'Tablet preparation',
+                'job.activity1Text': 'When I arrived at ATSI, around 200 Samsung Galaxy Tab A9+ tablets had to be prepared for trainees. Without an MDM solution, settings were configured manually from two MASTER tablets, then copied with Smart Switch before labelling and shipment to the different regions.',
+                'job.activity2Title': 'Trainer workstations',
+                'job.activity2Text': 'I helped prepare HP ProBook 455 G10 laptops for new trainers. This work includes installing useful applications, especially TeamViewer, so the IT team can take remote control and solve user incidents quickly.',
+                'job.activity3Title': 'Linux migration',
+                'job.activity3Text': 'My tutor gave me a Getac T800 tablet to migrate from Windows to Linux. This task helped me discover Linux, learn terminal commands, test several distributions and choose Ubuntu as the right solution to extend the hardware lifespan.'
+            }
+        };
+
+        function applyLanguage(language) {
+            const dictionary = translations[language] || translations.fr;
+            document.documentElement.lang = language;
+            document.title = dictionary.title;
+            document.querySelectorAll('[data-i18n]').forEach((element) => {
+                const key = element.dataset.i18n;
+                if (dictionary[key]) {
+                    element.innerHTML = dictionary[key];
+                }
+            });
+            languageButton.textContent = language.toUpperCase();
+            localStorage.setItem('portfolio-language', language);
+        }
+
+        const savedLanguage = localStorage.getItem('portfolio-language') || localStorage.getItem('portfolio-lang') || 'fr';
+        applyLanguage(savedLanguage);
+
+        languageButton?.addEventListener('click', () => {
+            const currentLanguage = localStorage.getItem('portfolio-language') || localStorage.getItem('portfolio-lang') || 'fr';
+            applyLanguage(currentLanguage === 'fr' ? 'en' : 'fr');
+        });
+    </script>
+</body>
+</html>

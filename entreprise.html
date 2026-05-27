@@ -70,6 +70,42 @@
             background: rgba(10, 10, 10, 0.78);
         }
 
+        .site-nav {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            width: min(720px, calc(100% - 108px));
+            display: flex;
+            justify-content: center;
+            gap: clamp(10px, 3vw, 30px);
+            flex-wrap: wrap;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: rgba(20, 20, 20, 0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            transform: translateX(-50%);
+            z-index: 1001;
+        }
+
+        .site-nav a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: color 0.25s ease, border-color 0.25s ease;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .site-nav a:hover {
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.5);
+        }
+
         body.music-theme .language-toggle {
             background: #000000;
             border-color: #1ed760;
@@ -150,7 +186,7 @@
             z-index: 1;
             width: min(1040px, calc(100% - 32px));
             min-height: 62vh;
-            margin: 28px auto 72px;
+            margin: 112px auto 72px;
             padding: clamp(28px, 5vw, 56px);
             border: 1px solid var(--border);
             border-radius: 8px;
@@ -196,6 +232,19 @@
             line-height: 1.7;
         }
 
+        @media (max-width: 600px) {
+            .site-nav {
+                left: auto;
+                right: 12px;
+                width: calc(100% - 86px);
+                transform: none;
+            }
+
+            .site-nav a {
+                font-size: 0.82rem;
+            }
+        }
+
         .info-block {
             max-width: 720px;
             margin-top: 22px;
@@ -216,15 +265,17 @@
         }
     </style>
 </head>
-<body>
+<body id="top">
     <button class="language-toggle" type="button" aria-label="Changer la langue" title="Changer la langue">FR</button>
+    <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html#top" data-i18n="nav.home">Accueil</a>
+        <a href="index.html#raspberry" data-i18n="nav.project">Projet</a>
+        <a href="entreprise.html" data-i18n="nav.company">Entreprise</a>
+        <a href="job.html" data-i18n="nav.job">JOB</a>
+    </nav>
     <div class="moon-top"></div>
     <div class="moon-bottom"></div>
     <div class="side-vinyl" aria-hidden="true"></div>
-
-    <div class="back-nav">
-        <a href="index.html" class="back-link" data-i18n="common.back">← Retour au Portfolio</a>
-    </div>
 
     <main class="container">
         <h1 data-i18n="company.title">Entreprise</h1>
@@ -247,6 +298,10 @@
             fr: {
                 title: 'Entreprise | Mathis',
                 'common.back': '← Retour au Portfolio',
+                'nav.home': 'Accueil',
+                'nav.project': 'Projet',
+                'nav.company': 'Entreprise',
+                'nav.job': 'JOB',
                 'company.title': 'Entreprise',
                 'company.summary': 'Le Groupe ATSI, cr&eacute;&eacute; en 1988, est un r&eacute;seau national sp&eacute;cialis&eacute; dans la formation et le conseil en pr&eacute;vention des risques professionnels. L\'entreprise compte 230 collaborateurs, dont plus de 160 formateurs, et s\'appuie sur 29 centres de formation, 33 000 m&sup2; d\'ateliers techniques et 250 engins de manutention pour former environ 100 000 professionnels chaque ann&eacute;e. Elle propose des formations r&eacute;glementaires comme le CACES&reg;, l\'habilitation &eacute;lectrique, les travaux en hauteur, l\'AIPR, l\'ATEX, l\'IRVE ou les risques amiante, plomb et silice, ainsi que des formations m&eacute;tiers dans le BTP, la logistique et le g&eacute;nie &eacute;lectrique. ATSI dispose aussi d\'un bureau d\'&eacute;tudes pour accompagner les entreprises sur les probl&eacute;matiques li&eacute;es &agrave; l\'amiante et &agrave; la d&eacute;pollution des sols.',
                 'company.roleTitle': 'Mon r&ocirc;le',
@@ -257,6 +312,10 @@
             en: {
                 title: 'Company | Mathis',
                 'common.back': '← Back to Portfolio',
+                'nav.home': 'Home',
+                'nav.project': 'Project',
+                'nav.company': 'Company',
+                'nav.job': 'JOB',
                 'company.title': 'Company',
                 'company.summary': 'Groupe ATSI, founded in 1988, is a national network specializing in training and consulting for occupational risk prevention. The company has 230 employees, including more than 160 trainers, and relies on 29 training centres, 33,000 m&sup2; of technical workshops and 250 handling machines to train around 100,000 professionals every year. It offers regulatory training such as CACES&reg;, electrical authorization, working at height, AIPR, ATEX, IRVE and asbestos, lead and silica risks, along with job-specific training in construction, logistics and electrical engineering. ATSI also has an engineering office supporting companies on asbestos-related topics and soil decontamination.',
                 'company.roleTitle': 'My role',

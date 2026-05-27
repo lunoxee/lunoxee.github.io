@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logs | Documentation</title>
+    <title>Raspberry | Documentation</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -212,7 +212,7 @@
         .container {
             max-width: 850px;
             margin: 0 auto;
-            padding: 60px 20px;
+            padding: 112px 20px 60px;
             position: relative;
             z-index: 1;
         }
@@ -396,6 +396,42 @@
             background: rgba(10, 10, 10, 0.78);
         }
 
+        .site-nav {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            width: min(720px, calc(100% - 108px));
+            display: flex;
+            justify-content: center;
+            gap: clamp(10px, 3vw, 30px);
+            flex-wrap: wrap;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: rgba(20, 20, 20, 0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            transform: translateX(-50%);
+            z-index: 1001;
+        }
+
+        .site-nav a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: color 0.25s ease, border-color 0.25s ease;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .site-nav a:hover {
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.5);
+        }
+
         body.music-theme {
             --bg-color: #121212;
             --card-bg: #000000;
@@ -532,6 +568,19 @@
             animation: vinylSpin 900ms ease-out;
         }
 
+        @media (max-width: 600px) {
+            .site-nav {
+                left: auto;
+                right: 12px;
+                width: calc(100% - 86px);
+                transform: none;
+            }
+
+            .site-nav a {
+                font-size: 0.82rem;
+            }
+        }
+
         @keyframes vinylSpin {
             from { transform: rotate(0deg) scale(1); }
             55% { transform: rotate(230deg) scale(1.03); }
@@ -597,8 +646,14 @@
         }
     </style>
 </head>
-<body>
+<body id="top">
     <button class="language-toggle" type="button" aria-label="Changer la langue" title="Changer la langue">FR</button>
+    <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html#top" data-i18n="nav.home">Accueil</a>
+        <a href="index.html#raspberry" data-i18n="nav.project">Projet</a>
+        <a href="entreprise.html" data-i18n="nav.company">Entreprise</a>
+        <a href="job.html" data-i18n="nav.job">JOB</a>
+    </nav>
     <div class="moon-top"></div>
     <div class="moon-bottom"></div>
     <div class="scroll-moon" aria-hidden="true"></div>
@@ -606,8 +661,7 @@
 
     <div class="container">
         <header>
-            <a href="index.html" class="back-link" data-i18n="common.back">← Retour au Portfolio</a>
-            <h1 data-i18n="lunoxe.title">Logs</h1>
+            <h1 data-i18n="lunoxe.title">Raspberry</h1>
             <p style="color: var(--text-sub);" data-i18n="lunoxe.subtitle">Documentation Technique : Capture et Gestion des Logs</p>
         </header>
 
@@ -659,9 +713,13 @@
         const languageButton = document.querySelector('.language-toggle');
         const translations = {
             fr: {
-                title: 'Projet Lunoxe | Documentation',
-                'lunoxe.title': 'Projet Lunoxe',
+                title: 'Projet Raspberry | Documentation',
+                'lunoxe.title': 'Projet Raspberry',
                 'common.back': '← Retour au Portfolio',
+                'nav.home': 'Accueil',
+                'nav.project': 'Projet',
+                'nav.company': 'Entreprise',
+                'nav.job': 'JOB',
                 'lunoxe.subtitle': 'Documentation Technique : Capture et Gestion des Logs',
                 'lunoxe.needTitle': 'Besoin du projet',
                 'lunoxe.needText': 'L’entreprise possède un Wi-Fi ouvert au public. Selon la <span class="highlight">CNIL</span>, toute entreprise disposant d’un tel réseau doit conserver les journaux de connexion (logs) pendant <strong>un an</strong> afin d’identifier l’origine d’un éventuel usage frauduleux.',
@@ -685,9 +743,13 @@
                 'lunoxe.footer': '&copy; 2026 - Documentation réalisée par Mathis'
             },
             en: {
-                title: 'Lunoxe Project | Documentation',
-                'lunoxe.title': 'Lunoxe Project',
+                title: 'Raspberry Project | Documentation',
+                'lunoxe.title': 'Raspberry Project',
                 'common.back': '← Back to Portfolio',
+                'nav.home': 'Home',
+                'nav.project': 'Project',
+                'nav.company': 'Company',
+                'nav.job': 'JOB',
                 'lunoxe.subtitle': 'Technical Documentation: Log Capture and Management',
                 'lunoxe.needTitle': 'Project Need',
                 'lunoxe.needText': 'The company provides public Wi-Fi access. According to the <span class="highlight">CNIL</span>, any company offering this type of network must keep connection logs for <strong>one year</strong> to identify the source of possible fraudulent use.',

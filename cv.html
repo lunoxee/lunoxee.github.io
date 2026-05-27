@@ -235,7 +235,7 @@
 
         .container {
             max-width: 900px;
-            margin: 40px auto;
+            margin: 112px auto 40px;
             padding: 40px;
             background: rgba(85, 85, 85, 0.7);
             backdrop-filter: blur(10px);
@@ -442,6 +442,42 @@
             background: rgba(10, 10, 10, 0.78);
         }
 
+        .site-nav {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            width: min(720px, calc(100% - 108px));
+            display: flex;
+            justify-content: center;
+            gap: clamp(10px, 3vw, 30px);
+            flex-wrap: wrap;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: rgba(20, 20, 20, 0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            transform: translateX(-50%);
+            z-index: 1001;
+        }
+
+        .site-nav a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: color 0.25s ease, border-color 0.25s ease;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .site-nav a:hover {
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.5);
+        }
+
         body.music-theme {
             --bg-color: #121212;
             --card-bg: #000000;
@@ -578,6 +614,19 @@
             animation: vinylSpin 900ms ease-out;
         }
 
+        @media (max-width: 768px) {
+            .site-nav {
+                left: auto;
+                right: 12px;
+                width: calc(100% - 86px);
+                transform: none;
+            }
+
+            .site-nav a {
+                font-size: 0.82rem;
+            }
+        }
+
         @keyframes vinylSpin {
             from { transform: rotate(0deg) scale(1); }
             55% { transform: rotate(230deg) scale(1.03); }
@@ -643,16 +692,18 @@
         }
     </style>
 </head>
-<body>
+<body id="top">
     <button class="language-toggle" type="button" aria-label="Changer la langue" title="Changer la langue">FR</button>
+    <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html#top" data-i18n="nav.home">Accueil</a>
+        <a href="index.html#raspberry" data-i18n="nav.project">Projet</a>
+        <a href="entreprise.html" data-i18n="nav.company">Entreprise</a>
+        <a href="job.html" data-i18n="nav.job">JOB</a>
+    </nav>
     <div class="moon-top"></div>
     <div class="moon-bottom"></div>
     <div class="scroll-moon" aria-hidden="true"></div>
     <div class="side-vinyl" aria-hidden="true"></div>
-
-    <div class="back-nav">
-        <a href="index.html" class="back-link" data-i18n="common.back">← Retour au Portfolio</a>
-    </div>
 
     <div class="container cv-vinyl">
         <header>
@@ -745,6 +796,10 @@
             fr: {
                 title: 'CV | Mathis GIL',
                 'common.back': '← Retour au Portfolio',
+                'nav.home': 'Accueil',
+                'nav.project': 'Projet',
+                'nav.company': 'Entreprise',
+                'nav.job': 'JOB',
                 'cv.subtitle': 'Technicien système et réseau en alternance',
                 'cv.contact': 'Contact',
                 'cv.age': '🎂 19 ans (18/10/2006)',
@@ -777,6 +832,10 @@
             en: {
                 title: 'Resume | Mathis GIL',
                 'common.back': '← Back to Portfolio',
+                'nav.home': 'Home',
+                'nav.project': 'Project',
+                'nav.company': 'Company',
+                'nav.job': 'JOB',
                 'cv.subtitle': 'Work-study systems and network technician',
                 'cv.contact': 'Contact',
                 'cv.age': '🎂 19 years old (10/18/2006)',
