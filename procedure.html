@@ -13,12 +13,12 @@
         }
 
         :root {
-            --bg-color: #101527;
-            --card-bg: rgba(255, 255, 255, 0.08);
-            --text-main: #f3f7ff;
-            --text-sub: rgba(232, 239, 255, 0.82);
-            --border: rgba(255, 255, 255, 0.16);
-            --accent: #c9dcff;
+            --bg-color: #071b1f;
+            --card-bg: rgba(15, 42, 48, 0.58);
+            --text-main: #f0fff9;
+            --text-sub: rgba(220, 247, 239, 0.82);
+            --border: rgba(158, 240, 220, 0.18);
+            --accent: #9ef0dc;
         }
 
         body {
@@ -35,9 +35,9 @@
                 radial-gradient(2px 2px at 12% 86%, rgba(255, 255, 255, 0.95), transparent),
                 radial-gradient(2px 2px at 44% 31%, rgba(238, 238, 238, 0.9), transparent),
                 radial-gradient(2px 2px at 76% 18%, rgba(255, 255, 255, 0.9), transparent),
-                radial-gradient(circle at 18% 12%, rgba(116, 158, 255, 0.19), transparent 30%),
-                radial-gradient(circle at 82% 78%, rgba(210, 190, 255, 0.15), transparent 34%),
-                linear-gradient(135deg, #060914 0%, #17233f 52%, #0b1022 100%);
+                radial-gradient(circle at 18% 12%, rgba(120, 240, 218, 0.2), transparent 30%),
+                radial-gradient(circle at 82% 78%, rgba(155, 170, 255, 0.17), transparent 34%),
+                linear-gradient(135deg, #031014 0%, #10363d 48%, #111635 100%);
             background-size: 520px 520px, 590px 590px, 660px 660px, 730px 730px, 800px 800px,
                              870px 870px, 760px 760px, 840px 840px, 920px 920px, auto, auto, auto;
             overflow-x: hidden;
@@ -52,7 +52,7 @@
             height: 48px;
             border: 1px solid rgba(255, 255, 255, 0.45);
             border-radius: 24px;
-            background: rgba(20, 20, 20, 0.62);
+            background: rgba(8, 31, 35, 0.68);
             color: white;
             cursor: pointer;
             z-index: 1002;
@@ -77,7 +77,7 @@
             padding: 10px 16px;
             border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 999px;
-            background: rgba(20, 20, 20, 0.62);
+            background: rgba(8, 31, 35, 0.68);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
@@ -98,8 +98,8 @@
 
         .site-nav a:hover,
         .site-nav a[aria-current="page"] {
-            color: white;
-            border-bottom-color: rgba(255, 255, 255, 0.62);
+            color: var(--accent);
+            border-bottom-color: rgba(158, 240, 220, 0.72);
         }
 
         .moon-top,
@@ -155,7 +155,7 @@
         }
 
         h3 {
-            color: white;
+            color: var(--accent);
             font-size: 1.22rem;
             margin-bottom: 8px;
         }
@@ -201,7 +201,7 @@
 
         .procedure-card:hover {
             transform: translateY(-3px);
-            border-color: rgba(255, 255, 255, 0.42);
+            border-color: rgba(158, 240, 220, 0.58);
         }
 
         .procedure-section {
@@ -234,7 +234,7 @@
             place-items: center;
             border: 1px solid var(--border);
             border-radius: 50%;
-            color: white;
+            color: var(--accent);
             font-family: 'Inter', sans-serif;
             font-size: 1.5rem;
             line-height: 1;
@@ -260,7 +260,7 @@
             border-radius: 999px;
             padding: 6px 12px;
             color: var(--text-sub);
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(158, 240, 220, 0.09);
             font-size: 0.88rem;
         }
 
