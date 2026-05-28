@@ -172,23 +172,6 @@
             isolation: isolate;
         }
 
-        .scroll-moon {
-            position: fixed;
-            top: 16vh;
-            right: clamp(-90px, -5vw, -30px);
-            width: clamp(190px, 28vw, 360px);
-            aspect-ratio: 1;
-            background: url("Lune 1 transparent.png") no-repeat center;
-            background-size: contain;
-            opacity: 0.18;
-            pointer-events: none;
-            z-index: 0;
-            filter: drop-shadow(0 0 45px rgba(210, 220, 255, 0.28)) blur(0.2px);
-            transform: translate3d(var(--moon-x, 0px), var(--moon-y, 0px), 0) rotate(var(--moon-rotate, -8deg));
-            transition: opacity 0.3s ease;
-            will-change: transform;
-        }
-
         .music-theme-toggle {
             position: fixed;
             top: 18px;
@@ -363,7 +346,6 @@
 
         body.music-theme .moon-top,
         body.music-theme .moon-bottom,
-        body.music-theme .scroll-moon,
         body.music-theme .stars-divider,
         body.music-theme .star-dust {
             display: none;
@@ -394,10 +376,8 @@
             background: url("Lune 1 transparent.png") no-repeat center;
             background-size: contain;
             opacity: 1;
-            animation: floatAnimation 4s ease-in-out infinite, spaceDrift 20s linear infinite, parallaxTop 1s ease-out forwards;
             filter: drop-shadow(0 4px 20px rgba(200, 180, 255, 0.3)) contrast(1.1) brightness(1.05);
             z-index: 10;
-            transform-style: preserve-3d;
         }
 
         /* LUNE EN BAS A GAUCHE */
@@ -411,9 +391,7 @@
             background-size: contain;
             opacity: 0.85;
             z-index: 9;
-            animation: floatAnimation 5s ease-in-out infinite reverse, spaceDriftReverse 25s linear infinite, parallaxBottom 1.5s ease-out forwards;
             filter: drop-shadow(0 4px 20px rgba(100, 150, 255, 0.25)) contrast(1.1) brightness(1.08);
-            transform-style: preserve-3d;
         }
 
         /* ETOILES DE SEPARATION */
@@ -484,6 +462,45 @@
             font-size: 2.5rem;
             margin-top: 0;
             font-style: italic;
+        }
+
+        .quick-links {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .quick-links h2,
+        #projets h2 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .quick-link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+        }
+
+        .quick-link {
+            display: grid;
+            place-items: center;
+            min-height: 58px;
+            padding: 12px 16px;
+            border: 1px solid rgba(216, 222, 245, 0.2);
+            border-radius: 18px;
+            background: rgba(53, 64, 94, 0.55);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .quick-link:hover {
+            transform: translateY(-3px);
+            border-color: rgba(216, 222, 245, 0.42);
+            background: rgba(74, 91, 130, 0.72);
         }
 
         /* Navigation */
@@ -746,44 +763,66 @@
     <button class="language-toggle" type="button" aria-label="Changer la langue" title="Changer la langue">FR</button>
     <nav class="site-nav" aria-label="Navigation principale">
         <a href="index.html#top" data-i18n="nav.home">Accueil</a>
-        <a href="index.html#raspberry" data-i18n="nav.project">Projet</a>
+        <a href="index.html#projets" data-i18n="nav.project">Projets</a>
         <a href="cv.html" data-i18n="nav.cv">CV</a>
         <a href="veille.html" data-i18n="nav.watch">Veille techno</a>
         <a href="procedure.html" data-i18n="nav.procedure">Proc&eacute;dures</a>
         <a href="entreprise.html" data-i18n="nav.company">Entreprise</a>
-        <a href="job.html" data-i18n="nav.job">Mission en alternance</a>
+        <a href="job.html" data-i18n="nav.job">Missions en alternance</a>
     </nav>
     <div class="moon-top"></div>
     <div class="moon-bottom"></div>
-    <div class="scroll-moon" aria-hidden="true"></div>
     <div class="side-vinyl" aria-hidden="true"></div>
 
     <header>
         <h1>Mathis Gil</h1>
-        <p class="tagline" data-i18n="home.tagline">Futur Expert IT</p>
+        <p class="tagline" data-i18n="home.tagline">Technicien syst&egrave;mes et r&eacute;seaux en alternance</p>
     </header>
 
     <div class="container">
         
         <section class="about-box">
             <h2 data-i18n="home.aboutTitle">&Agrave; propos</h2>
-            <p data-i18n="home.aboutText">Je suis &eacute;tudiant de 19 ans &agrave; M2S Formation, en BTS SIO option SISR, et alternant chez ATSI.</p>
+            <p data-i18n="home.aboutText">Je suis &eacute;tudiant de 19 ans en BTS SIO option SISR &agrave; M2S Formation, et alternant chez ATSI.</p>
+        </section>
+
+        <section class="quick-links" aria-label="Acc&egrave;s rapides">
+            <h2 data-i18n="home.quickTitle">Acc&egrave;s rapides</h2>
+            <div class="quick-link-grid">
+                <a class="quick-link" href="cv.html" data-i18n="home.quickCv">CV</a>
+                <a class="quick-link" href="lunoxe.html" data-i18n="home.quickRaspberry">Projet Raspberry Pi</a>
+                <a class="quick-link" href="image-deploiement.html" data-i18n="home.quickImage">Cr&eacute;ation d'image</a>
+                <a class="quick-link" href="job.html" data-i18n="home.quickMission">Missions en alternance</a>
+                <a class="quick-link" href="entreprise.html" data-i18n="home.quickCompany">Entreprise</a>
+                <a class="quick-link" href="procedure.html" data-i18n="home.quickProcedures">Proc&eacute;dures</a>
+                <a class="quick-link" href="veille.html" data-i18n="home.quickWatch">Veille techno</a>
+            </div>
         </section>
 
         <div class="stars-divider">&#10022; &#10038; &#10022;</div>
 
         <section id="projets">
-            <h2 style="font-family: 'Cinzel Decorative', serif; font-size: 3rem; margin-bottom: 30px; text-align: center;" data-i18n="home.projectsTitle">Mes Projets</h2>
+            <h2 data-i18n="home.projectsTitle">Mes Projets</h2>
             
             <div class="project-grid">
                 <div class="project-card" id="raspberry">
                     <div>
-                        <h3>Raspberry</h3>
+                        <h3 data-i18n="home.raspberryTitle">Projet Raspberry Pi</h3>
                         <p data-i18n="home.lunoxeDesc">Syst&egrave;me automatis&eacute; de capture de logs Wi-Fi conforme aux exigences de la CNIL.</p>
-                        <a href="lunoxe.html" class="project-link" data-i18n="home.docLink">Lire la Documentation &rarr;</a>
+                        <a href="lunoxe.html" class="project-link" data-i18n="home.docLink">Lire la documentation &rarr;</a>
                     </div>
                     <div class="tags">
                         <span class="tag">Python</span> <span class="tag" data-i18n="tag.network">R&eacute;seau</span> <span class="tag" data-i18n="tag.security">S&eacute;curit&eacute;</span>
+                    </div>
+                </div>
+                <div class="project-card" id="image-deploiement">
+                    <div>
+                        <h3 data-i18n="home.imageTitle">Cr&eacute;ation d'image de d&eacute;ploiement</h3>
+                        <p data-i18n="home.imageDesc">Pr&eacute;paration d'une image Windows 11 &agrave; jour avec Sysprep, VMware et FOG pour acc&eacute;l&eacute;rer le d&eacute;ploiement des postes.</p>
+                        <a href="image-deploiement.html" class="project-link" data-i18n="home.docLink">Lire la documentation &rarr;</a>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Windows 11</span> <span class="tag">FOG</span> <span class="tag">Sysprep</span>
                     </div>
                 </div>
             </div>
@@ -800,19 +839,30 @@
         const translations = {
             fr: {
                 title: 'Mathis | Portfolio IT',
-                'home.tagline': 'Futur Expert IT',
+                'home.tagline': 'Technicien syst&egrave;mes et r&eacute;seaux en alternance',
                 'home.aboutTitle': '&Agrave; propos',
-                'home.aboutText': "Je suis &eacute;tudiant de 19 ans &agrave; M2S Formation, en BTS SIO option SISR, et alternant chez ATSI.",
+                'home.aboutText': "Je suis &eacute;tudiant de 19 ans en BTS SIO option SISR &agrave; M2S Formation, et alternant chez ATSI.",
                 'nav.home': 'Accueil',
-                'nav.project': 'Projet',
+                'nav.project': 'Projets',
                 'nav.cv': 'CV',
                 'nav.watch': 'Veille techno',
                 'nav.procedure': 'Proc&eacute;dures',
                 'nav.company': 'Entreprise',
-                'nav.job': 'Mission en alternance',
+                'nav.job': 'Missions en alternance',
+                'home.quickTitle': 'Acc&egrave;s rapides',
+                'home.quickCv': 'CV',
+                'home.quickRaspberry': 'Projet Raspberry Pi',
+                'home.quickImage': 'Cr&eacute;ation d&rsquo;image',
+                'home.quickMission': 'Missions en alternance',
+                'home.quickCompany': 'Entreprise',
+                'home.quickProcedures': 'Proc&eacute;dures',
+                'home.quickWatch': 'Veille techno',
                 'home.projectsTitle': 'Mes Projets',
+                'home.raspberryTitle': 'Projet Raspberry Pi',
                 'home.lunoxeDesc': 'Syst&egrave;me automatis&eacute; de capture de logs Wi-Fi conforme aux exigences de la CNIL.',
-                'home.docLink': 'Lire la Documentation &rarr;',
+                'home.imageTitle': 'Cr&eacute;ation d&rsquo;image de d&eacute;ploiement',
+                'home.imageDesc': 'Pr&eacute;paration d&rsquo;une image Windows 11 &agrave; jour avec Sysprep, VMware et FOG pour acc&eacute;l&eacute;rer le d&eacute;ploiement des postes.',
+                'home.docLink': 'Lire la documentation &rarr;',
                 'tag.network': 'R&eacute;seau',
                 'tag.security': 'S&eacute;curit&eacute;',
                 'home.footer': '&copy; 2026 - Design Lunaire par Mathis'
@@ -823,14 +873,25 @@
                 'home.aboutTitle': 'About',
                 'home.aboutText': 'I am a 19-year-old student at M2S Formation in the BTS SIO SISR track, currently working as an apprentice at ATSI.',
                 'nav.home': 'Home',
-                'nav.project': 'Project',
+                'nav.project': 'Projects',
                 'nav.cv': 'CV',
                 'nav.watch': 'Tech watch',
                 'nav.procedure': 'Procedures',
                 'nav.company': 'Company',
-                'nav.job': 'Work-study mission',
+                'nav.job': 'Work-study missions',
+                'home.quickTitle': 'Quick access',
+                'home.quickCv': 'Resume',
+                'home.quickRaspberry': 'Raspberry Pi project',
+                'home.quickImage': 'Image creation',
+                'home.quickMission': 'Work-study missions',
+                'home.quickCompany': 'Company',
+                'home.quickProcedures': 'Procedures',
+                'home.quickWatch': 'Tech watch',
                 'home.projectsTitle': 'My Projects',
+                'home.raspberryTitle': 'Raspberry Pi Project',
                 'home.lunoxeDesc': 'Automated Wi-Fi log capture system compliant with CNIL requirements.',
+                'home.imageTitle': 'Deployment image creation',
+                'home.imageDesc': 'Preparation of an up-to-date Windows 11 image with Sysprep, VMware and FOG to speed up workstation deployment.',
                 'home.docLink': 'Read the Documentation &rarr;',
                 'tag.network': 'Network',
                 'tag.security': 'Security',
@@ -892,32 +953,6 @@
             }
         });
 
-        // Effet parallax au defilement
-        window.addEventListener('scroll', function() {
-            const scrolled = window.pageYOffset;
-            const rate = scrolled * -0.5;
-            const scrollMoon = document.querySelector('.scroll-moon');
-
-            // Appliquer l'effet parallax aux lunes decoratives
-            const moonTop = document.querySelector('.moon-top');
-            const moonBottom = document.querySelector('.moon-bottom');
-
-            if (scrollMoon) {
-                scrollMoon.style.setProperty('--moon-x', `${Math.min(scrolled * 0.08, 140)}px`);
-                scrollMoon.style.setProperty('--moon-y', `${Math.min(scrolled * 0.22, 420)}px`);
-                scrollMoon.style.setProperty('--moon-rotate', `${-8 + scrolled * 0.015}deg`);
-            }
-
-            if (moonTop) {
-                moonTop.style.transform = `translateY(${rate * 0.3}px)`;
-            }
-
-            if (moonBottom) {
-                moonBottom.style.transform = `translateY(${rate * 0.2}px)`;
-            }
-
-        });
-
         // Animation d'entree des elements
         const observerOptions = {
             threshold: 0.1,
@@ -934,7 +969,7 @@
         }, observerOptions);
 
         // Observer les elements avec animation
-        document.querySelectorAll('.project-card, .about-box').forEach(el => {
+        document.querySelectorAll('.project-card, .about-box, .quick-link').forEach(el => {
             el.style.opacity = '0';
             el.style.transform = 'translateY(30px)';
             el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';

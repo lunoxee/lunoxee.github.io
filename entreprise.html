@@ -284,6 +284,33 @@
             font-weight: 600;
             line-height: 1.3;
         }
+
+        .server-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        figure {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        figcaption {
+            padding: 10px 12px;
+            color: var(--text-sub);
+            font-size: 0.92rem;
+        }
         body::before {
             content: "";
             position: fixed;
@@ -340,12 +367,12 @@
     <button class="language-toggle" type="button" aria-label="Changer la langue" title="Changer la langue">FR</button>
     <nav class="site-nav" aria-label="Navigation principale">
         <a href="index.html#top" data-i18n="nav.home">Accueil</a>
-        <a href="index.html#raspberry" data-i18n="nav.project">Projet</a>
+        <a href="index.html#projets" data-i18n="nav.project">Projets</a>
         <a href="cv.html" data-i18n="nav.cv">CV</a>
         <a href="veille.html" data-i18n="nav.watch">Veille techno</a>
         <a href="procedure.html" data-i18n="nav.procedure">Proc&eacute;dures</a>
         <a href="entreprise.html" data-i18n="nav.company">Entreprise</a>
-        <a href="job.html" data-i18n="nav.job">Mission en alternance</a>
+        <a href="job.html" data-i18n="nav.job">Missions en alternance</a>
     </nav>
     <div class="moon-top"></div>
     <div class="moon-bottom"></div>
@@ -362,7 +389,21 @@
         </section>
         <section class="info-block">
             <h2 data-i18n="company.dayTitle">Journ&eacute;e type</h2>
-            <p class="day-text" data-i18n="company.dayText">Mes journ&eacute;es alternent entre support utilisateur, pr&eacute;paration de mat&eacute;riel, configuration de postes, suivi des demandes internes et interventions sur l'infrastructure.</p>
+            <p class="day-text" data-i18n="company.dayText">Mes journ&eacute;es alternent entre support aux utilisateurs, pr&eacute;paration de mat&eacute;riel, configuration de postes, suivi des demandes internes et interventions sur l'infrastructure.</p>
+        </section>
+        <section class="info-block">
+            <h2 data-i18n="company.serverTitle">Salle serveur</h2>
+            <p data-i18n="company.serverText">La salle serveur regroupe une partie de l'infrastructure interne : serveurs, baie r&eacute;seau, brassage, stockage et &eacute;quipements de supervision. C'est un environnement central pour le support, les d&eacute;ploiements et la continuit&eacute; de service.</p>
+            <div class="server-gallery">
+                <figure>
+                    <img src="assets/company/server-rack-1.jpeg" alt="Baie serveur avec serveurs et brassage r&eacute;seau">
+                    <figcaption data-i18n="company.serverCaption1">Vue d'ensemble de la baie avec les serveurs et le brassage r&eacute;seau.</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/company/server-rack-2.jpeg" alt="Baie r&eacute;seau avec routeur, switchs et NAS">
+                    <figcaption data-i18n="company.serverCaption2">Vue de la partie r&eacute;seau avec routeur, switchs, arriv&eacute;es fibre et stockage.</figcaption>
+                </figure>
+            </div>
         </section>
     </main>
 
@@ -373,35 +414,43 @@
                 title: 'Entreprise | Mathis',
                 'common.back': '← Retour au Portfolio',
                 'nav.home': 'Accueil',
-                'nav.project': 'Projet',
+                'nav.project': 'Projets',
                 'nav.cv': 'CV',
                 'nav.watch': 'Veille techno',
                 'nav.procedure': 'Proc&eacute;dures',
                 'nav.company': 'Entreprise',
-                'nav.job': 'Mission en alternance',
+                'nav.job': 'Missions en alternance',
                 'company.title': 'Entreprise',
                 'company.summary': 'Le Groupe ATSI, cr&eacute;&eacute; en 1988, est un r&eacute;seau national sp&eacute;cialis&eacute; dans la formation et le conseil en pr&eacute;vention des risques professionnels. L\'entreprise compte 230 collaborateurs, dont plus de 160 formateurs, et s\'appuie sur 29 centres de formation, 33 000 m&sup2; d\'ateliers techniques et 250 engins de manutention pour former environ 100 000 professionnels chaque ann&eacute;e. Elle propose des formations r&eacute;glementaires comme le CACES&reg;, l\'habilitation &eacute;lectrique, les travaux en hauteur, l\'AIPR, l\'ATEX, l\'IRVE ou les risques amiante, plomb et silice, ainsi que des formations m&eacute;tiers dans le BTP, la logistique et le g&eacute;nie &eacute;lectrique. ATSI dispose aussi d\'un bureau d\'&eacute;tudes pour accompagner les entreprises sur les probl&eacute;matiques li&eacute;es &agrave; l\'amiante et &agrave; la d&eacute;pollution des sols.',
                 'company.roleTitle': 'Mon r&ocirc;le',
                 'company.roleText': 'Mon r&ocirc;le consiste &agrave; accompagner les utilisateurs, pr&eacute;parer les postes de travail, g&eacute;rer certains &eacute;l&eacute;ments du domaine et participer &agrave; la maintenance des serveurs. Je contribue aussi &agrave; l\'installation d\'&eacute;quipements r&eacute;seau comme le Wi-Fi, les routeurs, les switchs et les imprimantes, ainsi qu\'&agrave; la pr&eacute;paration d\'images Windows pour faciliter les d&eacute;ploiements.',
                 'company.dayTitle': 'Journ&eacute;e type',
-                'company.dayText': 'Mes journ&eacute;es alternent entre support utilisateur, pr&eacute;paration de mat&eacute;riel, configuration de postes, suivi des demandes internes et interventions sur l\'infrastructure.'
+                'company.dayText': 'Mes journ&eacute;es alternent entre support aux utilisateurs, pr&eacute;paration de mat&eacute;riel, configuration de postes, suivi des demandes internes et interventions sur l\'infrastructure.',
+                'company.serverTitle': 'Salle serveur',
+                'company.serverText': 'La salle serveur regroupe une partie de l\'infrastructure interne : serveurs, baie r&eacute;seau, brassage, stockage et &eacute;quipements de supervision. C\'est un environnement central pour le support, les d&eacute;ploiements et la continuit&eacute; de service.',
+                'company.serverCaption1': 'Vue d&rsquo;ensemble de la baie avec les serveurs et le brassage r&eacute;seau.',
+                'company.serverCaption2': 'Vue de la partie r&eacute;seau avec routeur, switchs, arriv&eacute;es fibre et stockage.'
             },
             en: {
                 title: 'Company | Mathis',
                 'common.back': '← Back to Portfolio',
                 'nav.home': 'Home',
-                'nav.project': 'Project',
+                'nav.project': 'Projects',
                 'nav.cv': 'CV',
                 'nav.watch': 'Tech watch',
                 'nav.procedure': 'Procedures',
                 'nav.company': 'Company',
-                'nav.job': 'Work-study mission',
+                'nav.job': 'Work-study missions',
                 'company.title': 'Company',
                 'company.summary': 'Groupe ATSI, founded in 1988, is a national network specializing in training and consulting for occupational risk prevention. The company has 230 employees, including more than 160 trainers, and relies on 29 training centres, 33,000 m&sup2; of technical workshops and 250 handling machines to train around 100,000 professionals every year. It offers regulatory training such as CACES&reg;, electrical authorization, working at height, AIPR, ATEX, IRVE and asbestos, lead and silica risks, along with job-specific training in construction, logistics and electrical engineering. ATSI also has an engineering office supporting companies on asbestos-related topics and soil decontamination.',
                 'company.roleTitle': 'My role',
                 'company.roleText': 'My role is to support users, prepare workstations, manage some domain elements and help maintain servers. I also contribute to installing network equipment such as Wi-Fi, routers, switches and printers, and to preparing Windows images to make deployments easier.',
                 'company.dayTitle': 'Typical day',
-                'company.dayText': 'My days alternate between user support, equipment preparation, workstation configuration, internal request follow-up and infrastructure work.'
+                'company.dayText': 'My days alternate between user support, equipment preparation, workstation configuration, internal request follow-up and infrastructure work.',
+                'company.serverTitle': 'Server room',
+                'company.serverText': 'The server room hosts part of the internal infrastructure: servers, network rack, patching, storage and monitoring equipment. It is a central environment for support, deployments and service continuity.',
+                'company.serverCaption1': 'Overview of the rack with servers and network patching.',
+                'company.serverCaption2': 'Network area with router, switches, fibre links and storage.'
             }
         };
 

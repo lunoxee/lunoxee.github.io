@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cr&eacute;ation d'image de d&eacute;ploiement | Mathis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #071b1f;
+            --card-bg: rgba(15, 42, 48, 0.62);
+            --text-main: #f0fff9;
+            --text-sub: rgba(220, 247, 239, 0.82);
+            --border: rgba(158, 240, 220, 0.18);
+            --accent: #9ef0dc;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background:
+                radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(1px 1px at 22% 48%, rgba(238, 238, 238, 0.9), transparent),
+                radial-gradient(1px 1px at 35% 70%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(2px 2px at 12% 86%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2px 2px at 44% 31%, rgba(238, 238, 238, 0.9), transparent),
+                radial-gradient(circle at 18% 12%, rgba(120, 240, 218, 0.2), transparent 30%),
+                radial-gradient(circle at 82% 78%, rgba(155, 170, 255, 0.17), transparent 34%),
+                linear-gradient(135deg, #031014 0%, #10363d 48%, #111635 100%);
+            background-size: 520px 520px, 590px 590px, 660px 660px, 760px 760px, 840px 840px, auto, auto, auto;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        .language-toggle {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            width: 52px;
+            height: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 24px;
+            background: rgba(8, 31, 35, 0.68);
+            color: white;
+            cursor: pointer;
+            z-index: 1002;
+            display: grid;
+            place-items: center;
+            font-size: 0.86rem;
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .site-nav {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            width: min(920px, calc(100% - 108px));
+            display: flex;
+            justify-content: center;
+            gap: clamp(8px, 2vw, 22px);
+            flex-wrap: wrap;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: rgba(8, 31, 35, 0.68);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            transform: translateX(-50%);
+            z-index: 1001;
+        }
+
+        .site-nav a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            white-space: nowrap;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 4px;
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .site-nav a:hover,
+        .site-nav a[aria-current="page"] {
+            color: var(--accent);
+            border-bottom-color: rgba(158, 240, 220, 0.72);
+        }
+
+        .moon-top,
+        .moon-bottom {
+            position: fixed;
+            pointer-events: none;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.58;
+            z-index: 0;
+            filter: drop-shadow(0 0 34px rgba(210, 220, 255, 0.28));
+        }
+
+        .moon-top {
+            top: 28px;
+            right: 28px;
+            width: 145px;
+            height: 145px;
+            background-image: url("Lune 1 transparent.png");
+        }
+
+        .moon-bottom {
+            left: 22px;
+            bottom: 18px;
+            width: 190px;
+            height: 190px;
+            background-image: url("Lune 2 transparent.png");
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: min(1120px, calc(100% - 32px));
+            margin: 112px auto 72px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Cinzel Decorative', serif;
+        }
+
+        h1 {
+            font-size: clamp(2.6rem, 7vw, 5rem);
+            line-height: 0.98;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-size: clamp(1.45rem, 3vw, 2.1rem);
+            margin-bottom: 12px;
+        }
+
+        h3 {
+            color: var(--accent);
+            font-size: 1.12rem;
+            margin-bottom: 8px;
+        }
+
+        p,
+        li {
+            color: var(--text-sub);
+            font-size: 1.02rem;
+        }
+
+        .intro {
+            max-width: 820px;
+            margin-bottom: 28px;
+            font-size: 1.08rem;
+        }
+
+        .section,
+        .step-card,
+        figure {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+        }
+
+        .section {
+            padding: clamp(24px, 4vw, 42px);
+            margin-bottom: 18px;
+        }
+
+        .step-grid,
+        .tool-grid,
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .step-card {
+            padding: 18px;
+        }
+
+        ul,
+        ol {
+            padding-left: 22px;
+            margin-top: 10px;
+        }
+
+        figure {
+            overflow: hidden;
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        figcaption {
+            padding: 10px 12px;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .site-nav {
+                left: auto;
+                right: 12px;
+                width: calc(100% - 86px);
+                transform: none;
+            }
+
+            .site-nav a {
+                font-size: 0.82rem;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <button class="language-toggle" type="button" aria-label="Changer la langue" title="Changer la langue">FR</button>
+    <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html#top" data-i18n="nav.home">Accueil</a>
+        <a href="index.html#projets" data-i18n="nav.project">Projets</a>
+        <a href="cv.html" data-i18n="nav.cv">CV</a>
+        <a href="veille.html" data-i18n="nav.watch">Veille techno</a>
+        <a href="procedure.html" data-i18n="nav.procedure">Proc&eacute;dures</a>
+        <a href="entreprise.html" data-i18n="nav.company">Entreprise</a>
+        <a href="job.html" data-i18n="nav.job">Missions en alternance</a>
+    </nav>
+    <div class="moon-top"></div>
+    <div class="moon-bottom"></div>
+
+    <main class="container">
+        <h1 data-i18n="image.title">Cr&eacute;ation d'image de d&eacute;ploiement</h1>
+        <p class="intro" data-i18n="image.intro">Ce projet consiste &agrave; cr&eacute;er une image Windows 11 propre, &agrave; jour et pr&ecirc;te &agrave; &ecirc;tre d&eacute;ploy&eacute;e sur les postes de l'entreprise afin de r&eacute;duire le temps de pr&eacute;paration des ordinateurs.</p>
+
+        <section class="section">
+            <h2 data-i18n="image.contextTitle">Contexte</h2>
+            <p data-i18n="image.contextText">L'image utilis&eacute;e auparavant &eacute;tait ancienne. Apr&egrave;s chaque d&eacute;ploiement, il fallait encore installer de nombreuses mises &agrave; jour et ajouter de nouvelles applications apparues dans les besoins de l'entreprise.</p>
+            <p data-i18n="image.needText">Le besoin &eacute;tait donc de cr&eacute;er une image Windows 11 plus r&eacute;cente, standardis&eacute;e, compl&egrave;te et facilement d&eacute;ployable sur l'ensemble du parc informatique.</p>
+        </section>
+
+        <section class="section">
+            <h2 data-i18n="image.processTitle">Processus de cr&eacute;ation</h2>
+            <div class="step-grid">
+                <article class="step-card">
+                    <h3 data-i18n="image.step1Title">1. Repartir de l'ancienne image</h3>
+                    <p data-i18n="image.step1Text">L'ancienne image a &eacute;t&eacute; d&eacute;ploy&eacute;e dans une machine virtuelle VMware h&eacute;berg&eacute;e localement sur mon poste afin de travailler dans un environnement isol&eacute;.</p>
+                </article>
+                <article class="step-card">
+                    <h3 data-i18n="image.step2Title">2. Mettre le syst&egrave;me &agrave; jour</h3>
+                    <p data-i18n="image.step2Text">Windows 11 a &eacute;t&eacute; mis &agrave; jour pour limiter le nombre d'op&eacute;rations &agrave; effectuer apr&egrave;s le d&eacute;ploiement sur un nouveau poste.</p>
+                </article>
+                <article class="step-card">
+                    <h3 data-i18n="image.step3Title">3. Installer les applications utiles</h3>
+                    <p data-i18n="image.step3Text">Les applications utilis&eacute;es dans l'entreprise ont &eacute;t&eacute; ajout&eacute;es, notamment QuizzBox, Microsoft Office, le VPN et les applications m&eacute;tier.</p>
+                </article>
+                <article class="step-card">
+                    <h3 data-i18n="image.step4Title">4. G&eacute;n&eacute;raliser avec Sysprep</h3>
+                    <p data-i18n="image.step4Text">Sysprep supprime les informations propres &agrave; la machine, comme le SID Windows, pour rendre l'image g&eacute;n&eacute;rique et d&eacute;ployable sur d'autres ordinateurs.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 data-i18n="image.captureTitle">Capture et d&eacute;ploiement avec FOG</h2>
+            <p data-i18n="image.captureText">Apr&egrave;s Sysprep, il ne faut plus red&eacute;marrer sur Windows avant la capture, afin de conserver l'&eacute;tat g&eacute;n&eacute;ralis&eacute; de l'image. La capture est ensuite r&eacute;alis&eacute;e avec le serveur FOG, une solution Linux open source capable de capturer et d&eacute;ployer des images syst&egrave;me.</p>
+            <div class="tool-grid">
+                <article class="step-card">
+                    <h3 data-i18n="image.auto1Title">Jonction au domaine</h3>
+                    <p data-i18n="image.auto1Text">FOG peut faciliter la jonction automatique des postes au domaine de l'entreprise.</p>
+                </article>
+                <article class="step-card">
+                    <h3 data-i18n="image.auto2Title">Nom des postes</h3>
+                    <p data-i18n="image.auto2Text">Le serveur peut aider &agrave; attribuer automatiquement un nom aux machines d&eacute;ploy&eacute;es.</p>
+                </article>
+                <article class="step-card">
+                    <h3 data-i18n="image.auto3Title">D&eacute;ploiement automatis&eacute;</h3>
+                    <p data-i18n="image.auto3Text">Une fois l'image captur&eacute;e, elle peut &ecirc;tre red&eacute;ploy&eacute;e rapidement sur plusieurs ordinateurs.</p>
+                </article>
+            </div>
+            <div class="media-grid">
+                <figure>
+                    <img src="assets/procedure-fog/image9.png" alt="Param&egrave;tres d'image dans FOG">
+                    <figcaption data-i18n="image.caption1">Exemple de configuration d'une image dans l'interface FOG.</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/procedure-fog/image11.png" alt="T&acirc;che de d&eacute;ploiement FOG">
+                    <figcaption data-i18n="image.caption2">FOG permet de lancer des t&acirc;ches de d&eacute;ploiement depuis l'interface web.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 data-i18n="image.resultTitle">R&eacute;sultat attendu</h2>
+            <p data-i18n="image.resultText">La nouvelle image permet de gagner du temps lors de la pr&eacute;paration des postes, de limiter les oublis d'installation et d'obtenir un environnement plus homog&egrave;ne pour les utilisateurs.</p>
+        </section>
+    </main>
+
+    <script>
+        const languageButton = document.querySelector('.language-toggle');
+        const translations = {
+            fr: {
+                title: 'Cr&eacute;ation d&rsquo;image de d&eacute;ploiement | Mathis',
+                'nav.home': 'Accueil',
+                'nav.project': 'Projets',
+                'nav.cv': 'CV',
+                'nav.watch': 'Veille techno',
+                'nav.procedure': 'Proc&eacute;dures',
+                'nav.company': 'Entreprise',
+                'nav.job': 'Missions en alternance',
+                'image.title': 'Cr&eacute;ation d&rsquo;image de d&eacute;ploiement',
+                'image.intro': 'Ce projet consiste &agrave; cr&eacute;er une image Windows 11 propre, &agrave; jour et pr&ecirc;te &agrave; &ecirc;tre d&eacute;ploy&eacute;e sur les postes de l&rsquo;entreprise afin de r&eacute;duire le temps de pr&eacute;paration des ordinateurs.',
+                'image.contextTitle': 'Contexte',
+                'image.contextText': 'L&rsquo;image utilis&eacute;e auparavant &eacute;tait ancienne. Apr&egrave;s chaque d&eacute;ploiement, il fallait encore installer de nombreuses mises &agrave; jour et ajouter de nouvelles applications apparues dans les besoins de l&rsquo;entreprise.',
+                'image.needText': 'Le besoin &eacute;tait donc de cr&eacute;er une image Windows 11 plus r&eacute;cente, standardis&eacute;e, compl&egrave;te et facilement d&eacute;ployable sur l&rsquo;ensemble du parc informatique.',
+                'image.processTitle': 'Processus de cr&eacute;ation',
+                'image.step1Title': '1. Repartir de l&rsquo;ancienne image',
+                'image.step1Text': 'L&rsquo;ancienne image a &eacute;t&eacute; d&eacute;ploy&eacute;e dans une machine virtuelle VMware h&eacute;berg&eacute;e localement sur mon poste afin de travailler dans un environnement isol&eacute;.',
+                'image.step2Title': '2. Mettre le syst&egrave;me &agrave; jour',
+                'image.step2Text': 'Windows 11 a &eacute;t&eacute; mis &agrave; jour pour limiter le nombre d&rsquo;op&eacute;rations &agrave; effectuer apr&egrave;s le d&eacute;ploiement sur un nouveau poste.',
+                'image.step3Title': '3. Installer les applications utiles',
+                'image.step3Text': 'Les applications utilis&eacute;es dans l&rsquo;entreprise ont &eacute;t&eacute; ajout&eacute;es, notamment QuizzBox, Microsoft Office, le VPN et les applications m&eacute;tier.',
+                'image.step4Title': '4. G&eacute;n&eacute;raliser avec Sysprep',
+                'image.step4Text': 'Sysprep supprime les informations propres &agrave; la machine, comme le SID Windows, pour rendre l&rsquo;image g&eacute;n&eacute;rique et d&eacute;ployable sur d&rsquo;autres ordinateurs.',
+                'image.captureTitle': 'Capture et d&eacute;ploiement avec FOG',
+                'image.captureText': 'Apr&egrave;s Sysprep, il ne faut plus red&eacute;marrer sur Windows avant la capture, afin de conserver l&rsquo;&eacute;tat g&eacute;n&eacute;ralis&eacute; de l&rsquo;image. La capture est ensuite r&eacute;alis&eacute;e avec le serveur FOG, une solution Linux open source capable de capturer et d&eacute;ployer des images syst&egrave;me.',
+                'image.auto1Title': 'Jonction au domaine',
+                'image.auto1Text': 'FOG peut faciliter la jonction automatique des postes au domaine de l&rsquo;entreprise.',
+                'image.auto2Title': 'Nom des postes',
+                'image.auto2Text': 'Le serveur peut aider &agrave; attribuer automatiquement un nom aux machines d&eacute;ploy&eacute;es.',
+                'image.auto3Title': 'D&eacute;ploiement automatis&eacute;',
+                'image.auto3Text': 'Une fois l&rsquo;image captur&eacute;e, elle peut &ecirc;tre red&eacute;ploy&eacute;e rapidement sur plusieurs ordinateurs.',
+                'image.caption1': 'Exemple de configuration d&rsquo;une image dans l&rsquo;interface FOG.',
+                'image.caption2': 'FOG permet de lancer des t&acirc;ches de d&eacute;ploiement depuis l&rsquo;interface web.',
+                'image.resultTitle': 'R&eacute;sultat attendu',
+                'image.resultText': 'La nouvelle image permet de gagner du temps lors de la pr&eacute;paration des postes, de limiter les oublis d&rsquo;installation et d&rsquo;obtenir un environnement plus homog&egrave;ne pour les utilisateurs.'
+            },
+            en: {
+                title: 'Deployment image creation | Mathis',
+                'nav.home': 'Home',
+                'nav.project': 'Projects',
+                'nav.cv': 'CV',
+                'nav.watch': 'Tech watch',
+                'nav.procedure': 'Procedures',
+                'nav.company': 'Company',
+                'nav.job': 'Work-study missions',
+                'image.title': 'Deployment image creation',
+                'image.intro': 'This project consists of creating a clean, up-to-date Windows 11 image ready to be deployed on company workstations to reduce computer preparation time.',
+                'image.contextTitle': 'Context',
+                'image.contextText': 'The image used previously was old. After each deployment, many updates still had to be installed and new applications had to be added to match company needs.',
+                'image.needText': 'The goal was therefore to create a more recent, standardized and complete Windows 11 image that could be deployed easily across the IT fleet.',
+                'image.processTitle': 'Creation process',
+                'image.step1Title': '1. Start from the old image',
+                'image.step1Text': 'The old image was deployed in a VMware virtual machine hosted locally on my workstation so I could work in an isolated environment.',
+                'image.step2Title': '2. Update the system',
+                'image.step2Text': 'Windows 11 was updated to reduce the number of operations needed after deployment on a new workstation.',
+                'image.step3Title': '3. Install useful applications',
+                'image.step3Text': 'Company applications were added, including QuizzBox, Microsoft Office, the VPN and business applications.',
+                'image.step4Title': '4. Generalize with Sysprep',
+                'image.step4Text': 'Sysprep removes machine-specific information, such as the Windows SID, to make the image generic and deployable on other computers.',
+                'image.captureTitle': 'Capture and deployment with FOG',
+                'image.captureText': 'After Sysprep, Windows must not be restarted before capture in order to preserve the generalized state of the image. The capture is then performed with the FOG server, an open-source Linux solution able to capture and deploy system images.',
+                'image.auto1Title': 'Domain join',
+                'image.auto1Text': 'FOG can help automatically join workstations to the company domain.',
+                'image.auto2Title': 'Workstation naming',
+                'image.auto2Text': 'The server can help assign names automatically to deployed machines.',
+                'image.auto3Title': 'Automated deployment',
+                'image.auto3Text': 'Once the image is captured, it can be redeployed quickly on several computers.',
+                'image.caption1': 'Example of image configuration in the FOG interface.',
+                'image.caption2': 'FOG can launch deployment tasks from its web interface.',
+                'image.resultTitle': 'Expected result',
+                'image.resultText': 'The new image saves time when preparing workstations, limits installation oversights and provides a more consistent environment for users.'
+            }
+        };
+
+        function applyLanguage(language) {
+            const dictionary = translations[language] || translations.fr;
+            document.documentElement.lang = language;
+            document.title = dictionary.title;
+            document.querySelectorAll('[data-i18n]').forEach((element) => {
+                const key = element.dataset.i18n;
+                if (dictionary[key]) {
+                    element.innerHTML = dictionary[key];
+                }
+            });
+            languageButton.textContent = language.toUpperCase();
+            localStorage.setItem('portfolio-language', language);
+        }
+
+        const savedLanguage = localStorage.getItem('portfolio-language') || localStorage.getItem('portfolio-lang') || 'fr';
+        applyLanguage(savedLanguage);
+
+        languageButton?.addEventListener('click', () => {
+            const currentLanguage = localStorage.getItem('portfolio-language') || localStorage.getItem('portfolio-lang') || 'fr';
+            applyLanguage(currentLanguage === 'fr' ? 'en' : 'fr');
+        });
+    </script>
+</body>
+</html>

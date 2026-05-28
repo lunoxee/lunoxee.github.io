@@ -294,6 +294,49 @@
             font-weight: 600;
         }
 
+        .fact-grid,
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .fact-card,
+        figure {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+
+        .fact-card {
+            padding: 18px;
+        }
+
+        .fact-card strong {
+            display: block;
+            margin-bottom: 6px;
+            color: white;
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        figcaption {
+            padding: 10px 12px;
+            color: var(--text-sub);
+            font-size: 0.92rem;
+        }
+
+        .wide {
+            grid-column: 1 / -1;
+        }
+
         .stars {
             text-align: center;
             font-size: 1.5rem;
@@ -651,12 +694,12 @@
     <button class="language-toggle" type="button" aria-label="Changer la langue" title="Changer la langue">FR</button>
     <nav class="site-nav" aria-label="Navigation principale">
         <a href="index.html#top" data-i18n="nav.home">Accueil</a>
-        <a href="index.html#raspberry" data-i18n="nav.project">Projet</a>
+        <a href="index.html#projets" data-i18n="nav.project">Projets</a>
         <a href="cv.html" data-i18n="nav.cv">CV</a>
         <a href="veille.html" data-i18n="nav.watch">Veille techno</a>
         <a href="procedure.html" data-i18n="nav.procedure">Proc&eacute;dures</a>
         <a href="entreprise.html" data-i18n="nav.company">Entreprise</a>
-        <a href="job.html" data-i18n="nav.job">Mission en alternance</a>
+        <a href="job.html" data-i18n="nav.job">Missions en alternance</a>
     </nav>
     <div class="moon-top"></div>
     <div class="moon-bottom"></div>
@@ -665,39 +708,64 @@
 
     <div class="container">
         <header>
-            <h1 data-i18n="lunoxe.title">Raspberry</h1>
-            <p style="color: var(--text-sub);" data-i18n="lunoxe.subtitle">Documentation Technique : Capture et Gestion des Logs</p>
+            <h1 data-i18n="lunoxe.title">Projet Raspberry Pi</h1>
+            <p style="color: var(--text-sub);" data-i18n="lunoxe.subtitle">Documentation technique : capture et gestion des logs</p>
         </header>
 
         <section class="doc-section">
-            <h2 data-i18n="lunoxe.needTitle">Besoin du projet</h2>
-            <p data-i18n="lunoxe.needText">L’entreprise possède un Wi-Fi ouvert au public. Selon la <span class="highlight">CNIL</span>, toute entreprise disposant d’un tel réseau doit conserver les journaux de connexion (logs) pendant <strong>un an</strong> afin d’identifier l’origine d’un éventuel usage frauduleux.</p>
-            <p data-i18n="lunoxe.traceIntro">Les informations à tracer impérativement sont :</p>
+            <h2 data-i18n="lunoxe.needTitle">Contexte et besoin</h2>
+            <p data-i18n="lunoxe.needText">ATSI propose un Wi-Fi ouvert au public pour les personnes venant en formation. Pour rester conforme aux attentes de la CNIL, l'entreprise doit conserver les journaux de connexion pendant <strong>un an</strong> afin de pouvoir retrouver l'origine d'un usage frauduleux ou illégal du réseau invité.</p>
+            <p data-i18n="lunoxe.traceIntro">Les logs doivent permettre de retrouver les informations essentielles :</p>
             <ul>
-                <li data-i18n="lunoxe.trace1">Date et heure de la connexion</li>
-                <li data-i18n="lunoxe.trace2">MAC source et destination</li>
-                <li data-i18n="lunoxe.trace3">IP source et destination</li>
-                <li data-i18n="lunoxe.trace4">Ports source et destination</li>
+                <li data-i18n="lunoxe.trace1">la date et l'heure de la connexion ;</li>
+                <li data-i18n="lunoxe.trace2">les adresses MAC source et destination ;</li>
+                <li data-i18n="lunoxe.trace3">les adresses IP source et destination ;</li>
+                <li data-i18n="lunoxe.trace4">les ports source et destination.</li>
             </ul>
+            <div class="fact-grid">
+                <div class="fact-card" data-i18n="lunoxe.fact1"><strong>Objectif</strong> Capturer les traces sans demander d'action aux utilisateurs du Wi-Fi invité.</div>
+                <div class="fact-card" data-i18n="lunoxe.fact2"><strong>Stockage</strong> Envoyer les fichiers vers un partage NAS pour éviter le stockage local sur le Raspberry Pi.</div>
+                <div class="fact-card" data-i18n="lunoxe.fact3"><strong>Fréquence</strong> Export automatique des logs toutes les 10 minutes pendant les tests.</div>
+            </div>
         </section>
 
         <div class="stars">✦ ✶ ✦</div>
 
         <section class="doc-section">
-            <h2 data-i18n="lunoxe.researchTitle">Recherche et Solution</h2>
-            <p data-i18n="lunoxe.researchText">Après avoir étudié des solutions comme les portails captifs ou Squid, nous avons choisi <span class="highlight">tcpdump</span> pour sa capacité à capturer les paquets en ligne de commande sans action de l'utilisateur.</p>
-            <h3 data-i18n="lunoxe.optimTitle">Optimisations :</h3>
-            <p data-i18n="lunoxe.optimText">Le script a été développé en <strong>Python</strong> pour faciliter l'exploitation future sur une interface web. Les fichiers sont automatiquement compressés pour économiser de l'espace sur le stockage NAS.</p>
+            <h2 data-i18n="lunoxe.researchTitle">Recherche de solution</h2>
+            <p data-i18n="lunoxe.researchText">La première piste étudiée était le portail captif, mais cette solution repose sur une action de l'utilisateur au moment de la connexion. Ce fonctionnement risquait de créer des demandes d'assistance et ne correspondait pas à l'objectif : capturer les traces sans complexifier l'accès au Wi-Fi.</p>
+            <p data-i18n="lunoxe.squidText">La deuxième piste était <span class="highlight">Squid</span>, un serveur proxy capable de journaliser les connexions et de filtrer certains domaines. Il était intéressant pour le contrôle du trafic, mais insuffisant seul pour collecter toutes les informations demandées, sauf à l'associer à d'autres solutions souvent payantes ou trop limitées.</p>
+            <p data-i18n="lunoxe.tcpdumpText">La solution retenue est donc <span class="highlight">tcpdump</span>, un analyseur de paquets en ligne de commande. En ajustant les filtres, il permet de capturer précisément les champs nécessaires : IP, ports, adresses MAC, date, heure et destination réseau.</p>
         </section>
 
         <section class="doc-section">
-            <h2 data-i18n="lunoxe.securityTitle">Sécurité de l'Infrastructure</h2>
-            <p data-i18n="lunoxe.securityText">Pour sécuriser le Raspberry Pi, plusieurs mesures critiques ont été appliquées:</p>
+            <h2 data-i18n="lunoxe.environmentTitle">Maquette et architecture</h2>
+            <p data-i18n="lunoxe.environmentText">Les tests ont été réalisés sur une maquette proche de la configuration des centres ATSI. La seule différence notable concernait le nombre de ports du switch. Comme l'équipe n'a pas directement la main sur le routeur Orange, les changements liés aux VLAN doivent passer par un ticket afin d'éviter les erreurs de configuration et les boucles réseau.</p>
+            <p data-i18n="lunoxe.mirrorText">Le Raspberry Pi récupère les paquets via un port miroir du switch. Cette approche permet d'observer le trafic du Wi-Fi invité sans modifier l'expérience des utilisateurs connectés.</p>
+            <div class="media-grid">
+                <figure class="wide">
+                    <img src="assets/projects/raspberry/doc-logs-illustration.png" alt="Schéma de la maquette réseau avec switch, borne Wi-Fi et Raspberry Pi">
+                    <figcaption data-i18n="lunoxe.archCaption">Schéma de la maquette : le Raspberry Pi reçoit le trafic via le miroir de port du switch.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2 data-i18n="lunoxe.optimTitle">Optimisations</h2>
+            <p data-i18n="lunoxe.optimText">Après les premiers tests, les filtres ont été ajustés pour supprimer les informations inutiles, notamment les traces du VLAN 1 qui n'est pas accessible au public. Cela rend les fichiers plus lisibles et limite l'espace consommé sur le NAS.</p>
+            <p data-i18n="lunoxe.pythonText">Le script d'export a été repris en <strong>Python</strong> afin de faciliter les évolutions futures, notamment l'affichage des logs dans une interface web. Les fichiers sont aussi compressés automatiquement en fin de traitement.</p>
+            <p data-i18n="lunoxe.deployText">Pour le déploiement final, l'objectif est d'utiliser six Raspberry Pi, un par site. Une image du premier Raspberry sera créée puis répliquée sur les autres ; il restera ensuite à adapter l'adresse IP et le chemin du partage NAS selon le site.</p>
+        </section>
+
+        <section class="doc-section">
+            <h2 data-i18n="lunoxe.securityTitle">Sécurité de l'infrastructure</h2>
+            <p data-i18n="lunoxe.securityText">Le Raspberry Pi étant connecté à l'infrastructure réseau, plusieurs mesures de durcissement ont été appliquées :</p>
             <ul>
-                <li data-i18n="lunoxe.security1">Désactivation de l'authentification par mot de passe (clés SSH privées uniquement).</li>
-                <li data-i18n="lunoxe.security2">Changement du port SSH par défaut vers le <span class="highlight">port 2222</span>.</li>
-                <li data-i18n="lunoxe.security3">Installation de <span class="highlight">Fail2Ban</span> pour bloquer les tentatives d'intrusion.</li>
-                <li data-i18n="lunoxe.security4">Limitation des connexions simultanées et restriction des privilèges.</li>
+                <li data-i18n="lunoxe.security1">désactivation de l'authentification SSH par mot de passe ;</li>
+                <li data-i18n="lunoxe.security2">connexion uniquement par paire de clés publique/privée ;</li>
+                <li data-i18n="lunoxe.security3">changement du port SSH par défaut vers le <span class="highlight">port 2222</span> ;</li>
+                <li data-i18n="lunoxe.security4">restriction des connexions simultanées et utilisation d'un compte sans privilèges élevés ;</li>
+                <li data-i18n="lunoxe.security5">mise en place de <span class="highlight">Fail2Ban</span> pour bloquer les tentatives d'intrusion répétées.</li>
             </ul>
         </section>
 
@@ -705,7 +773,14 @@
 
         <section class="doc-section">
             <h2 data-i18n="lunoxe.resultsTitle">Résultats</h2>
-            <p data-i18n="lunoxe.resultsText">Le système envoie automatiquement les logs toutes les <strong>10 minutes</strong> vers un dossier partagé sur le NAS au format Excel. Aucune donnée n'est stockée localement sur le Raspberry Pi, garantissant une meilleure résilience.</p>
+            <p data-i18n="lunoxe.resultsText">Le Raspberry Pi capture correctement l'activité du Wi-Fi invité et exporte automatiquement les logs vers un dossier partagé du NAS. Les fichiers sont exploitables dans Excel, compressés pour limiter l'espace utilisé, et aucune donnée n'est conservée localement sur le Raspberry Pi.</p>
+            <p data-i18n="lunoxe.resilienceText">Ce fonctionnement améliore la résilience : en cas de coupure, la collecte peut reprendre sans intervention lourde. Le projet répond au besoin initial et prépare aussi une future interface web de consultation des logs.</p>
+            <div class="media-grid">
+                <figure class="wide">
+                    <img src="assets/projects/raspberry/logs-example.png" alt="Exemple de logs réseau exportés depuis le Raspberry Pi">
+                    <figcaption data-i18n="lunoxe.logsCaption">Exemple de logs récupérés : horodatage, adresses MAC, IP, ports et domaine contacté.</figcaption>
+                </figure>
+            </div>
         </section>
 
         <footer>
@@ -718,68 +793,96 @@
         const translations = {
             fr: {
                 title: 'Projet Raspberry | Documentation',
-                'lunoxe.title': 'Projet Raspberry',
+                'lunoxe.title': 'Projet Raspberry Pi',
                 'common.back': '← Retour au Portfolio',
                 'nav.home': 'Accueil',
-                'nav.project': 'Projet',
+                'nav.project': 'Projets',
                 'nav.cv': 'CV',
                 'nav.watch': 'Veille techno',
                 'nav.procedure': 'Proc&eacute;dures',
                 'nav.company': 'Entreprise',
-                'nav.job': 'Mission en alternance',
-                'lunoxe.subtitle': 'Documentation Technique : Capture et Gestion des Logs',
-                'lunoxe.needTitle': 'Besoin du projet',
-                'lunoxe.needText': 'L’entreprise possède un Wi-Fi ouvert au public. Selon la <span class="highlight">CNIL</span>, toute entreprise disposant d’un tel réseau doit conserver les journaux de connexion (logs) pendant <strong>un an</strong> afin d’identifier l’origine d’un éventuel usage frauduleux.',
-                'lunoxe.traceIntro': 'Les informations à tracer impérativement sont :',
-                'lunoxe.trace1': 'Date et heure de la connexion',
-                'lunoxe.trace2': 'MAC source et destination',
-                'lunoxe.trace3': 'IP source et destination',
-                'lunoxe.trace4': 'Ports source et destination',
-                'lunoxe.researchTitle': 'Recherche et Solution',
-                'lunoxe.researchText': 'Après avoir étudié des solutions comme les portails captifs ou Squid, nous avons choisi <span class="highlight">tcpdump</span> pour sa capacité à capturer les paquets en ligne de commande sans action de l’utilisateur.',
-                'lunoxe.optimTitle': 'Optimisations :',
-                'lunoxe.optimText': "Le script a été développé en <strong>Python</strong> pour faciliter l'exploitation future sur une interface web. Les fichiers sont automatiquement compressés pour économiser de l'espace sur le stockage NAS.",
-                'lunoxe.securityTitle': "Sécurité de l'Infrastructure",
-                'lunoxe.securityText': 'Pour sécuriser le Raspberry Pi, plusieurs mesures critiques ont été appliquées:',
-                'lunoxe.security1': "Désactivation de l'authentification par mot de passe (clés SSH privées uniquement).",
-                'lunoxe.security2': 'Changement du port SSH par défaut vers le <span class="highlight">port 2222</span>.',
-                'lunoxe.security3': 'Installation de <span class="highlight">Fail2Ban</span> pour bloquer les tentatives d’intrusion.',
-                'lunoxe.security4': 'Limitation des connexions simultanées et restriction des privilèges.',
-                'lunoxe.resultsTitle': 'Résultats',
-                'lunoxe.resultsText': "Le système envoie automatiquement les logs toutes les <strong>10 minutes</strong> vers un dossier partagé sur le NAS au format Excel. Aucune donnée n'est stockée localement sur le Raspberry Pi, garantissant une meilleure résilience.",
+                'nav.job': 'Missions en alternance',
+                'lunoxe.subtitle': 'Documentation technique : capture et gestion des logs',
+                'lunoxe.needTitle': 'Contexte et besoin',
+                'lunoxe.needText': 'ATSI propose un Wi-Fi ouvert au public pour les personnes venant en formation. Pour rester conforme aux attentes de la CNIL, l&rsquo;entreprise doit conserver les journaux de connexion pendant <strong>un an</strong> afin de pouvoir retrouver l&rsquo;origine d&rsquo;un usage frauduleux ou ill&eacute;gal du r&eacute;seau invit&eacute;.',
+                'lunoxe.traceIntro': 'Les logs doivent permettre de retrouver les informations essentielles :',
+                'lunoxe.trace1': 'la date et l&rsquo;heure de la connexion ;',
+                'lunoxe.trace2': 'les adresses MAC source et destination ;',
+                'lunoxe.trace3': 'les adresses IP source et destination ;',
+                'lunoxe.trace4': 'les ports source et destination.',
+                'lunoxe.fact1': '<strong>Objectif</strong> Capturer les traces sans demander d&rsquo;action aux utilisateurs du Wi-Fi invit&eacute;.',
+                'lunoxe.fact2': '<strong>Stockage</strong> Envoyer les fichiers vers un partage NAS pour &eacute;viter le stockage local sur le Raspberry Pi.',
+                'lunoxe.fact3': '<strong>Fr&eacute;quence</strong> Export automatique des logs toutes les 10 minutes pendant les tests.',
+                'lunoxe.researchTitle': 'Recherche de solution',
+                'lunoxe.researchText': 'La premi&egrave;re piste &eacute;tudi&eacute;e &eacute;tait le portail captif, mais cette solution repose sur une action de l&rsquo;utilisateur au moment de la connexion. Ce fonctionnement risquait de cr&eacute;er des demandes d&rsquo;assistance et ne correspondait pas &agrave; l&rsquo;objectif : capturer les traces sans complexifier l&rsquo;acc&egrave;s au Wi-Fi.',
+                'lunoxe.squidText': 'La deuxi&egrave;me piste &eacute;tait <span class="highlight">Squid</span>, un serveur proxy capable de journaliser les connexions et de filtrer certains domaines. Il &eacute;tait int&eacute;ressant pour le contr&ocirc;le du trafic, mais insuffisant seul pour collecter toutes les informations demand&eacute;es, sauf &agrave; l&rsquo;associer &agrave; d&rsquo;autres solutions souvent payantes ou trop limit&eacute;es.',
+                'lunoxe.tcpdumpText': 'La solution retenue est donc <span class="highlight">tcpdump</span>, un analyseur de paquets en ligne de commande. En ajustant les filtres, il permet de capturer pr&eacute;cis&eacute;ment les champs n&eacute;cessaires : IP, ports, adresses MAC, date, heure et destination r&eacute;seau.',
+                'lunoxe.environmentTitle': 'Maquette et architecture',
+                'lunoxe.environmentText': 'Les tests ont &eacute;t&eacute; r&eacute;alis&eacute;s sur une maquette proche de la configuration des centres ATSI. La seule diff&eacute;rence notable concernait le nombre de ports du switch. Comme l&rsquo;&eacute;quipe n&rsquo;a pas directement la main sur le routeur Orange, les changements li&eacute;s aux VLAN doivent passer par un ticket afin d&rsquo;&eacute;viter les erreurs de configuration et les boucles r&eacute;seau.',
+                'lunoxe.mirrorText': 'Le Raspberry Pi r&eacute;cup&egrave;re les paquets via un port miroir du switch. Cette approche permet d&rsquo;observer le trafic du Wi-Fi invit&eacute; sans modifier l&rsquo;exp&eacute;rience des utilisateurs connect&eacute;s.',
+                'lunoxe.archCaption': 'Sch&eacute;ma de la maquette : le Raspberry Pi re&ccedil;oit le trafic via le miroir de port du switch.',
+                'lunoxe.optimTitle': 'Optimisations',
+                'lunoxe.optimText': 'Apr&egrave;s les premiers tests, les filtres ont &eacute;t&eacute; ajust&eacute;s pour supprimer les informations inutiles, notamment les traces du VLAN 1 qui n&rsquo;est pas accessible au public. Cela rend les fichiers plus lisibles et limite l&rsquo;espace consomm&eacute; sur le NAS.',
+                'lunoxe.pythonText': 'Le script d&rsquo;export a &eacute;t&eacute; repris en <strong>Python</strong> afin de faciliter les &eacute;volutions futures, notamment l&rsquo;affichage des logs dans une interface web. Les fichiers sont aussi compress&eacute;s automatiquement en fin de traitement.',
+                'lunoxe.deployText': 'Pour le d&eacute;ploiement final, l&rsquo;objectif est d&rsquo;utiliser six Raspberry Pi, un par site. Une image du premier Raspberry sera cr&eacute;&eacute;e puis r&eacute;pliqu&eacute;e sur les autres ; il restera ensuite &agrave; adapter l&rsquo;adresse IP et le chemin du partage NAS selon le site.',
+                'lunoxe.securityTitle': 'S&eacute;curit&eacute; de l&rsquo;infrastructure',
+                'lunoxe.securityText': 'Le Raspberry Pi &eacute;tant connect&eacute; &agrave; l&rsquo;infrastructure r&eacute;seau, plusieurs mesures de durcissement ont &eacute;t&eacute; appliqu&eacute;es :',
+                'lunoxe.security1': 'd&eacute;sactivation de l&rsquo;authentification SSH par mot de passe ;',
+                'lunoxe.security2': 'connexion uniquement par paire de cl&eacute;s publique/priv&eacute;e ;',
+                'lunoxe.security3': 'changement du port SSH par d&eacute;faut vers le <span class="highlight">port 2222</span> ;',
+                'lunoxe.security4': 'restriction des connexions simultan&eacute;es et utilisation d&rsquo;un compte sans privil&egrave;ges &eacute;lev&eacute;s ;',
+                'lunoxe.security5': 'mise en place de <span class="highlight">Fail2Ban</span> pour bloquer les tentatives d&rsquo;intrusion r&eacute;p&eacute;t&eacute;es.',
+                'lunoxe.resultsTitle': 'R&eacute;sultats',
+                'lunoxe.resultsText': 'Le Raspberry Pi capture correctement l&rsquo;activit&eacute; du Wi-Fi invit&eacute; et exporte automatiquement les logs vers un dossier partag&eacute; du NAS. Les fichiers sont exploitables dans Excel, compress&eacute;s pour limiter l&rsquo;espace utilis&eacute;, et aucune donn&eacute;e n&rsquo;est conserv&eacute;e localement sur le Raspberry Pi.',
+                'lunoxe.resilienceText': 'Ce fonctionnement am&eacute;liore la r&eacute;silience : en cas de coupure, la collecte peut reprendre sans intervention lourde. Le projet r&eacute;pond au besoin initial et pr&eacute;pare aussi une future interface web de consultation des logs.',
+                'lunoxe.logsCaption': 'Exemple de logs r&eacute;cup&eacute;r&eacute;s : horodatage, adresses MAC, IP, ports et domaine contact&eacute;.',
                 'lunoxe.footer': '&copy; 2026 - Documentation réalisée par Mathis'
             },
             en: {
-                title: 'Raspberry Project | Documentation',
-                'lunoxe.title': 'Raspberry Project',
+                title: 'Raspberry Pi Project | Documentation',
+                'lunoxe.title': 'Raspberry Pi Project',
                 'common.back': '← Back to Portfolio',
                 'nav.home': 'Home',
-                'nav.project': 'Project',
+                'nav.project': 'Projects',
                 'nav.cv': 'CV',
                 'nav.watch': 'Tech watch',
                 'nav.procedure': 'Procedures',
                 'nav.company': 'Company',
-                'nav.job': 'Work-study mission',
-                'lunoxe.subtitle': 'Technical Documentation: Log Capture and Management',
-                'lunoxe.needTitle': 'Project Need',
-                'lunoxe.needText': 'The company provides public Wi-Fi access. According to the <span class="highlight">CNIL</span>, any company offering this type of network must keep connection logs for <strong>one year</strong> to identify the source of possible fraudulent use.',
-                'lunoxe.traceIntro': 'The required information to track is:',
-                'lunoxe.trace1': 'Connection date and time',
-                'lunoxe.trace2': 'Source and destination MAC addresses',
-                'lunoxe.trace3': 'Source and destination IP addresses',
-                'lunoxe.trace4': 'Source and destination ports',
-                'lunoxe.researchTitle': 'Research and Solution',
-                'lunoxe.researchText': 'After studying solutions such as captive portals and Squid, we chose <span class="highlight">tcpdump</span> for its ability to capture packets from the command line without user action.',
-                'lunoxe.optimTitle': 'Optimizations:',
-                'lunoxe.optimText': 'The script was developed in <strong>Python</strong> to make future use through a web interface easier. Files are automatically compressed to save NAS storage space.',
-                'lunoxe.securityTitle': 'Infrastructure Security',
-                'lunoxe.securityText': 'To secure the Raspberry Pi, several critical measures were applied:',
-                'lunoxe.security1': 'Password authentication disabled (private SSH keys only).',
-                'lunoxe.security2': 'Default SSH port changed to <span class="highlight">port 2222</span>.',
-                'lunoxe.security3': '<span class="highlight">Fail2Ban</span> installed to block intrusion attempts.',
-                'lunoxe.security4': 'Simultaneous connections limited and privileges restricted.',
+                'nav.job': 'Work-study missions',
+                'lunoxe.subtitle': 'Technical documentation: log capture and management',
+                'lunoxe.needTitle': 'Context and need',
+                'lunoxe.needText': 'ATSI provides public Wi-Fi access for people attending training sessions. To remain aligned with CNIL expectations, the company must keep connection logs for <strong>one year</strong> so it can identify the source of fraudulent or illegal use of the guest network.',
+                'lunoxe.traceIntro': 'The logs must make it possible to retrieve the essential information:',
+                'lunoxe.trace1': 'connection date and time;',
+                'lunoxe.trace2': 'source and destination MAC addresses;',
+                'lunoxe.trace3': 'source and destination IP addresses;',
+                'lunoxe.trace4': 'source and destination ports.',
+                'lunoxe.fact1': '<strong>Goal</strong> Capture traces without requiring action from guest Wi-Fi users.',
+                'lunoxe.fact2': '<strong>Storage</strong> Send files to a NAS share to avoid local storage on the Raspberry Pi.',
+                'lunoxe.fact3': '<strong>Frequency</strong> Automatic log export every 10 minutes during testing.',
+                'lunoxe.researchTitle': 'Solution research',
+                'lunoxe.researchText': 'The first option studied was a captive portal, but that solution depends on user action during connection. This could create support requests and did not match the goal: capturing traces without making Wi-Fi access more complex.',
+                'lunoxe.squidText': 'The second option was <span class="highlight">Squid</span>, a proxy server able to log connections and filter some domains. It was useful for traffic control, but not enough on its own to collect all required information unless paired with other tools that were often paid or too limited.',
+                'lunoxe.tcpdumpText': 'The selected solution is <span class="highlight">tcpdump</span>, a command-line packet analyser. By tuning filters, it can capture the required fields precisely: IP addresses, ports, MAC addresses, date, time and network destination.',
+                'lunoxe.environmentTitle': 'Test setup and architecture',
+                'lunoxe.environmentText': 'Tests were carried out on a model close to the configuration used in ATSI centres. The main difference was the number of switch ports. Because the team does not directly control the Orange router, VLAN changes must go through a ticket to avoid configuration errors and network loops.',
+                'lunoxe.mirrorText': 'The Raspberry Pi receives packets through a mirrored switch port. This approach makes it possible to observe guest Wi-Fi traffic without changing the user experience.',
+                'lunoxe.archCaption': 'Test setup diagram: the Raspberry Pi receives traffic through the switch port mirror.',
+                'lunoxe.optimTitle': 'Optimizations',
+                'lunoxe.optimText': 'After the first tests, filters were adjusted to remove unnecessary information, especially VLAN 1 traces that are not accessible to the public. This makes files easier to read and limits NAS storage use.',
+                'lunoxe.pythonText': 'The export script was rewritten in <strong>Python</strong> to make future improvements easier, especially displaying logs in a web interface. Files are also compressed automatically at the end of processing.',
+                'lunoxe.deployText': 'For the final deployment, the goal is to use six Raspberry Pi devices, one per site. An image of the first Raspberry Pi will be created and replicated to the others; only the IP address and NAS share path will need to be adapted for each site.',
+                'lunoxe.securityTitle': 'Infrastructure security',
+                'lunoxe.securityText': 'Because the Raspberry Pi is connected to the network infrastructure, several hardening measures were applied:',
+                'lunoxe.security1': 'SSH password authentication disabled;',
+                'lunoxe.security2': 'login only through a public/private key pair;',
+                'lunoxe.security3': 'default SSH port changed to <span class="highlight">port 2222</span>;',
+                'lunoxe.security4': 'simultaneous connections restricted and use of a low-privilege account;',
+                'lunoxe.security5': '<span class="highlight">Fail2Ban</span> deployed to block repeated intrusion attempts.',
                 'lunoxe.resultsTitle': 'Results',
-                'lunoxe.resultsText': 'The system automatically sends logs every <strong>10 minutes</strong> to a shared folder on the NAS in Excel format. No data is stored locally on the Raspberry Pi, improving resilience.',
+                'lunoxe.resultsText': 'The Raspberry Pi correctly captures guest Wi-Fi activity and automatically exports logs to a shared NAS folder. Files can be used in Excel, are compressed to limit storage use, and no data is kept locally on the Raspberry Pi.',
+                'lunoxe.resilienceText': 'This improves resilience: after an interruption, collection can resume without heavy intervention. The project meets the initial need and also prepares for a future web interface for log consultation.',
+                'lunoxe.logsCaption': 'Example of recovered logs: timestamp, MAC addresses, IP addresses, ports and contacted domain.',
                 'lunoxe.footer': '&copy; 2026 - Documentation by Mathis'
             }
         };
