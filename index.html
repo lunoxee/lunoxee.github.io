@@ -458,14 +458,15 @@
 
         /* Section A Propos */
         .about-box {
-            background-color: rgba(85, 85, 85, 0.7);
+            background:
+                linear-gradient(135deg, rgba(53, 64, 94, 0.82), rgba(36, 40, 63, 0.68));
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(216, 222, 245, 0.18);
             border-radius: var(--border-round);
             padding: 40px 60px;
             margin-bottom: 50px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 18px 42px rgba(10, 14, 31, 0.28);
             text-align: center;
             animation: slideInRight 0.8s ease-out;
             transition: all 0.3s ease;
@@ -474,7 +475,8 @@
         .about-box:hover {
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+            border-color: rgba(216, 222, 245, 0.32);
+            box-shadow: 0 22px 52px rgba(10, 14, 31, 0.34), 0 0 24px rgba(216, 222, 245, 0.08);
         }
 
         .about-box h2 {
@@ -765,7 +767,7 @@
         
         <section class="about-box">
             <h2 data-i18n="home.aboutTitle">&Agrave; propos</h2>
-            <p data-i18n="home.aboutText">Bonjour ! Je suis &eacute;tudiant dans le domaine de l'IT en BTS SIO SISR</p>
+            <p data-i18n="home.aboutText">Je suis &eacute;tudiant de 19 ans &agrave; M2S Formation, en BTS SIO option SISR, et alternant chez ATSI.</p>
         </section>
 
         <div class="stars-divider">&#10022; &#10038; &#10022;</div>
@@ -800,7 +802,7 @@
                 title: 'Mathis | Portfolio IT',
                 'home.tagline': 'Futur Expert IT',
                 'home.aboutTitle': '&Agrave; propos',
-                'home.aboutText': "Bonjour ! Je suis &eacute;tudiant dans le domaine de l'IT en BTS SIO SISR",
+                'home.aboutText': "Je suis &eacute;tudiant de 19 ans &agrave; M2S Formation, en BTS SIO option SISR, et alternant chez ATSI.",
                 'nav.home': 'Accueil',
                 'nav.project': 'Projet',
                 'nav.cv': 'CV',
@@ -819,7 +821,7 @@
                 title: 'Mathis | IT Portfolio',
                 'home.tagline': 'Future IT Expert',
                 'home.aboutTitle': 'About',
-                'home.aboutText': 'Hello! I am an IT student in BTS SIO SISR',
+                'home.aboutText': 'I am a 19-year-old student at M2S Formation in the BTS SIO SISR track, currently working as an apprentice at ATSI.',
                 'nav.home': 'Home',
                 'nav.project': 'Project',
                 'nav.cv': 'CV',
