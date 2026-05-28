@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JOB | Mathis</title>
+    <title>Mission en alternance | Mathis</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
@@ -157,9 +157,17 @@
             margin-bottom: 28px;
         }
 
+        .mission-intro {
+            max-width: 760px;
+            color: var(--text-sub);
+            font-size: 1.08rem;
+            line-height: 1.7;
+            margin: -10px 0 28px;
+        }
+
         .activity-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 18px;
         }
 
@@ -168,6 +176,20 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             background: rgba(255, 255, 255, 0.06);
+        }
+
+        .mission-details {
+            display: grid;
+            gap: 12px;
+        }
+
+        .mission-details p {
+            margin: 0;
+        }
+
+        .mission-details strong {
+            color: var(--text-main);
+            font-weight: 600;
         }
 
         h2 {
@@ -252,28 +274,58 @@
     <nav class="site-nav" aria-label="Navigation principale">
         <a href="index.html#top" data-i18n="nav.home">Accueil</a>
         <a href="index.html#raspberry" data-i18n="nav.project">Projet</a>
+        <a href="cv.html" data-i18n="nav.cv">CV</a>
         <a href="veille.html" data-i18n="nav.watch">Veille techno</a>
-        <a href="procedure.html" data-i18n="nav.procedure">Proc&eacute;dure</a>
+        <a href="procedure.html" data-i18n="nav.procedure">Proc&eacute;dures</a>
         <a href="entreprise.html" data-i18n="nav.company">Entreprise</a>
-        <a href="job.html" data-i18n="nav.job">JOB</a>
+        <a href="job.html" data-i18n="nav.job" aria-current="page">Mission en alternance</a>
     </nav>
     <div class="moon-top"></div>
     <div class="moon-bottom"></div>
 
     <main class="container">
-        <h1 data-i18n="job.title">JOB</h1>
+        <h1 data-i18n="job.title">Mission en alternance</h1>
+        <p class="mission-intro" data-i18n="job.intro">Pendant mon alternance chez ATSI, je participe &agrave; des missions concr&egrave;tes autour du support utilisateur, de la pr&eacute;paration de mat&eacute;riel, du d&eacute;ploiement et de l'administration syst&egrave;me.</p>
         <div class="activity-grid">
             <section class="activity-card">
                 <h2 data-i18n="job.activity1Title">Pr&eacute;paration de tablettes</h2>
-                <p data-i18n="job.activity1Text">Lors de mon arriv&eacute;e chez ATSI, environ 200 tablettes Samsung Galaxy Tab A9+ devaient &ecirc;tre pr&eacute;par&eacute;es pour les stagiaires. Sans solution MDM, les param&egrave;tres ont &eacute;t&eacute; configur&eacute;s manuellement &agrave; partir de deux tablettes MASTER, puis copi&eacute;s avec Smart Switch avant l'&eacute;tiquetage et l'envoi dans les diff&eacute;rentes r&eacute;gions.</p>
+                <div class="mission-details">
+                    <p data-i18n="job.activity1Context"><strong>Contexte :</strong> environ 200 tablettes Samsung Galaxy Tab A9+ devaient &ecirc;tre pr&eacute;par&eacute;es pour les stagiaires.</p>
+                    <p data-i18n="job.activity1Goal"><strong>Objectif :</strong> livrer des tablettes configur&eacute;es de mani&egrave;re identique, &eacute;tiquet&eacute;es et pr&ecirc;tes &agrave; &ecirc;tre envoy&eacute;es dans les r&eacute;gions.</p>
+                    <p data-i18n="job.activity1Tools"><strong>Outils :</strong> Android, Smart Switch, tablettes master et suivi d'inventaire.</p>
+                    <p data-i18n="job.activity1Work"><strong>R&eacute;alisation :</strong> configuration des tablettes master, copie des param&egrave;tres, contr&ocirc;le des applications, &eacute;tiquetage et pr&eacute;paration des envois.</p>
+                    <p data-i18n="job.activity1Result"><strong>R&eacute;sultat :</strong> une m&eacute;thode de pr&eacute;paration plus homog&egrave;ne malgr&eacute; l'absence de solution MDM.</p>
+                </div>
             </section>
             <section class="activity-card">
                 <h2 data-i18n="job.activity2Title">Postes formateurs</h2>
-                <p data-i18n="job.activity2Text">J'ai particip&eacute; &agrave; la pr&eacute;paration d'ordinateurs HP ProBook 455 G10 pour les nouveaux formateurs. Cette activit&eacute; comprend l'installation des applications utiles, notamment TeamViewer, afin de permettre au service informatique de prendre la main &agrave; distance et de r&eacute;soudre rapidement les incidents utilisateurs.</p>
+                <div class="mission-details">
+                    <p data-i18n="job.activity2Context"><strong>Contexte :</strong> les nouveaux formateurs doivent recevoir un poste fiable et pr&ecirc;t &agrave; l'emploi.</p>
+                    <p data-i18n="job.activity2Goal"><strong>Objectif :</strong> pr&eacute;parer les HP ProBook 455 G10 avec l'environnement Windows, les applications utiles et l'acc&egrave;s &agrave; distance.</p>
+                    <p data-i18n="job.activity2Tools"><strong>Outils :</strong> Windows, TeamViewer, Office 365, pilotes constructeur et mises &agrave; jour.</p>
+                    <p data-i18n="job.activity2Work"><strong>R&eacute;alisation :</strong> installation des logiciels, configuration de TeamViewer, v&eacute;rification des mises &agrave; jour et pr&eacute;paration du poste pour l'utilisateur.</p>
+                    <p data-i18n="job.activity2Result"><strong>R&eacute;sultat :</strong> des postes exploitables rapidement, avec une prise en main distante possible pour le support informatique.</p>
+                </div>
             </section>
             <section class="activity-card">
                 <h2 data-i18n="job.activity3Title">Migration Linux</h2>
-                <p data-i18n="job.activity3Text">Mon tuteur m'a confi&eacute; une tablette Getac T800 &agrave; migrer de Windows vers Linux. Cette mission m'a permis de d&eacute;couvrir l'environnement Linux, d'apprendre l'utilisation du terminal, de tester plusieurs distributions et de retenir Ubuntu comme solution adapt&eacute;e pour donner une seconde vie au mat&eacute;riel.</p>
+                <div class="mission-details">
+                    <p data-i18n="job.activity3Context"><strong>Contexte :</strong> une tablette Getac T800 devait &ecirc;tre test&eacute;e avec un syst&egrave;me Linux pour prolonger son utilisation.</p>
+                    <p data-i18n="job.activity3Goal"><strong>Objectif :</strong> identifier une distribution stable et adapt&eacute;e au mat&eacute;riel.</p>
+                    <p data-i18n="job.activity3Tools"><strong>Outils :</strong> Ubuntu, cl&eacute; USB bootable, terminal Linux et tests de distributions.</p>
+                    <p data-i18n="job.activity3Work"><strong>R&eacute;alisation :</strong> tests de plusieurs distributions, installation d'Ubuntu et prise en main des commandes de base du terminal.</p>
+                    <p data-i18n="job.activity3Result"><strong>R&eacute;sultat :</strong> Ubuntu a &eacute;t&eacute; retenu comme solution adapt&eacute;e, avec une meilleure compr&eacute;hension de l'environnement Linux.</p>
+                </div>
+            </section>
+            <section class="activity-card">
+                <h2 data-i18n="job.activity4Title">Support, domaine et r&eacute;seau</h2>
+                <div class="mission-details">
+                    <p data-i18n="job.activity4Context"><strong>Contexte :</strong> le service informatique doit accompagner les utilisateurs et maintenir les &eacute;quipements internes.</p>
+                    <p data-i18n="job.activity4Goal"><strong>Objectif :</strong> aider au support quotidien, &agrave; la gestion du domaine et &agrave; la pr&eacute;paration d'&eacute;quipements r&eacute;seau.</p>
+                    <p data-i18n="job.activity4Tools"><strong>Outils :</strong> Active Directory, serveurs Linux, Wi-Fi, switchs, imprimantes et outils de prise en main &agrave; distance.</p>
+                    <p data-i18n="job.activity4Work"><strong>R&eacute;alisation :</strong> assistance aux utilisateurs, pr&eacute;paration de mat&eacute;riel, configuration de postes et participation &agrave; la maintenance de serveurs.</p>
+                    <p data-i18n="job.activity4Result"><strong>R&eacute;sultat :</strong> une mont&eacute;e en comp&eacute;tences progressive sur l'administration syst&egrave;me, le r&eacute;seau et le support utilisateur.</p>
+                </div>
             </section>
         </div>
     </main>
@@ -282,36 +334,76 @@
         const languageButton = document.querySelector('.language-toggle');
         const translations = {
             fr: {
-                title: 'JOB | Mathis',
+                title: 'Mission en alternance | Mathis',
                 'nav.home': 'Accueil',
                 'nav.project': 'Projet',
+                'nav.cv': 'CV',
                 'nav.watch': 'Veille techno',
-                'nav.procedure': 'Proc&eacute;dure',
+                'nav.procedure': 'Proc&eacute;dures',
                 'nav.company': 'Entreprise',
-                'nav.job': 'JOB',
-                'job.title': 'JOB',
+                'nav.job': 'Mission en alternance',
+                'job.title': 'Mission en alternance',
+                'job.intro': 'Pendant mon alternance chez ATSI, je participe &agrave; des missions concr&egrave;tes autour du support utilisateur, de la pr&eacute;paration de mat&eacute;riel, du d&eacute;ploiement et de l&rsquo;administration syst&egrave;me.',
                 'job.activity1Title': 'Pr&eacute;paration de tablettes',
-                'job.activity1Text': 'Lors de mon arriv&eacute;e chez ATSI, environ 200 tablettes Samsung Galaxy Tab A9+ devaient &ecirc;tre pr&eacute;par&eacute;es pour les stagiaires. Sans solution MDM, les param&egrave;tres ont &eacute;t&eacute; configur&eacute;s manuellement &agrave; partir de deux tablettes MASTER, puis copi&eacute;s avec Smart Switch avant l\'&eacute;tiquetage et l\'envoi dans les diff&eacute;rentes r&eacute;gions.',
+                'job.activity1Context': '<strong>Contexte :</strong> environ 200 tablettes Samsung Galaxy Tab A9+ devaient &ecirc;tre pr&eacute;par&eacute;es pour les stagiaires.',
+                'job.activity1Goal': '<strong>Objectif :</strong> livrer des tablettes configur&eacute;es de mani&egrave;re identique, &eacute;tiquet&eacute;es et pr&ecirc;tes &agrave; &ecirc;tre envoy&eacute;es dans les r&eacute;gions.',
+                'job.activity1Tools': '<strong>Outils :</strong> Android, Smart Switch, tablettes master et suivi d&rsquo;inventaire.',
+                'job.activity1Work': '<strong>R&eacute;alisation :</strong> configuration des tablettes master, copie des param&egrave;tres, contr&ocirc;le des applications, &eacute;tiquetage et pr&eacute;paration des envois.',
+                'job.activity1Result': '<strong>R&eacute;sultat :</strong> une m&eacute;thode de pr&eacute;paration plus homog&egrave;ne malgr&eacute; l&rsquo;absence de solution MDM.',
                 'job.activity2Title': 'Postes formateurs',
-                'job.activity2Text': 'J\'ai particip&eacute; &agrave; la pr&eacute;paration d\'ordinateurs HP ProBook 455 G10 pour les nouveaux formateurs. Cette activit&eacute; comprend l\'installation des applications utiles, notamment TeamViewer, afin de permettre au service informatique de prendre la main &agrave; distance et de r&eacute;soudre rapidement les incidents utilisateurs.',
+                'job.activity2Context': '<strong>Contexte :</strong> les nouveaux formateurs doivent recevoir un poste fiable et pr&ecirc;t &agrave; l&rsquo;emploi.',
+                'job.activity2Goal': '<strong>Objectif :</strong> pr&eacute;parer les HP ProBook 455 G10 avec l&rsquo;environnement Windows, les applications utiles et l&rsquo;acc&egrave;s &agrave; distance.',
+                'job.activity2Tools': '<strong>Outils :</strong> Windows, TeamViewer, Office 365, pilotes constructeur et mises &agrave; jour.',
+                'job.activity2Work': '<strong>R&eacute;alisation :</strong> installation des logiciels, configuration de TeamViewer, v&eacute;rification des mises &agrave; jour et pr&eacute;paration du poste pour l&rsquo;utilisateur.',
+                'job.activity2Result': '<strong>R&eacute;sultat :</strong> des postes exploitables rapidement, avec une prise en main distante possible pour le support informatique.',
                 'job.activity3Title': 'Migration Linux',
-                'job.activity3Text': 'Mon tuteur m\'a confi&eacute; une tablette Getac T800 &agrave; migrer de Windows vers Linux. Cette mission m\'a permis de d&eacute;couvrir l\'environnement Linux, d\'apprendre l\'utilisation du terminal, de tester plusieurs distributions et de retenir Ubuntu comme solution adapt&eacute;e pour donner une seconde vie au mat&eacute;riel.'
+                'job.activity3Context': '<strong>Contexte :</strong> une tablette Getac T800 devait &ecirc;tre test&eacute;e avec un syst&egrave;me Linux pour prolonger son utilisation.',
+                'job.activity3Goal': '<strong>Objectif :</strong> identifier une distribution stable et adapt&eacute;e au mat&eacute;riel.',
+                'job.activity3Tools': '<strong>Outils :</strong> Ubuntu, cl&eacute; USB bootable, terminal Linux et tests de distributions.',
+                'job.activity3Work': '<strong>R&eacute;alisation :</strong> tests de plusieurs distributions, installation d&rsquo;Ubuntu et prise en main des commandes de base du terminal.',
+                'job.activity3Result': '<strong>R&eacute;sultat :</strong> Ubuntu a &eacute;t&eacute; retenu comme solution adapt&eacute;e, avec une meilleure compr&eacute;hension de l&rsquo;environnement Linux.',
+                'job.activity4Title': 'Support, domaine et r&eacute;seau',
+                'job.activity4Context': '<strong>Contexte :</strong> le service informatique doit accompagner les utilisateurs et maintenir les &eacute;quipements internes.',
+                'job.activity4Goal': '<strong>Objectif :</strong> aider au support quotidien, &agrave; la gestion du domaine et &agrave; la pr&eacute;paration d&rsquo;&eacute;quipements r&eacute;seau.',
+                'job.activity4Tools': '<strong>Outils :</strong> Active Directory, serveurs Linux, Wi-Fi, switchs, imprimantes et outils de prise en main &agrave; distance.',
+                'job.activity4Work': '<strong>R&eacute;alisation :</strong> assistance aux utilisateurs, pr&eacute;paration de mat&eacute;riel, configuration de postes et participation &agrave; la maintenance de serveurs.',
+                'job.activity4Result': '<strong>R&eacute;sultat :</strong> une mont&eacute;e en comp&eacute;tences progressive sur l&rsquo;administration syst&egrave;me, le r&eacute;seau et le support utilisateur.'
             },
             en: {
-                title: 'JOB | Mathis',
+                title: 'Work-study mission | Mathis',
                 'nav.home': 'Home',
                 'nav.project': 'Project',
+                'nav.cv': 'CV',
                 'nav.watch': 'Tech watch',
                 'nav.procedure': 'Procedures',
                 'nav.company': 'Company',
-                'nav.job': 'JOB',
-                'job.title': 'JOB',
+                'nav.job': 'Work-study mission',
+                'job.title': 'Work-study mission',
+                'job.intro': 'During my work-study period at ATSI, I contribute to practical tasks involving user support, equipment preparation, deployment and system administration.',
                 'job.activity1Title': 'Tablet preparation',
-                'job.activity1Text': 'When I arrived at ATSI, around 200 Samsung Galaxy Tab A9+ tablets had to be prepared for trainees. Without an MDM solution, settings were configured manually from two MASTER tablets, then copied with Smart Switch before labelling and shipment to the different regions.',
+                'job.activity1Context': '<strong>Context:</strong> around 200 Samsung Galaxy Tab A9+ tablets had to be prepared for trainees.',
+                'job.activity1Goal': '<strong>Goal:</strong> deliver identically configured, labelled tablets ready to be shipped to the regions.',
+                'job.activity1Tools': '<strong>Tools:</strong> Android, Smart Switch, master tablets and inventory tracking.',
+                'job.activity1Work': '<strong>Work done:</strong> master tablet setup, settings copy, application checks, labelling and shipment preparation.',
+                'job.activity1Result': '<strong>Result:</strong> a more consistent preparation method despite the lack of an MDM solution.',
                 'job.activity2Title': 'Trainer workstations',
-                'job.activity2Text': 'I helped prepare HP ProBook 455 G10 laptops for new trainers. This work includes installing useful applications, especially TeamViewer, so the IT team can take remote control and solve user incidents quickly.',
+                'job.activity2Context': '<strong>Context:</strong> new trainers need a reliable workstation ready to use.',
+                'job.activity2Goal': '<strong>Goal:</strong> prepare HP ProBook 455 G10 laptops with the Windows environment, useful applications and remote access.',
+                'job.activity2Tools': '<strong>Tools:</strong> Windows, TeamViewer, Office 365, manufacturer drivers and updates.',
+                'job.activity2Work': '<strong>Work done:</strong> software installation, TeamViewer setup, update checks and user workstation preparation.',
+                'job.activity2Result': '<strong>Result:</strong> workstations usable quickly, with remote support available for the IT team.',
                 'job.activity3Title': 'Linux migration',
-                'job.activity3Text': 'My tutor gave me a Getac T800 tablet to migrate from Windows to Linux. This task helped me discover Linux, learn terminal commands, test several distributions and choose Ubuntu as the right solution to extend the hardware lifespan.'
+                'job.activity3Context': '<strong>Context:</strong> a Getac T800 tablet had to be tested with a Linux system to extend its use.',
+                'job.activity3Goal': '<strong>Goal:</strong> identify a stable distribution suited to the hardware.',
+                'job.activity3Tools': '<strong>Tools:</strong> Ubuntu, bootable USB drive, Linux terminal and distribution tests.',
+                'job.activity3Work': '<strong>Work done:</strong> tested several distributions, installed Ubuntu and learned basic terminal commands.',
+                'job.activity3Result': '<strong>Result:</strong> Ubuntu was selected as a suitable solution, with a better understanding of the Linux environment.',
+                'job.activity4Title': 'Support, domain and network',
+                'job.activity4Context': '<strong>Context:</strong> the IT team must support users and maintain internal equipment.',
+                'job.activity4Goal': '<strong>Goal:</strong> help with daily support, domain management and network equipment preparation.',
+                'job.activity4Tools': '<strong>Tools:</strong> Active Directory, Linux servers, Wi-Fi, switches, printers and remote access tools.',
+                'job.activity4Work': '<strong>Work done:</strong> user assistance, equipment preparation, workstation configuration and participation in server maintenance.',
+                'job.activity4Result': '<strong>Result:</strong> gradual progress in system administration, networking and user support skills.'
             }
         };
 
