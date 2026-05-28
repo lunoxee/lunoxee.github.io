@@ -399,6 +399,10 @@
                 <h2 data-i18n="procedure.fogCardTitle">Proc&eacute;dure de d&eacute;ploiement avec FOG</h2>
                 <p data-i18n="procedure.fogCardText">Ajouter une machine dans FOG, choisir une image, lancer une t&acirc;che de d&eacute;ploiement et d&eacute;marrer le poste en PXE.</p>
             </a>
+            <a class="procedure-card" href="#poste-preparation">
+                <h2 data-i18n="procedure.posteCardTitle">Pr&eacute;paration de poste</h2>
+                <p data-i18n="procedure.posteCardText">Configurer le BIOS, d&eacute;ployer l'image, rejoindre le domaine, activer BitLocker et finaliser le poste utilisateur.</p>
+            </a>
             <a class="procedure-card" href="#magicinfo-install">
                 <h2 data-i18n="procedure.magicCardTitle">Installation de MagicINFO</h2>
                 <p data-i18n="procedure.magicCardText">T&eacute;l&eacute;charger MagicINFO, installer PostgreSQL, puis lancer l'installation du serveur MagicINFO.</p>
@@ -511,6 +515,172 @@
             </div>
         </details>
 
+        <details class="procedure-section" id="poste-preparation">
+            <summary class="procedure-summary">
+                <h2 data-i18n="poste.title">Proc&eacute;dure de pr&eacute;paration de poste</h2>
+            </summary>
+            <div class="procedure-body">
+                <div class="meta">
+                    <span class="pill">Source : Pr&eacute;paration de poste2025 copie.docx</span>
+                    <span class="pill">Environnement : Windows / domaine ATSI</span>
+                    <span class="pill">Outils : BIOS, MDT, AD, BitLocker, TeamViewer</span>
+                </div>
+
+                <div class="steps">
+                    <section class="step">
+                        <h3>1. Configurer le BIOS</h3>
+                        <p>Commencez par pr&eacute;parer le poste au d&eacute;marrage r&eacute;seau et &agrave; l'installation de l'image Windows.</p>
+                        <ol>
+                            <li>Au d&eacute;marrage, appuyez plusieurs fois sur <strong>&Eacute;chap</strong> pour ouvrir le menu de d&eacute;marrage HP.</li>
+                            <li>Entrez dans les param&egrave;tres du BIOS, puis ouvrez <strong>Security</strong> et <strong>Secure Boot</strong>.</li>
+                            <li>D&eacute;sactivez le <strong>Secure Boot</strong>, quittez avec <strong>&Eacute;chap</strong>, puis validez les changements.</li>
+                            <li>Si le poste demande un code de confirmation au red&eacute;marrage, saisissez le code affich&eacute; &agrave; l'&eacute;cran pour appliquer le changement.</li>
+                        </ol>
+                    </section>
+
+                    <section class="step">
+                        <h3>2. D&eacute;ployer l'image</h3>
+                        <p>Apr&egrave;s la validation du BIOS, le poste red&eacute;marre. Il faut alors lancer le d&eacute;marrage r&eacute;seau.</p>
+                        <ol>
+                            <li>Appuyez plusieurs fois sur <strong>F12</strong> pour ouvrir le menu de boot.</li>
+                            <li>S&eacute;lectionnez le boot r&eacute;seau en <strong>PXE</strong>. La manipulation peut &ecirc;tre n&eacute;cessaire deux fois si le BIOS demande une confirmation apr&egrave;s la d&eacute;sactivation du Secure Boot.</li>
+                            <li>Choisissez <strong>IPv4</strong>, et non IPv6.</li>
+                            <li>Dans l'interface de d&eacute;ploiement, s&eacute;lectionnez <strong>D&eacute;ploiement d'image sur MDT</strong> pour installer Windows.</li>
+                            <li>Laissez le chargement se terminer avant de passer au premier param&eacute;trage.</li>
+                        </ol>
+                    </section>
+
+                    <section class="step">
+                        <h3>3. Renseigner le premier param&eacute;trage</h3>
+                        <p>Une fois l'assistant MDT lanc&eacute;, renseignez les informations demand&eacute;es sans exposer les identifiants dans la proc&eacute;dure.</p>
+                        <ol>
+                            <li>Renseignez le domaine avec les informations internes pr&eacute;vues pour l'installation.</li>
+                            <li>Dans <strong>Task Sequence</strong>, s&eacute;lectionnez <strong>W1122H2off365</strong>, puis cliquez sur <strong>Suivant</strong>.</li>
+                            <li>Renommez le poste avec le nom attribu&eacute; dans l'inventaire, par exemple <strong>ATSILAPXXX</strong>.</li>
+                            <li>Cliquez sur <strong>Join a domain</strong>, puis indiquez <strong>atsi2.ad</strong> dans <strong>Domain to join</strong>.</li>
+                            <li>Passez les &eacute;tapes suivantes jusqu'&agrave; la demande du code administrateur local, puis utilisez le code pr&eacute;vu par la proc&eacute;dure interne.</li>
+                            <li>&Agrave; l'&eacute;cran <strong>Ready</strong>, cliquez sur <strong>Begin</strong> et attendez la fin du t&eacute;l&eacute;chargement.</li>
+                        </ol>
+                    </section>
+
+                    <section class="step">
+                        <h3>4. Configurer le profil administrateur</h3>
+                        <p>Quand le poste arrive sur l'&eacute;cran d'accueil, effectuez les premiers r&eacute;glages syst&egrave;me.</p>
+                        <ul>
+                            <li>Fermez les pages ouvertes automatiquement.</li>
+                            <li>Modifiez la mise en veille dans <strong>Param&egrave;tres &gt; Syst&egrave;me &gt; Batterie et alimentation &gt; &Eacute;cran et veille</strong>.</li>
+                            <li>Activez l'acc&egrave;s &agrave; distance dans <strong>Param&egrave;tres &gt; Informations syst&egrave;me &gt; Param&egrave;tres avanc&eacute;s du syst&egrave;me &gt; Utilisation &agrave; distance</strong>.</li>
+                            <li>Ajoutez le groupe <strong>ADMIN ATSI</strong> et l'utilisateur de la machine aux autorisations n&eacute;cessaires.</li>
+                        </ul>
+                    </section>
+
+                    <section class="step">
+                        <h3>5. Activer BitLocker</h3>
+                        <p>BitLocker doit &ecirc;tre activ&eacute; et la cl&eacute; de r&eacute;cup&eacute;ration doit &ecirc;tre rang&eacute;e au bon endroit.</p>
+                        <ol>
+                            <li>Dans la barre de recherche Windows, cherchez <strong>BitLocker</strong>, puis cliquez sur <strong>Activer</strong>.</li>
+                            <li>Cr&eacute;ez un dossier au nom de la machine dans le partage r&eacute;seau pr&eacute;vu, puis enregistrez-y le fichier de r&eacute;cup&eacute;ration.</li>
+                            <li>Imprimez la cl&eacute; de r&eacute;cup&eacute;ration si la proc&eacute;dure interne le demande.</li>
+                            <li>Choisissez la m&eacute;thode de chiffrement recommand&eacute;e par Windows.</li>
+                            <li>Placez la feuille imprim&eacute;e dans la pochette destin&eacute;e &agrave; cet usage.</li>
+                        </ol>
+                    </section>
+
+                    <section class="step">
+                        <h3>6. Installer les pilotes et les mises &agrave; jour</h3>
+                        <p>Avant de livrer le poste, mettez &agrave; jour les pilotes constructeur et Windows.</p>
+                        <ol>
+                            <li>Reconnectez-vous avec le compte administrateur utilis&eacute; pour la pr&eacute;paration.</li>
+                            <li>Ouvrez le partage r&eacute;seau interne ou le NAS pr&eacute;vu pour les outils de pr&eacute;paration.</li>
+                            <li>Pour un poste HP, allez dans <strong>Partage &gt; APSS &gt; HP &gt; HP Support Assist</strong>, puis copiez l'outil sur le bureau. Pour une autre marque, prenez l'outil constructeur correspondant.</li>
+                            <li>Lancez l'outil constructeur et installez les pilotes disponibles.</li>
+                            <li>Ouvrez ensuite Windows Update et installez toutes les mises &agrave; jour importantes.</li>
+                        </ol>
+                    </section>
+
+                    <section class="step">
+                        <h3>7. D&eacute;sactiver le compte Administrateur local</h3>
+                        <p>Windows peut cr&eacute;er un compte Administrateur local. Pour limiter les risques, il faut le d&eacute;sactiver sans le supprimer.</p>
+                        <ol>
+                            <li>D&eacute;connectez-vous du compte Administrateur local, puis connectez-vous avec le compte autoris&eacute; pour l'administration.</li>
+                            <li>Recherchez <strong>Gestion de l'ordinateur</strong> dans Windows.</li>
+                            <li>Ouvrez <strong>Utilisateurs et groupes locaux &gt; Utilisateurs</strong>.</li>
+                            <li>Faites un clic droit sur <strong>Administrateur</strong>, puis ouvrez <strong>Propri&eacute;t&eacute;s</strong>.</li>
+                            <li>Cochez <strong>Le compte est d&eacute;sactiv&eacute;</strong>, puis validez. Ne supprimez pas le compte.</li>
+                        </ol>
+                    </section>
+
+                    <section class="step">
+                        <h3>8. Configurer TeamViewer</h3>
+                        <p>TeamViewer permet de reprendre la main sur le poste pendant et apr&egrave;s la pr&eacute;paration.</p>
+                        <ol>
+                            <li>Lancez TeamViewer sur le poste en pr&eacute;paration et sur votre poste de support.</li>
+                            <li>Sur le poste pr&eacute;par&eacute;, ouvrez <strong>R&eacute;glages &gt; Avanc&eacute; &gt; Afficher les options avanc&eacute;es</strong>.</li>
+                            <li>Descendez jusqu'&agrave; la zone du mot de passe personnel et renseignez le mot de passe pr&eacute;vu par la proc&eacute;dure interne.</li>
+                            <li>Depuis votre poste de support, ajoutez l'ordinateur dans TeamViewer.</li>
+                        </ol>
+                    </section>
+
+                    <section class="step">
+                        <h3>9. Pr&eacute;parer la premi&egrave;re connexion utilisateur</h3>
+                        <p>Cette partie est &agrave; faire quand le nouvel utilisateur du poste est connu.</p>
+                        <ol>
+                            <li>Dans l'Active Directory, recherchez l'utilisateur ou ouvrez le dossier de sa r&eacute;gion.</li>
+                            <li>Modifiez son mot de passe selon le sch&eacute;ma interne.</li>
+                            <li>Si la proc&eacute;dure interne le demande, d&eacute;cochez <strong>L'utilisateur doit changer le mot de passe &agrave; la premi&egrave;re connexion</strong>.</li>
+                            <li>Connectez-vous ensuite avec ce compte sur le poste en cours de pr&eacute;paration pour initialiser le profil.</li>
+                        </ol>
+                    </section>
+
+                    <section class="step">
+                        <h3>10. Ranger le poste dans le domaine</h3>
+                        <p>Une fois le poste joint au domaine, il doit &ecirc;tre class&eacute; au bon endroit dans l'Active Directory.</p>
+                        <ol>
+                            <li>Depuis votre poste de support, utilisez TeamViewer pour vous connecter &agrave; <strong>DC1</strong>.</li>
+                            <li>Ouvrez l'outil interne <strong>thierry.msc</strong>.</li>
+                            <li>Rep&eacute;rez le nouvel ordinateur dans le conteneur <strong>Computers</strong>.</li>
+                            <li>Ajoutez les groupes n&eacute;cessaires, notamment <strong>NOUSB</strong> et <strong>SENTINEL</strong> selon la r&eacute;gion.</li>
+                            <li>D&eacute;placez l'ordinateur dans le dossier de la r&eacute;gion qui lui correspond.</li>
+                        </ol>
+                    </section>
+
+                    <section class="step">
+                        <h3>11. Configurer les applications par d&eacute;faut</h3>
+                        <p>Dans Windows, ouvrez <strong>Applications par d&eacute;faut</strong>, puis appliquez les associations utiles.</p>
+                        <ul>
+                            <li><strong>.pdf</strong> : Adobe Reader</li>
+                            <li><strong>.mp3</strong>, <strong>.mp4</strong>, <strong>.mov</strong> et <strong>.mkv</strong> : VLC</li>
+                            <li><strong>HTTP</strong> : Google Chrome</li>
+                        </ul>
+                    </section>
+
+                    <section class="step">
+                        <h3>12. Pr&eacute;parer l'environnement utilisateur</h3>
+                        <p>Finalisez les raccourcis, les services Microsoft et les liens utiles avant la livraison.</p>
+                        <ol>
+                            <li>&Eacute;pinglez dans la barre des t&acirc;ches : <strong>Excel</strong>, <strong>Word</strong>, <strong>Outlook</strong>, <strong>Chrome</strong> et <strong>Explorateur de fichiers</strong>.</li>
+                            <li>Ajoutez la bo&icirc;te mail de l'utilisateur, puis connectez OneDrive et Office 365.</li>
+                            <li>Dans Chrome, ouvrez <strong>Param&egrave;tres &gt; D&eacute;marrage &gt; Ouvrir une page ou un ensemble de pages sp&eacute;cifiques</strong>.</li>
+                            <li>Ajoutez <strong>www.groupeatsi.com</strong> et <strong>www.google.com</strong>.</li>
+                            <li>Ajoutez sur le bureau le raccourci <strong>Assistant technique</strong> depuis les fichiers internes et le lien <strong>https://www.societeatsi.com/formateur/</strong>.</li>
+                            <li>Si Teams pose probl&egrave;me, d&eacute;sinstallez-le puis r&eacute;installez-le depuis le Microsoft Store.</li>
+                        </ol>
+                    </section>
+
+                    <section class="step">
+                        <h3>13. Finaliser la pr&eacute;paration</h3>
+                        <p>Avant de ranger le poste, faites une derni&egrave;re v&eacute;rification.</p>
+                        <ul>
+                            <li>Connectez l'ordinateur au Wi-Fi ATSI.</li>
+                            <li>V&eacute;rifiez BitLocker, les mises &agrave; jour, l'acc&egrave;s &agrave; distance, TeamViewer, les applications par d&eacute;faut et les raccourcis.</li>
+                            <li>Placez l'ordinateur dans un carton et notez le nom de l'appareil, son utilisateur et sa destination.</li>
+                            <li>Depuis votre poste de support, connectez-vous &agrave; Sentinel pour ranger l'ordinateur dans sa cat&eacute;gorie.</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </details>
+
         <details class="procedure-section" id="magicinfo-install">
             <summary class="procedure-summary">
                 <h2 data-i18n="magic.title">Installation de MagicINFO</h2>
@@ -610,9 +780,12 @@
                 'procedure.intro': 'Retrouvez ici les proc&eacute;dures techniques utiles. Les fiches restent repli&eacute;es pour garder la page claire, m&ecirc;me quand la liste s&rsquo;agrandit.',
                 'procedure.fogCardTitle': 'Proc&eacute;dure de d&eacute;ploiement avec FOG',
                 'procedure.fogCardText': 'Ajouter une machine dans FOG, choisir une image, lancer une t&acirc;che de d&eacute;ploiement et d&eacute;marrer le poste en PXE.',
+                'procedure.posteCardTitle': 'Pr&eacute;paration de poste',
+                'procedure.posteCardText': 'Configurer le BIOS, d&eacute;ployer l&rsquo;image, rejoindre le domaine, activer BitLocker et finaliser le poste utilisateur.',
                 'procedure.magicCardTitle': 'Installation de MagicINFO',
                 'procedure.magicCardText': 'T&eacute;l&eacute;charger MagicINFO, installer PostgreSQL, puis lancer l&rsquo;installation du serveur MagicINFO.',
                 'fog.title': 'Proc&eacute;dure pour d&eacute;ployer une image avec FOG',
+                'poste.title': 'Proc&eacute;dure de pr&eacute;paration de poste',
                 'magic.title': 'Installation de MagicINFO'
             },
             en: {
@@ -627,9 +800,12 @@
                 'procedure.intro': 'This page gathers useful technical procedures. Procedure panels stay folded to keep the page easy to scan as the list grows.',
                 'procedure.fogCardTitle': 'FOG deployment procedure',
                 'procedure.fogCardText': 'Add a machine in FOG, choose an image, launch a deployment task and boot the workstation with PXE.',
+                'procedure.posteCardTitle': 'Workstation preparation',
+                'procedure.posteCardText': 'Configure the BIOS, deploy the image, join the domain, enable BitLocker and finish the user workstation.',
                 'procedure.magicCardTitle': 'MagicINFO installation',
                 'procedure.magicCardText': 'Download MagicINFO, install PostgreSQL, then run the MagicINFO server installation.',
                 'fog.title': 'Procedure for deploying an image with FOG',
+                'poste.title': 'Workstation preparation procedure',
                 'magic.title': 'MagicINFO installation'
             }
         };
