@@ -484,25 +484,6 @@
             font-style: italic;
         }
 
-        .cv-button {
-            display: inline-block;
-            margin-top: 25px;
-            background-color: white;
-            color: var(--bg-color);
-            padding: 12px 25px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-        }
-
-        .cv-button:hover {
-            transform: scale(1.05);
-            background-color: #d1d1d1;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-        }
-
         /* Navigation */
         .site-nav {
             position: fixed;
@@ -764,6 +745,7 @@
     <nav class="site-nav" aria-label="Navigation principale">
         <a href="index.html#top" data-i18n="nav.home">Accueil</a>
         <a href="index.html#raspberry" data-i18n="nav.project">Projet</a>
+        <a href="cv.html" data-i18n="nav.cv">CV</a>
         <a href="veille.html" data-i18n="nav.watch">Veille techno</a>
         <a href="procedure.html" data-i18n="nav.procedure">Proc&eacute;dure</a>
         <a href="entreprise.html" data-i18n="nav.company">Entreprise</a>
@@ -784,7 +766,6 @@
         <section class="about-box">
             <h2 data-i18n="home.aboutTitle">&Agrave; propos</h2>
             <p data-i18n="home.aboutText">Bonjour ! Je suis &eacute;tudiant dans le domaine de l'IT en BTS SIO SISR</p>
-            <a href="cv.html" class="cv-button" data-i18n="home.cvButton">Voir mon CV complet &#128196;</a>
         </section>
 
         <div class="stars-divider">&#10022; &#10038; &#10022;</div>
@@ -820,9 +801,9 @@
                 'home.tagline': 'Futur Expert IT',
                 'home.aboutTitle': '&Agrave; propos',
                 'home.aboutText': "Bonjour ! Je suis &eacute;tudiant dans le domaine de l'IT en BTS SIO SISR",
-                'home.cvButton': 'Voir mon CV complet &#128196;',
                 'nav.home': 'Accueil',
                 'nav.project': 'Projet',
+                'nav.cv': 'CV',
                 'nav.watch': 'Veille techno',
                 'nav.procedure': 'Proc&eacute;dure',
                 'nav.company': 'Entreprise',
@@ -839,9 +820,9 @@
                 'home.tagline': 'Future IT Expert',
                 'home.aboutTitle': 'About',
                 'home.aboutText': 'Hello! I am an IT student in BTS SIO SISR',
-                'home.cvButton': 'View my full resume &#128196;',
                 'nav.home': 'Home',
                 'nav.project': 'Project',
+                'nav.cv': 'CV',
                 'nav.watch': 'Tech watch',
                 'nav.procedure': 'Procedures',
                 'nav.company': 'Company',
@@ -877,17 +858,6 @@
             currentLanguage = currentLanguage === 'fr' ? 'en' : 'fr';
             localStorage.setItem('portfolio-lang', currentLanguage);
             applyLanguage(currentLanguage);
-        });
-
-        // Ensure CV button always navigates directly (capture phase to avoid global intercept)
-        document.querySelectorAll('.cv-button').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                e.stopImmediatePropagation();
-                const href = btn.getAttribute('href');
-                if (href) {
-                    window.location.href = href;
-                }
-            }, true);
         });
 
         // Flash d'etoiles et poussiere lumineuse au clic
