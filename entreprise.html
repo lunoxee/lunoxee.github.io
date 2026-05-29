@@ -480,10 +480,6 @@
             applyLanguage(currentLanguage === 'fr' ? 'en' : 'fr');
         });
 
-        window.addEventListener('scroll', () => {
-            document.documentElement.style.setProperty('--side-vinyl-rotation', `${window.pageYOffset * 0.35}deg`);
-        });
-
         document.addEventListener('click', function(event) {
             const clickedLink = event.target.closest('a[href]');
 

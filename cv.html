@@ -214,23 +214,14 @@
             overflow-x: hidden;
             position: relative;
             isolation: isolate;
-        }
-
-        .scroll-moon {
-            position: fixed;
-            top: 18vh;
-            right: clamp(-90px, -5vw, -30px);
-            width: clamp(180px, 26vw, 330px);
-            aspect-ratio: 1;
-            background: url("Lune 1 transparent.png") no-repeat center;
-            background-size: contain;
-            opacity: 0.16;
-            pointer-events: none;
-            z-index: 0;
-            filter: drop-shadow(0 0 42px rgba(210, 220, 255, 0.24)) blur(0.2px);
-            transform: translate3d(var(--moon-x, 0px), var(--moon-y, 0px), 0) rotate(var(--moon-rotate, 10deg));
-            transition: opacity 0.3s ease;
-            will-change: transform;
+            background-image:
+                radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 34% 62%, rgba(238,238,238,0.8), transparent),
+                radial-gradient(1px 1px at 72% 38%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(2px 2px at 88% 82%, rgba(255,255,255,0.65), transparent),
+                linear-gradient(135deg, #183330 0%, #1f443f 55%, #102622 100%);
+            background-size: 280px 280px, 360px 360px, 440px 440px, 520px 520px, cover;
+            background-position: 0 0, 80px 120px, 160px 60px, 240px 180px, center;
         }
 
         .container {
@@ -238,20 +229,20 @@
             margin: 112px auto 40px;
             padding: 40px;
             background: rgba(36, 71, 67, 0.74);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 40px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-            animation: fadeInDown 0.8s ease-out;
-            transition: all 0.3s ease;
+            animation: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
             position: relative;
             z-index: 1;
         }
 
         .container:hover {
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
         }
 
@@ -262,7 +253,7 @@
             border-bottom: 1px solid rgba(255,255,255,0.1);
             padding-bottom: 30px;
             margin-bottom: 30px;
-            animation: slideInLeft 0.8s ease-out;
+            animation: none;
         }
 
         .header-text h1 {
@@ -598,7 +589,6 @@
 
         body.music-theme .moon-top,
         body.music-theme .moon-bottom,
-        body.music-theme .scroll-moon,
         body.music-theme .stars-divider,
         body.music-theme .stars,
         body.music-theme .star-dust {
@@ -705,7 +695,6 @@
     </nav>
     <div class="moon-top"></div>
     <div class="moon-bottom"></div>
-    <div class="scroll-moon" aria-hidden="true"></div>
     <div class="side-vinyl" aria-hidden="true"></div>
 
     <div class="container cv-vinyl">
@@ -954,54 +943,6 @@
             }
         });
 
-        // Effet parallax au défilement
-        window.addEventListener('scroll', function() {
-            const scrolled = window.pageYOffset;
-            const rate = scrolled * -0.5;
-            const scrollMoon = document.querySelector('.scroll-moon');
-
-            // Appliquer l'effet parallax aux lunes décoratives
-            const moonTop = document.querySelector('.moon-top');
-            const moonBottom = document.querySelector('.moon-bottom');
-
-            if (scrollMoon) {
-                scrollMoon.style.setProperty('--moon-x', `${Math.min(scrolled * 0.07, 120)}px`);
-                scrollMoon.style.setProperty('--moon-y', `${Math.min(scrolled * 0.2, 360)}px`);
-                scrollMoon.style.setProperty('--moon-rotate', `${10 - scrolled * 0.012}deg`);
-            }
-
-            if (moonTop) {
-                moonTop.style.transform = `translateY(${rate * 0.3}px)`;
-            }
-
-            if (moonBottom) {
-                moonBottom.style.transform = `translateY(${rate * 0.2}px)`;
-            }
-
-        });
-
-        // Animation d'entrée des éléments
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Observer les éléments avec animation
-        document.querySelectorAll('.container').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(el);
-        });
     </script>
 
 </body>
