@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets | Mathis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/lightbox.css?v=2">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #071b1f;
+            --card-bg: rgba(15, 42, 48, 0.58);
+            --text-main: #f0fff9;
+            --text-sub: rgba(220, 247, 239, 0.82);
+            --border: rgba(158, 240, 220, 0.18);
+            --accent: #9ef0dc;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background:
+                radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(1px 1px at 22% 48%, rgba(238, 238, 238, 0.9), transparent),
+                radial-gradient(1px 1px at 35% 70%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(1px 1px at 52% 13%, rgba(238, 238, 238, 0.85), transparent),
+                radial-gradient(1px 1px at 66% 38%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(1px 1px at 83% 74%, rgba(238, 238, 238, 0.85), transparent),
+                radial-gradient(circle at 18% 12%, rgba(120, 240, 218, 0.2), transparent 30%),
+                radial-gradient(circle at 82% 78%, rgba(155, 170, 255, 0.17), transparent 34%),
+                linear-gradient(135deg, #031014 0%, #10363d 48%, #111635 100%);
+            background-size: 520px 520px, 590px 590px, 660px 660px, 730px 730px, 800px 800px,
+                             870px 870px, auto, auto, auto;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        .language-toggle {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            width: 52px;
+            height: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 24px;
+            background: rgba(8, 31, 35, 0.68);
+            color: white;
+            cursor: pointer;
+            z-index: 1002;
+            display: grid;
+            place-items: center;
+            font-size: 0.86rem;
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .site-nav {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            width: min(920px, calc(100% - 108px));
+            display: flex;
+            justify-content: center;
+            gap: clamp(8px, 2vw, 22px);
+            flex-wrap: wrap;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: rgba(8, 31, 35, 0.68);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            transform: translateX(-50%);
+            z-index: 1001;
+        }
+
+        .site-nav a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: color 0.25s ease, border-color 0.25s ease;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .site-nav a:hover,
+        .site-nav a[aria-current="page"] {
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.55);
+        }
+
+        .container {
+            width: min(1080px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 112px 0 70px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Cinzel Decorative', serif;
+            color: white;
+        }
+
+        h1 {
+            font-size: clamp(2.6rem, 7vw, 5rem);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: clamp(1.55rem, 3.5vw, 2.3rem);
+            margin-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        p,
+        li {
+            color: var(--text-sub);
+            font-size: 1.02rem;
+        }
+
+        .intro {
+            max-width: 780px;
+            margin-bottom: 28px;
+            font-size: 1.08rem;
+        }
+
+        .procedure-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-bottom: 34px;
+        }
+
+        .procedure-card,
+        .procedure-section,
+        .step {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+        }
+
+        .procedure-card {
+            display: block;
+            padding: 20px;
+            color: inherit;
+            text-decoration: none;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .procedure-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(158, 240, 220, 0.58);
+        }
+
+        .procedure-section {
+            padding: clamp(24px, 4vw, 42px);
+            margin-bottom: 18px;
+        }
+
+        .procedure-section summary {
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .procedure-section summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .procedure-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .procedure-summary::after {
+            content: "+";
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            color: var(--accent);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .procedure-section[open] .procedure-summary::after {
+            content: "-";
+        }
+
+        .procedure-body {
+            margin-top: 24px;
+        }
+
+        .meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 10px 0 26px;
+        }
+
+        .pill {
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 6px 12px;
+            color: var(--text-sub);
+            background: rgba(158, 240, 220, 0.09);
+            font-size: 0.88rem;
+        }
+
+        .steps {
+            display: grid;
+            gap: 18px;
+        }
+
+        .step {
+            padding: 20px;
+        }
+
+        ul {
+            padding-left: 22px;
+            margin-top: 10px;
+        }
+
+        .project-actions {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 9px 18px;
+            border: 1px solid rgba(158, 240, 220, 0.48);
+            border-radius: 999px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            background: rgba(158, 240, 220, 0.08);
+            transition: background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .project-link:hover {
+            background: rgba(158, 240, 220, 0.18);
+            border-color: rgba(158, 240, 220, 0.78);
+        }
+
+        @media (max-width: 768px) {
+            .language-toggle {
+                left: 12px;
+                top: 12px;
+            }
+
+            .site-nav {
+                left: auto;
+                right: 12px;
+                width: calc(100% - 86px);
+                transform: none;
+                justify-content: flex-start;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                border-radius: 22px;
+            }
+
+            .container {
+                padding-top: 104px;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <button class="language-toggle" type="button" aria-label="Changer la langue" title="Changer la langue">FR</button>
+    <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html#top" data-i18n="nav.home">Accueil</a>
+        <a href="projet.html" data-i18n="nav.project" aria-current="page">Projets</a>
+        <a href="cv.html" data-i18n="nav.cv">CV</a>
+        <a href="veille.html" data-i18n="nav.watch">Veille techno</a>
+        <a href="procedure.html" data-i18n="nav.procedure">Proc&eacute;dures</a>
+        <a href="entreprise.html" data-i18n="nav.company">Entreprise</a>
+        <a href="job.html" data-i18n="nav.job">Missions en alternance</a>
+    </nav>
+
+    <main class="container">
+        <h1 data-i18n="projects.title">Projets</h1>
+        <p class="intro" data-i18n="projects.intro">Retrouvez ici les projets techniques principaux. Les fiches restent repli&eacute;es pour garder une lecture claire, puis chaque lien permet d'ouvrir la documentation compl&egrave;te.</p>
+
+        <section class="procedure-list" aria-label="Liste des projets">
+            <a class="procedure-card" href="#raspberry">
+                <h2 data-i18n="projects.raspberryCardTitle">Projet Raspberry Pi</h2>
+                <p data-i18n="projects.raspberryCardText">Mettre en place un syst&egrave;me de capture de logs Wi-Fi pour assurer une meilleure tra&ccedil;abilit&eacute;.</p>
+            </a>
+            <a class="procedure-card" href="#image-deploiement">
+                <h2 data-i18n="projects.imageCardTitle">Cr&eacute;ation d'image de d&eacute;ploiement</h2>
+                <p data-i18n="projects.imageCardText">Construire une image Windows 11 standardis&eacute;e avec VMware, Sysprep et FOG pour pr&eacute;parer les postes plus vite.</p>
+            </a>
+        </section>
+
+        <details class="procedure-section" id="raspberry">
+            <summary class="procedure-summary">
+                <h2 data-i18n="raspberry.title">Projet Raspberry Pi</h2>
+            </summary>
+            <div class="procedure-body">
+                <div class="meta">
+                    <span class="pill">Raspberry Pi</span>
+                    <span class="pill">Python</span>
+                    <span class="pill">R&eacute;seau</span>
+                    <span class="pill">Cybers&eacute;curit&eacute;</span>
+                </div>
+                <div class="steps">
+                    <section class="step">
+                        <h3 data-i18n="raspberry.goalTitle">Objectif</h3>
+                        <p data-i18n="raspberry.goalText">Le projet consiste &agrave; pr&eacute;parer une solution capable de r&eacute;cup&eacute;rer et organiser des logs Wi-Fi. L'objectif est d'am&eacute;liorer la tra&ccedil;abilit&eacute; des connexions tout en gardant une solution simple &agrave; consulter et &agrave; maintenir.</p>
+                    </section>
+                    <section class="step">
+                        <h3 data-i18n="raspberry.workTitle">R&eacute;alisation</h3>
+                        <p data-i18n="raspberry.workText">La solution repose sur un Raspberry Pi configur&eacute; sous Linux, avec des scripts Python et une organisation claire des fichiers de logs. Le travail comprend la configuration r&eacute;seau, la collecte des informations utiles et la documentation des &eacute;tapes pour pouvoir reprendre le projet facilement.</p>
+                    </section>
+                    <section class="step">
+                        <h3 data-i18n="raspberry.skillsTitle">Comp&eacute;tences mobilis&eacute;es</h3>
+                        <ul>
+                            <li data-i18n="raspberry.skill1">Configuration Linux et gestion de fichiers de logs.</li>
+                            <li data-i18n="raspberry.skill2">Utilisation de Python pour automatiser une collecte technique.</li>
+                            <li data-i18n="raspberry.skill3">Compr&eacute;hension des besoins de tra&ccedil;abilit&eacute; et de s&eacute;curit&eacute; r&eacute;seau.</li>
+                        </ul>
+                    </section>
+                    <section class="step">
+                        <h3 data-i18n="raspberry.resultTitle">R&eacute;sultat</h3>
+                        <p data-i18n="raspberry.resultText">Le projet permet de pr&eacute;senter une solution concr&egrave;te de supervision et de conservation d'informations techniques, avec une documentation d&eacute;taill&eacute;e pour expliquer le fonctionnement et les choix r&eacute;alis&eacute;s.</p>
+                    </section>
+                </div>
+                <div class="project-actions">
+                    <a class="project-link" href="lunoxe.html" data-i18n="projects.fullDoc">Lire la documentation compl&egrave;te &rarr;</a>
+                </div>
+            </div>
+        </details>
+
+        <details class="procedure-section" id="image-deploiement">
+            <summary class="procedure-summary">
+                <h2 data-i18n="imageProject.title">Cr&eacute;ation d'image de d&eacute;ploiement</h2>
+            </summary>
+            <div class="procedure-body">
+                <div class="meta">
+                    <span class="pill">Windows 11</span>
+                    <span class="pill">VMware</span>
+                    <span class="pill">Sysprep</span>
+                    <span class="pill">FOG</span>
+                </div>
+                <div class="steps">
+                    <section class="step">
+                        <h3 data-i18n="imageProject.goalTitle">Objectif</h3>
+                        <p data-i18n="imageProject.goalText">Le but est de disposer d'une image Windows 11 propre, &agrave; jour et pr&ecirc;te &agrave; &ecirc;tre d&eacute;ploy&eacute;e sur les postes de l'entreprise. Cette image sert de base commune pour gagner du temps et limiter les oublis pendant la pr&eacute;paration des ordinateurs.</p>
+                    </section>
+                    <section class="step">
+                        <h3 data-i18n="imageProject.workTitle">R&eacute;alisation</h3>
+                        <p data-i18n="imageProject.workText">Le travail commence dans une machine virtuelle VMware afin d'isoler les tests. Windows 11 est mis &agrave; jour, les applications utiles sont install&eacute;es, puis l'image est g&eacute;n&eacute;ralis&eacute;e avec Sysprep avant d'&ecirc;tre captur&eacute;e et red&eacute;ploy&eacute;e avec FOG.</p>
+                    </section>
+                    <section class="step">
+                        <h3 data-i18n="imageProject.skillsTitle">Comp&eacute;tences mobilis&eacute;es</h3>
+                        <ul>
+                            <li data-i18n="imageProject.skill1">Pr&eacute;paration et standardisation d'un environnement Windows.</li>
+                            <li data-i18n="imageProject.skill2">Utilisation de Sysprep pour rendre l'image d&eacute;ployable sur plusieurs machines.</li>
+                            <li data-i18n="imageProject.skill3">Capture et d&eacute;ploiement d'image avec FOG en environnement PXE.</li>
+                        </ul>
+                    </section>
+                    <section class="step">
+                        <h3 data-i18n="imageProject.resultTitle">R&eacute;sultat</h3>
+                        <p data-i18n="imageProject.resultText">La nouvelle image r&eacute;duit le temps de pr&eacute;paration des postes, homog&eacute;n&eacute;ise l'environnement utilisateur et facilite le travail de l'&eacute;quipe informatique lors des d&eacute;ploiements.</p>
+                    </section>
+                </div>
+                <div class="project-actions">
+                    <a class="project-link" href="image-deploiement.html" data-i18n="projects.fullDoc">Lire la documentation compl&egrave;te &rarr;</a>
+                </div>
+            </div>
+        </details>
+    </main>
+
+    <script src="assets/lightbox.js?v=2"></script>
+    <script>
+        const languageButton = document.querySelector('.language-toggle');
+        const translations = {
+            fr: {
+                title: 'Projets | Mathis',
+                'nav.home': 'Accueil',
+                'nav.project': 'Projets',
+                'nav.cv': 'CV',
+                'nav.watch': 'Veille techno',
+                'nav.procedure': 'Proc&eacute;dures',
+                'nav.company': 'Entreprise',
+                'nav.job': 'Missions en alternance',
+                'projects.title': 'Projets',
+                'projects.intro': 'Retrouvez ici les projets techniques principaux. Les fiches restent repli&eacute;es pour garder une lecture claire, puis chaque lien permet d&rsquo;ouvrir la documentation compl&egrave;te.',
+                'projects.raspberryCardTitle': 'Projet Raspberry Pi',
+                'projects.raspberryCardText': 'Mettre en place un syst&egrave;me de capture de logs Wi-Fi pour assurer une meilleure tra&ccedil;abilit&eacute;.',
+                'projects.imageCardTitle': 'Cr&eacute;ation d&rsquo;image de d&eacute;ploiement',
+                'projects.imageCardText': 'Construire une image Windows 11 standardis&eacute;e avec VMware, Sysprep et FOG pour pr&eacute;parer les postes plus vite.',
+                'raspberry.title': 'Projet Raspberry Pi',
+                'raspberry.goalTitle': 'Objectif',
+                'raspberry.goalText': 'Le projet consiste &agrave; pr&eacute;parer une solution capable de r&eacute;cup&eacute;rer et organiser des logs Wi-Fi. L&rsquo;objectif est d&rsquo;am&eacute;liorer la tra&ccedil;abilit&eacute; des connexions tout en gardant une solution simple &agrave; consulter et &agrave; maintenir.',
+                'raspberry.workTitle': 'R&eacute;alisation',
+                'raspberry.workText': 'La solution repose sur un Raspberry Pi configur&eacute; sous Linux, avec des scripts Python et une organisation claire des fichiers de logs. Le travail comprend la configuration r&eacute;seau, la collecte des informations utiles et la documentation des &eacute;tapes pour pouvoir reprendre le projet facilement.',
+                'raspberry.skillsTitle': 'Comp&eacute;tences mobilis&eacute;es',
+                'raspberry.skill1': 'Configuration Linux et gestion de fichiers de logs.',
+                'raspberry.skill2': 'Utilisation de Python pour automatiser une collecte technique.',
+                'raspberry.skill3': 'Compr&eacute;hension des besoins de tra&ccedil;abilit&eacute; et de s&eacute;curit&eacute; r&eacute;seau.',
+                'raspberry.resultTitle': 'R&eacute;sultat',
+                'raspberry.resultText': 'Le projet permet de pr&eacute;senter une solution concr&egrave;te de supervision et de conservation d&rsquo;informations techniques, avec une documentation d&eacute;taill&eacute;e pour expliquer le fonctionnement et les choix r&eacute;alis&eacute;s.',
+                'imageProject.title': 'Cr&eacute;ation d&rsquo;image de d&eacute;ploiement',
+                'imageProject.goalTitle': 'Objectif',
+                'imageProject.goalText': 'Le but est de disposer d&rsquo;une image Windows 11 propre, &agrave; jour et pr&ecirc;te &agrave; &ecirc;tre d&eacute;ploy&eacute;e sur les postes de l&rsquo;entreprise. Cette image sert de base commune pour gagner du temps et limiter les oublis pendant la pr&eacute;paration des ordinateurs.',
+                'imageProject.workTitle': 'R&eacute;alisation',
+                'imageProject.workText': 'Le travail commence dans une machine virtuelle VMware afin d&rsquo;isoler les tests. Windows 11 est mis &agrave; jour, les applications utiles sont install&eacute;es, puis l&rsquo;image est g&eacute;n&eacute;ralis&eacute;e avec Sysprep avant d&rsquo;&ecirc;tre captur&eacute;e et red&eacute;ploy&eacute;e avec FOG.',
+                'imageProject.skillsTitle': 'Comp&eacute;tences mobilis&eacute;es',
+                'imageProject.skill1': 'Pr&eacute;paration et standardisation d&rsquo;un environnement Windows.',
+                'imageProject.skill2': 'Utilisation de Sysprep pour rendre l&rsquo;image d&eacute;ployable sur plusieurs machines.',
+                'imageProject.skill3': 'Capture et d&eacute;ploiement d&rsquo;image avec FOG en environnement PXE.',
+                'imageProject.resultTitle': 'R&eacute;sultat',
+                'imageProject.resultText': 'La nouvelle image r&eacute;duit le temps de pr&eacute;paration des postes, homog&eacute;n&eacute;ise l&rsquo;environnement utilisateur et facilite le travail de l&rsquo;&eacute;quipe informatique lors des d&eacute;ploiements.',
+                'projects.fullDoc': 'Lire la documentation compl&egrave;te &rarr;'
+            },
+            en: {
+                title: 'Projects | Mathis',
+                'nav.home': 'Home',
+                'nav.project': 'Projects',
+                'nav.cv': 'CV',
+                'nav.watch': 'Tech watch',
+                'nav.procedure': 'Procedures',
+                'nav.company': 'Company',
+                'nav.job': 'Work-study missions',
+                'projects.title': 'Projects',
+                'projects.intro': 'This page gathers the main technical projects. Panels stay folded to keep the page easy to scan, and each link opens the full documentation.',
+                'projects.raspberryCardTitle': 'Raspberry Pi project',
+                'projects.raspberryCardText': 'Set up a Wi-Fi log capture system to improve traceability.',
+                'projects.imageCardTitle': 'Deployment image creation',
+                'projects.imageCardText': 'Build a standardized Windows 11 image with VMware, Sysprep and FOG to prepare workstations faster.',
+                'raspberry.title': 'Raspberry Pi project',
+                'raspberry.goalTitle': 'Goal',
+                'raspberry.goalText': 'The project prepares a solution able to collect and organize Wi-Fi logs. The goal is to improve connection traceability while keeping the solution easy to consult and maintain.',
+                'raspberry.workTitle': 'Implementation',
+                'raspberry.workText': 'The solution is based on a Linux-configured Raspberry Pi, Python scripts and a clear log file structure. The work includes network configuration, useful information collection and documentation so the project can be picked up again easily.',
+                'raspberry.skillsTitle': 'Skills used',
+                'raspberry.skill1': 'Linux configuration and log file management.',
+                'raspberry.skill2': 'Use of Python to automate a technical collection task.',
+                'raspberry.skill3': 'Understanding of traceability and network security needs.',
+                'raspberry.resultTitle': 'Result',
+                'raspberry.resultText': 'The project presents a concrete monitoring and technical information retention solution, with detailed documentation explaining how it works and why these choices were made.',
+                'imageProject.title': 'Deployment image creation',
+                'imageProject.goalTitle': 'Goal',
+                'imageProject.goalText': 'The goal is to provide a clean, up-to-date Windows 11 image ready to deploy on company workstations. This image acts as a shared base to save time and reduce omissions during computer preparation.',
+                'imageProject.workTitle': 'Implementation',
+                'imageProject.workText': 'The work starts in a VMware virtual machine to isolate tests. Windows 11 is updated, useful applications are installed, then the image is generalized with Sysprep before being captured and redeployed with FOG.',
+                'imageProject.skillsTitle': 'Skills used',
+                'imageProject.skill1': 'Preparation and standardization of a Windows environment.',
+                'imageProject.skill2': 'Use of Sysprep to make the image deployable on several machines.',
+                'imageProject.skill3': 'Image capture and deployment with FOG in a PXE environment.',
+                'imageProject.resultTitle': 'Result',
+                'imageProject.resultText': 'The new image reduces workstation preparation time, standardizes the user environment and makes deployments easier for the IT team.',
+                'projects.fullDoc': 'Read the full documentation &rarr;'
+            }
+        };
+
+        function applyLanguage(language) {
+            const dictionary = translations[language] || translations.fr;
+            document.documentElement.lang = language;
+            document.title = dictionary.title;
+            document.querySelectorAll('[data-i18n]').forEach((element) => {
+                const key = element.dataset.i18n;
+                if (dictionary[key]) {
+                    element.innerHTML = dictionary[key];
+                }
+            });
+            languageButton.textContent = language.toUpperCase();
+            localStorage.setItem('portfolio-language', language);
+        }
+
+        const savedLanguage = localStorage.getItem('portfolio-language') || localStorage.getItem('portfolio-lang') || 'fr';
+        applyLanguage(savedLanguage);
+
+        function openProjectFromHash() {
+            const id = window.location.hash.slice(1);
+            if (!id) return;
+
+            const target = document.getElementById(id);
+            if (target?.tagName === 'DETAILS') {
+                target.open = true;
+                setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+            }
+        }
+
+        openProjectFromHash();
+        window.addEventListener('hashchange', openProjectFromHash);
+
+        languageButton?.addEventListener('click', () => {
+            const currentLanguage = localStorage.getItem('portfolio-language') || localStorage.getItem('portfolio-lang') || 'fr';
+            applyLanguage(currentLanguage === 'fr' ? 'en' : 'fr');
+        });
+    </script>
+</body>
+</html>

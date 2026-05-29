@@ -483,7 +483,7 @@
         }
 
         .quick-links h2,
-        #projets h2 {
+        #apercu h2 {
             font-family: 'Cinzel Decorative', serif;
             font-size: 3rem;
             margin-bottom: 30px;
@@ -783,7 +783,7 @@
     <button class="language-toggle" type="button" aria-label="Changer la langue" title="Changer la langue">FR</button>
     <nav class="site-nav" aria-label="Navigation principale">
         <a href="index.html#top" data-i18n="nav.home">Accueil</a>
-        <a href="index.html#projets" data-i18n="nav.project">Projets</a>
+        <a href="projet.html" data-i18n="nav.project">Projets</a>
         <a href="cv.html" data-i18n="nav.cv">CV</a>
         <a href="veille.html" data-i18n="nav.watch">Veille techno</a>
         <a href="procedure.html" data-i18n="nav.procedure">Proc&eacute;dures</a>
@@ -810,8 +810,7 @@
             <h2 data-i18n="home.quickTitle">Acc&egrave;s rapides</h2>
             <div class="quick-link-grid">
                 <a class="quick-link" href="cv.html" data-i18n="home.quickCv">CV</a>
-                <a class="quick-link" href="lunoxe.html" data-i18n="home.quickRaspberry">Projet Raspberry Pi</a>
-                <a class="quick-link" href="image-deploiement.html" data-i18n="home.quickImage">Cr&eacute;ation d'image</a>
+                <a class="quick-link" href="projet.html" data-i18n="home.quickProjects">Projets</a>
                 <a class="quick-link" href="job.html" data-i18n="home.quickMission">Missions en alternance</a>
                 <a class="quick-link" href="entreprise.html" data-i18n="home.quickCompany">Entreprise</a>
                 <a class="quick-link" href="procedure.html" data-i18n="home.quickProcedures">Proc&eacute;dures</a>
@@ -821,30 +820,70 @@
 
         <div class="stars-divider">&#10022; &#10038; &#10022;</div>
 
-        <section id="projets">
-            <h2 data-i18n="home.projectsTitle">Mes Projets</h2>
+        <section id="apercu">
+            <h2 data-i18n="home.overviewTitle">Aper&ccedil;u du portfolio</h2>
             
             <div class="project-grid">
-                <div class="project-card" id="raspberry">
+                <article class="project-card" id="resume-cv">
                     <div>
-                        <h3 data-i18n="home.raspberryTitle">Projet Raspberry Pi</h3>
-                        <p data-i18n="home.lunoxeDesc">Syst&egrave;me automatis&eacute; de capture de logs Wi-Fi conforme aux exigences de la CNIL.</p>
-                        <a href="lunoxe.html" class="project-link" data-i18n="home.docLink">Lire la documentation &rarr;</a>
+                        <h3 data-i18n="home.cvTitle">CV</h3>
+                        <p data-i18n="home.cvDesc">Synth&egrave;se de mon profil, de mes comp&eacute;tences, de mes exp&eacute;riences et de ma formation en BTS SIO option SISR.</p>
+                        <a href="cv.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
                     </div>
                     <div class="tags">
-                        <span class="tag">Python</span> <span class="tag" data-i18n="tag.network">R&eacute;seau</span> <span class="tag" data-i18n="tag.security">S&eacute;curit&eacute;</span>
+                        <span class="tag">Profil</span> <span class="tag" data-i18n="tag.skills">Comp&eacute;tences</span> <span class="tag">BTS SIO</span>
                     </div>
-                </div>
-                <div class="project-card" id="image-deploiement">
+                </article>
+                <article class="project-card" id="resume-entreprise">
                     <div>
-                        <h3 data-i18n="home.imageTitle">Cr&eacute;ation d'image de d&eacute;ploiement</h3>
-                        <p data-i18n="home.imageDesc">Pr&eacute;paration d'une image Windows 11 &agrave; jour avec Sysprep, VMware et FOG pour acc&eacute;l&eacute;rer le d&eacute;ploiement des postes.</p>
-                        <a href="image-deploiement.html" class="project-link" data-i18n="home.docLink">Lire la documentation &rarr;</a>
+                        <h3 data-i18n="home.companyTitle">Entreprise</h3>
+                        <p data-i18n="home.companyDesc">Pr&eacute;sentation d'ATSI, de son activit&eacute;, de ses centres de formation et de mon environnement d'alternance.</p>
+                        <a href="entreprise.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
                     </div>
                     <div class="tags">
-                        <span class="tag">Windows 11</span> <span class="tag">FOG</span> <span class="tag">Sysprep</span>
+                        <span class="tag">ATSI</span> <span class="tag" data-i18n="tag.company">Entreprise</span> <span class="tag" data-i18n="tag.context">Contexte</span>
                     </div>
-                </div>
+                </article>
+                <article class="project-card" id="resume-missions">
+                    <div>
+                        <h3 data-i18n="home.missionTitle">Missions en alternance</h3>
+                        <p data-i18n="home.missionDesc">Aper&ccedil;u des missions r&eacute;alis&eacute;es : support utilisateur, pr&eacute;paration de postes, Active Directory, cybers&eacute;curit&eacute; et &eacute;quipements r&eacute;seau.</p>
+                        <a href="job.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Support</span> <span class="tag">Active Directory</span> <span class="tag" data-i18n="tag.network">R&eacute;seau</span>
+                    </div>
+                </article>
+                <article class="project-card" id="resume-projets">
+                    <div>
+                        <h3 data-i18n="home.projectsTitle">Projets</h3>
+                        <p data-i18n="home.projectsDesc">Regroupement des projets techniques : Raspberry Pi pour les logs Wi-Fi et cr&eacute;ation d'une image Windows 11 de d&eacute;ploiement.</p>
+                        <a href="projet.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Raspberry Pi</span> <span class="tag">Windows 11</span> <span class="tag">FOG</span>
+                    </div>
+                </article>
+                <article class="project-card" id="resume-procedures">
+                    <div>
+                        <h3 data-i18n="home.procedureTitle">Proc&eacute;dures</h3>
+                        <p data-i18n="home.procedureDesc">Fiches techniques organis&eacute;es pour retrouver rapidement les &eacute;tapes FOG, pr&eacute;paration de poste et installation MagicINFO.</p>
+                        <a href="procedure.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">FOG</span> <span class="tag">MagicINFO</span> <span class="tag" data-i18n="tag.method">M&eacute;thode</span>
+                    </div>
+                </article>
+                <article class="project-card" id="resume-veille">
+                    <div>
+                        <h3 data-i18n="home.watchTitle">Veille techno</h3>
+                        <p data-i18n="home.watchDesc">Suivi d'une actualit&eacute; importante autour de MDT, du d&eacute;ploiement Windows et des solutions modernes &agrave; anticiper.</p>
+                        <a href="veille.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">MDT</span> <span class="tag">Windows</span> <span class="tag" data-i18n="tag.watch">Veille</span>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -872,20 +911,32 @@
                 'nav.job': 'Missions en alternance',
                 'home.quickTitle': 'Acc&egrave;s rapides',
                 'home.quickCv': 'CV',
-                'home.quickRaspberry': 'Projet Raspberry Pi',
-                'home.quickImage': 'Cr&eacute;ation d&rsquo;image',
+                'home.quickProjects': 'Projets',
                 'home.quickMission': 'Missions en alternance',
                 'home.quickCompany': 'Entreprise',
                 'home.quickProcedures': 'Proc&eacute;dures',
                 'home.quickWatch': 'Veille techno',
-                'home.projectsTitle': 'Mes Projets',
-                'home.raspberryTitle': 'Projet Raspberry Pi',
-                'home.lunoxeDesc': 'Syst&egrave;me automatis&eacute; de capture de logs Wi-Fi conforme aux exigences de la CNIL.',
-                'home.imageTitle': 'Cr&eacute;ation d&rsquo;image de d&eacute;ploiement',
-                'home.imageDesc': 'Pr&eacute;paration d&rsquo;une image Windows 11 &agrave; jour avec Sysprep, VMware et FOG pour acc&eacute;l&eacute;rer le d&eacute;ploiement des postes.',
-                'home.docLink': 'Lire la documentation &rarr;',
+                'home.overviewTitle': 'Aper&ccedil;u du portfolio',
+                'home.cvTitle': 'CV',
+                'home.cvDesc': 'Synth&egrave;se de mon profil, de mes comp&eacute;tences, de mes exp&eacute;riences et de ma formation en BTS SIO option SISR.',
+                'home.companyTitle': 'Entreprise',
+                'home.companyDesc': 'Pr&eacute;sentation d&rsquo;ATSI, de son activit&eacute;, de ses centres de formation et de mon environnement d&rsquo;alternance.',
+                'home.missionTitle': 'Missions en alternance',
+                'home.missionDesc': 'Aper&ccedil;u des missions r&eacute;alis&eacute;es : support utilisateur, pr&eacute;paration de postes, Active Directory, cybers&eacute;curit&eacute; et &eacute;quipements r&eacute;seau.',
+                'home.projectsTitle': 'Projets',
+                'home.projectsDesc': 'Regroupement des projets techniques : Raspberry Pi pour les logs Wi-Fi et cr&eacute;ation d&rsquo;une image Windows 11 de d&eacute;ploiement.',
+                'home.procedureTitle': 'Proc&eacute;dures',
+                'home.procedureDesc': 'Fiches techniques organis&eacute;es pour retrouver rapidement les &eacute;tapes FOG, pr&eacute;paration de poste et installation MagicINFO.',
+                'home.watchTitle': 'Veille techno',
+                'home.watchDesc': 'Suivi d&rsquo;une actualit&eacute; importante autour de MDT, du d&eacute;ploiement Windows et des solutions modernes &agrave; anticiper.',
+                'home.detailLink': 'Voir le d&eacute;tail &rarr;',
                 'tag.network': 'R&eacute;seau',
                 'tag.security': 'S&eacute;curit&eacute;',
+                'tag.skills': 'Comp&eacute;tences',
+                'tag.company': 'Entreprise',
+                'tag.context': 'Contexte',
+                'tag.method': 'M&eacute;thode',
+                'tag.watch': 'Veille',
                 'home.footer': '&copy; 2026 - Design Lunaire par Mathis'
             },
             en: {
@@ -902,20 +953,32 @@
                 'nav.job': 'Work-study missions',
                 'home.quickTitle': 'Quick access',
                 'home.quickCv': 'Resume',
-                'home.quickRaspberry': 'Raspberry Pi project',
-                'home.quickImage': 'Image creation',
+                'home.quickProjects': 'Projects',
                 'home.quickMission': 'Work-study missions',
                 'home.quickCompany': 'Company',
                 'home.quickProcedures': 'Procedures',
                 'home.quickWatch': 'Tech watch',
-                'home.projectsTitle': 'My Projects',
-                'home.raspberryTitle': 'Raspberry Pi Project',
-                'home.lunoxeDesc': 'Automated Wi-Fi log capture system compliant with CNIL requirements.',
-                'home.imageTitle': 'Deployment image creation',
-                'home.imageDesc': 'Preparation of an up-to-date Windows 11 image with Sysprep, VMware and FOG to speed up workstation deployment.',
-                'home.docLink': 'Read the Documentation &rarr;',
+                'home.overviewTitle': 'Portfolio overview',
+                'home.cvTitle': 'Resume',
+                'home.cvDesc': 'Summary of my profile, skills, experience and BTS SIO SISR training path.',
+                'home.companyTitle': 'Company',
+                'home.companyDesc': 'Overview of ATSI, its activity, its training centers and my work-study environment.',
+                'home.missionTitle': 'Work-study missions',
+                'home.missionDesc': 'Overview of completed missions: user support, workstation preparation, Active Directory, cybersecurity and network equipment.',
+                'home.projectsTitle': 'Projects',
+                'home.projectsDesc': 'Technical project hub: Raspberry Pi Wi-Fi logging and creation of a Windows 11 deployment image.',
+                'home.procedureTitle': 'Procedures',
+                'home.procedureDesc': 'Organized technical sheets to quickly find FOG, workstation preparation and MagicINFO installation steps.',
+                'home.watchTitle': 'Tech watch',
+                'home.watchDesc': 'Tracking an important update about MDT, Windows deployment and modern alternatives to anticipate.',
+                'home.detailLink': 'View details &rarr;',
                 'tag.network': 'Network',
                 'tag.security': 'Security',
+                'tag.skills': 'Skills',
+                'tag.company': 'Company',
+                'tag.context': 'Context',
+                'tag.method': 'Method',
+                'tag.watch': 'Watch',
                 'home.footer': '&copy; 2026 - Lunar Design by Mathis'
             }
         };
