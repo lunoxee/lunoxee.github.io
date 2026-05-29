@@ -483,7 +483,7 @@
         }
 
         .quick-links h2,
-        #apercu h2 {
+        .overview-section h2 {
             font-family: 'Cinzel Decorative', serif;
             font-size: 3rem;
             margin-bottom: 30px;
@@ -514,6 +514,14 @@
             transform: translateY(-3px);
             border-color: rgba(216, 222, 245, 0.42);
             background: rgba(74, 91, 130, 0.72);
+        }
+
+        .overview-section {
+            margin-bottom: 56px;
+        }
+
+        .overview-section:last-child {
+            margin-bottom: 0;
         }
 
         /* Navigation */
@@ -820,68 +828,151 @@
 
         <div class="stars-divider">&#10022; &#10038; &#10022;</div>
 
-        <section id="apercu">
-            <h2 data-i18n="home.overviewTitle">Aper&ccedil;u du portfolio</h2>
-            
+        <section class="overview-section" id="entreprise-resume">
+            <h2 data-i18n="home.companySectionTitle">Entreprise</h2>
             <div class="project-grid">
-                <article class="project-card" id="resume-cv">
-                    <div>
-                        <h3 data-i18n="home.cvTitle">CV</h3>
-                        <p data-i18n="home.cvDesc">Synth&egrave;se de mon profil, de mes comp&eacute;tences, de mes exp&eacute;riences et de ma formation en BTS SIO option SISR.</p>
-                        <a href="cv.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
-                    </div>
-                    <div class="tags">
-                        <span class="tag">Profil</span> <span class="tag" data-i18n="tag.skills">Comp&eacute;tences</span> <span class="tag">BTS SIO</span>
-                    </div>
-                </article>
                 <article class="project-card" id="resume-entreprise">
                     <div>
-                        <h3 data-i18n="home.companyTitle">Entreprise</h3>
-                        <p data-i18n="home.companyDesc">Pr&eacute;sentation d'ATSI, de son activit&eacute;, de ses centres de formation et de mon environnement d'alternance.</p>
+                        <h3 data-i18n="home.companyCardTitle">ATSI</h3>
+                        <p data-i18n="home.companyCardDesc">ATSI est un groupe sp&eacute;cialis&eacute; dans la formation et le conseil en pr&eacute;vention des risques professionnels. C'est dans cet environnement que je r&eacute;alise mon alternance en informatique.</p>
                         <a href="entreprise.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
                     </div>
                     <div class="tags">
                         <span class="tag">ATSI</span> <span class="tag" data-i18n="tag.company">Entreprise</span> <span class="tag" data-i18n="tag.context">Contexte</span>
                     </div>
                 </article>
+            </div>
+        </section>
+
+        <section class="overview-section" id="missions-resume">
+            <h2 data-i18n="home.missionSectionTitle">Missions alternance</h2>
+            <div class="project-grid">
                 <article class="project-card" id="resume-missions">
                     <div>
-                        <h3 data-i18n="home.missionTitle">Missions en alternance</h3>
-                        <p data-i18n="home.missionDesc">Aper&ccedil;u des missions r&eacute;alis&eacute;es : support utilisateur, pr&eacute;paration de postes, Active Directory, cybers&eacute;curit&eacute; et &eacute;quipements r&eacute;seau.</p>
+                        <h3 data-i18n="home.missionSupportTitle">Support utilisateur</h3>
+                        <p data-i18n="home.missionSupportDesc">Traitement des demandes courantes, aide aux utilisateurs, diagnostic des probl&egrave;mes et accompagnement sur les outils du quotidien.</p>
                         <a href="job.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
                     </div>
                     <div class="tags">
-                        <span class="tag">Support</span> <span class="tag">Active Directory</span> <span class="tag" data-i18n="tag.network">R&eacute;seau</span>
+                        <span class="tag">Support</span> <span class="tag">Assistance</span>
                     </div>
                 </article>
-                <article class="project-card" id="resume-projets">
+                <article class="project-card" id="resume-postes">
                     <div>
-                        <h3 data-i18n="home.projectsTitle">Projets</h3>
-                        <p data-i18n="home.projectsDesc">Regroupement des projets techniques : Raspberry Pi pour les logs Wi-Fi et cr&eacute;ation d'une image Windows 11 de d&eacute;ploiement.</p>
-                        <a href="projet.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
+                        <h3 data-i18n="home.missionPostTitle">Pr&eacute;paration de postes</h3>
+                        <p data-i18n="home.missionPostDesc">Configuration de postes, d&eacute;ploiement d'image, installation des logiciels utiles et contr&ocirc;le avant remise &agrave; l'utilisateur.</p>
+                        <a href="job.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
                     </div>
                     <div class="tags">
-                        <span class="tag">Raspberry Pi</span> <span class="tag">Windows 11</span> <span class="tag">FOG</span>
+                        <span class="tag">Windows 11</span> <span class="tag">FOG</span>
                     </div>
                 </article>
-                <article class="project-card" id="resume-procedures">
+                <article class="project-card" id="resume-ad">
                     <div>
-                        <h3 data-i18n="home.procedureTitle">Proc&eacute;dures</h3>
-                        <p data-i18n="home.procedureDesc">Fiches techniques organis&eacute;es pour retrouver rapidement les &eacute;tapes FOG, pr&eacute;paration de poste et installation MagicINFO.</p>
-                        <a href="procedure.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
+                        <h3 data-i18n="home.missionAdTitle">Active Directory</h3>
+                        <p data-i18n="home.missionAdDesc">Gestion de comptes, groupes, droits et rattachement des postes au domaine pour garder un parc informatique organis&eacute;.</p>
+                        <a href="job.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
                     </div>
                     <div class="tags">
-                        <span class="tag">FOG</span> <span class="tag">MagicINFO</span> <span class="tag" data-i18n="tag.method">M&eacute;thode</span>
+                        <span class="tag">AD</span> <span class="tag">Domaine</span>
                     </div>
                 </article>
+                <article class="project-card" id="resume-cyber">
+                    <div>
+                        <h3 data-i18n="home.missionCyberTitle">Cybers&eacute;curit&eacute;</h3>
+                        <p data-i18n="home.missionCyberDesc">Veille sur les failles, les correctifs, les mises &agrave; jour sensibles et les alertes de s&eacute;curit&eacute; utiles pour l'entreprise.</p>
+                        <a href="job.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
+                    </div>
+                    <div class="tags">
+                        <span class="tag" data-i18n="tag.security">S&eacute;curit&eacute;</span> <span class="tag">Patch</span>
+                    </div>
+                </article>
+                <article class="project-card" id="resume-reseau">
+                    <div>
+                        <h3 data-i18n="home.missionNetworkTitle">&Eacute;quipements r&eacute;seau</h3>
+                        <p data-i18n="home.missionNetworkDesc">Pr&eacute;paration de mat&eacute;riel pour les centres : bornes Wi-Fi, switchs, imprimantes et tests avant installation sur site.</p>
+                        <a href="job.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Wi-Fi</span> <span class="tag" data-i18n="tag.network">R&eacute;seau</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="overview-section" id="procedures-resume">
+            <h2 data-i18n="home.procedureSectionTitle">Proc&eacute;dures</h2>
+            <div class="project-grid">
+                <article class="project-card" id="resume-fog">
+                    <div>
+                        <h3 data-i18n="home.procedureFogTitle">D&eacute;ploiement avec FOG</h3>
+                        <p data-i18n="home.procedureFogDesc">R&eacute;sum&eacute; des &eacute;tapes pour enregistrer une machine, choisir une image et lancer un d&eacute;ploiement en PXE.</p>
+                        <a href="procedure.html#fog-deployment" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">FOG</span> <span class="tag">PXE</span>
+                    </div>
+                </article>
+                <article class="project-card" id="resume-preparation">
+                    <div>
+                        <h3 data-i18n="home.procedurePostTitle">Pr&eacute;paration de poste</h3>
+                        <p data-i18n="home.procedurePostDesc">Fiche de synth&egrave;se pour passer du BIOS au poste finalis&eacute; : image, domaine, BitLocker et contr&ocirc;les.</p>
+                        <a href="procedure.html#poste-preparation" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">BIOS</span> <span class="tag">BitLocker</span>
+                    </div>
+                </article>
+                <article class="project-card" id="resume-magicinfo">
+                    <div>
+                        <h3 data-i18n="home.procedureMagicTitle">Installation MagicINFO</h3>
+                        <p data-i18n="home.procedureMagicDesc">Rep&egrave;res pour t&eacute;l&eacute;charger MagicINFO, installer PostgreSQL et lancer l'installation du serveur.</p>
+                        <a href="procedure.html#magicinfo-install" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">MagicINFO</span> <span class="tag">PostgreSQL</span> <span class="tag" data-i18n="tag.method">M&eacute;thode</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="overview-section" id="veille-resume">
+            <h2 data-i18n="home.watchSectionTitle">Veille techno</h2>
+            <div class="project-grid">
                 <article class="project-card" id="resume-veille">
                     <div>
-                        <h3 data-i18n="home.watchTitle">Veille techno</h3>
-                        <p data-i18n="home.watchDesc">Suivi d'une actualit&eacute; importante autour de MDT, du d&eacute;ploiement Windows et des solutions modernes &agrave; anticiper.</p>
+                        <h3 data-i18n="home.watchCardTitle">Fin de disponibilit&eacute; de MDT</h3>
+                        <p data-i18n="home.watchCardDesc">Suivi d'une actualit&eacute; importante autour de Microsoft Deployment Toolkit, du d&eacute;ploiement Windows et des solutions modernes &agrave; anticiper.</p>
                         <a href="veille.html" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
                     </div>
                     <div class="tags">
                         <span class="tag">MDT</span> <span class="tag">Windows</span> <span class="tag" data-i18n="tag.watch">Veille</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="overview-section" id="projets-resume">
+            <h2 data-i18n="home.projectSectionTitle">Projets</h2>
+            <div class="project-grid">
+                <article class="project-card" id="resume-raspberry">
+                    <div>
+                        <h3 data-i18n="home.raspberryTitle">Projet Raspberry Pi</h3>
+                        <p data-i18n="home.raspberryDesc">Solution de collecte et d'organisation de logs Wi-Fi avec un Raspberry Pi, Linux et des scripts Python.</p>
+                        <a href="projet.html#raspberry" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Raspberry Pi</span> <span class="tag">Python</span> <span class="tag" data-i18n="tag.network">R&eacute;seau</span>
+                    </div>
+                </article>
+                <article class="project-card" id="resume-image">
+                    <div>
+                        <h3 data-i18n="home.imageTitle">Cr&eacute;ation d'image de d&eacute;ploiement</h3>
+                        <p data-i18n="home.imageDesc">Pr&eacute;paration d'une image Windows 11 standardis&eacute;e avec VMware, Sysprep et FOG pour acc&eacute;l&eacute;rer les d&eacute;ploiements.</p>
+                        <a href="projet.html#image-deploiement" class="project-link" data-i18n="home.detailLink">Voir le d&eacute;tail &rarr;</a>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Windows 11</span> <span class="tag">Sysprep</span> <span class="tag">FOG</span>
                     </div>
                 </article>
             </div>
@@ -916,19 +1007,35 @@
                 'home.quickCompany': 'Entreprise',
                 'home.quickProcedures': 'Proc&eacute;dures',
                 'home.quickWatch': 'Veille techno',
-                'home.overviewTitle': 'Aper&ccedil;u du portfolio',
-                'home.cvTitle': 'CV',
-                'home.cvDesc': 'Synth&egrave;se de mon profil, de mes comp&eacute;tences, de mes exp&eacute;riences et de ma formation en BTS SIO option SISR.',
-                'home.companyTitle': 'Entreprise',
-                'home.companyDesc': 'Pr&eacute;sentation d&rsquo;ATSI, de son activit&eacute;, de ses centres de formation et de mon environnement d&rsquo;alternance.',
-                'home.missionTitle': 'Missions en alternance',
-                'home.missionDesc': 'Aper&ccedil;u des missions r&eacute;alis&eacute;es : support utilisateur, pr&eacute;paration de postes, Active Directory, cybers&eacute;curit&eacute; et &eacute;quipements r&eacute;seau.',
-                'home.projectsTitle': 'Projets',
-                'home.projectsDesc': 'Regroupement des projets techniques : Raspberry Pi pour les logs Wi-Fi et cr&eacute;ation d&rsquo;une image Windows 11 de d&eacute;ploiement.',
-                'home.procedureTitle': 'Proc&eacute;dures',
-                'home.procedureDesc': 'Fiches techniques organis&eacute;es pour retrouver rapidement les &eacute;tapes FOG, pr&eacute;paration de poste et installation MagicINFO.',
-                'home.watchTitle': 'Veille techno',
-                'home.watchDesc': 'Suivi d&rsquo;une actualit&eacute; importante autour de MDT, du d&eacute;ploiement Windows et des solutions modernes &agrave; anticiper.',
+                'home.companySectionTitle': 'Entreprise',
+                'home.companyCardTitle': 'ATSI',
+                'home.companyCardDesc': 'ATSI est un groupe sp&eacute;cialis&eacute; dans la formation et le conseil en pr&eacute;vention des risques professionnels. C&rsquo;est dans cet environnement que je r&eacute;alise mon alternance en informatique.',
+                'home.missionSectionTitle': 'Missions alternance',
+                'home.missionSupportTitle': 'Support utilisateur',
+                'home.missionSupportDesc': 'Traitement des demandes courantes, aide aux utilisateurs, diagnostic des probl&egrave;mes et accompagnement sur les outils du quotidien.',
+                'home.missionPostTitle': 'Pr&eacute;paration de postes',
+                'home.missionPostDesc': 'Configuration de postes, d&eacute;ploiement d&rsquo;image, installation des logiciels utiles et contr&ocirc;le avant remise &agrave; l&rsquo;utilisateur.',
+                'home.missionAdTitle': 'Active Directory',
+                'home.missionAdDesc': 'Gestion de comptes, groupes, droits et rattachement des postes au domaine pour garder un parc informatique organis&eacute;.',
+                'home.missionCyberTitle': 'Cybers&eacute;curit&eacute;',
+                'home.missionCyberDesc': 'Veille sur les failles, les correctifs, les mises &agrave; jour sensibles et les alertes de s&eacute;curit&eacute; utiles pour l&rsquo;entreprise.',
+                'home.missionNetworkTitle': '&Eacute;quipements r&eacute;seau',
+                'home.missionNetworkDesc': 'Pr&eacute;paration de mat&eacute;riel pour les centres : bornes Wi-Fi, switchs, imprimantes et tests avant installation sur site.',
+                'home.procedureSectionTitle': 'Proc&eacute;dures',
+                'home.procedureFogTitle': 'D&eacute;ploiement avec FOG',
+                'home.procedureFogDesc': 'R&eacute;sum&eacute; des &eacute;tapes pour enregistrer une machine, choisir une image et lancer un d&eacute;ploiement en PXE.',
+                'home.procedurePostTitle': 'Pr&eacute;paration de poste',
+                'home.procedurePostDesc': 'Fiche de synth&egrave;se pour passer du BIOS au poste finalis&eacute; : image, domaine, BitLocker et contr&ocirc;les.',
+                'home.procedureMagicTitle': 'Installation MagicINFO',
+                'home.procedureMagicDesc': 'Rep&egrave;res pour t&eacute;l&eacute;charger MagicINFO, installer PostgreSQL et lancer l&rsquo;installation du serveur.',
+                'home.watchSectionTitle': 'Veille techno',
+                'home.watchCardTitle': 'Fin de disponibilit&eacute; de MDT',
+                'home.watchCardDesc': 'Suivi d&rsquo;une actualit&eacute; importante autour de Microsoft Deployment Toolkit, du d&eacute;ploiement Windows et des solutions modernes &agrave; anticiper.',
+                'home.projectSectionTitle': 'Projets',
+                'home.raspberryTitle': 'Projet Raspberry Pi',
+                'home.raspberryDesc': 'Solution de collecte et d&rsquo;organisation de logs Wi-Fi avec un Raspberry Pi, Linux et des scripts Python.',
+                'home.imageTitle': 'Cr&eacute;ation d&rsquo;image de d&eacute;ploiement',
+                'home.imageDesc': 'Pr&eacute;paration d&rsquo;une image Windows 11 standardis&eacute;e avec VMware, Sysprep et FOG pour acc&eacute;l&eacute;rer les d&eacute;ploiements.',
                 'home.detailLink': 'Voir le d&eacute;tail &rarr;',
                 'tag.network': 'R&eacute;seau',
                 'tag.security': 'S&eacute;curit&eacute;',
@@ -958,19 +1065,35 @@
                 'home.quickCompany': 'Company',
                 'home.quickProcedures': 'Procedures',
                 'home.quickWatch': 'Tech watch',
-                'home.overviewTitle': 'Portfolio overview',
-                'home.cvTitle': 'Resume',
-                'home.cvDesc': 'Summary of my profile, skills, experience and BTS SIO SISR training path.',
-                'home.companyTitle': 'Company',
-                'home.companyDesc': 'Overview of ATSI, its activity, its training centers and my work-study environment.',
-                'home.missionTitle': 'Work-study missions',
-                'home.missionDesc': 'Overview of completed missions: user support, workstation preparation, Active Directory, cybersecurity and network equipment.',
-                'home.projectsTitle': 'Projects',
-                'home.projectsDesc': 'Technical project hub: Raspberry Pi Wi-Fi logging and creation of a Windows 11 deployment image.',
-                'home.procedureTitle': 'Procedures',
-                'home.procedureDesc': 'Organized technical sheets to quickly find FOG, workstation preparation and MagicINFO installation steps.',
-                'home.watchTitle': 'Tech watch',
-                'home.watchDesc': 'Tracking an important update about MDT, Windows deployment and modern alternatives to anticipate.',
+                'home.companySectionTitle': 'Company',
+                'home.companyCardTitle': 'ATSI',
+                'home.companyCardDesc': 'ATSI is a group specialized in training and consulting for occupational risk prevention. This is the environment where I complete my IT work-study program.',
+                'home.missionSectionTitle': 'Work-study missions',
+                'home.missionSupportTitle': 'User support',
+                'home.missionSupportDesc': 'Handling everyday requests, helping users, diagnosing issues and supporting people with daily tools.',
+                'home.missionPostTitle': 'Workstation preparation',
+                'home.missionPostDesc': 'Configuring workstations, deploying images, installing useful software and checking each device before delivery.',
+                'home.missionAdTitle': 'Active Directory',
+                'home.missionAdDesc': 'Managing accounts, groups, permissions and workstation domain joins to keep the IT fleet organized.',
+                'home.missionCyberTitle': 'Cybersecurity',
+                'home.missionCyberDesc': 'Monitoring vulnerabilities, patches, sensitive updates and security alerts useful for the company.',
+                'home.missionNetworkTitle': 'Network equipment',
+                'home.missionNetworkDesc': 'Preparing equipment for training centers: Wi-Fi access points, switches, printers and tests before on-site installation.',
+                'home.procedureSectionTitle': 'Procedures',
+                'home.procedureFogTitle': 'Deployment with FOG',
+                'home.procedureFogDesc': 'Summary of the steps to register a machine, choose an image and launch a PXE deployment.',
+                'home.procedurePostTitle': 'Workstation preparation',
+                'home.procedurePostDesc': 'Summary sheet from BIOS to finished workstation: image, domain, BitLocker and checks.',
+                'home.procedureMagicTitle': 'MagicINFO installation',
+                'home.procedureMagicDesc': 'Key steps to download MagicINFO, install PostgreSQL and run the server installation.',
+                'home.watchSectionTitle': 'Tech watch',
+                'home.watchCardTitle': 'MDT availability ending',
+                'home.watchCardDesc': 'Tracking an important update about Microsoft Deployment Toolkit, Windows deployment and modern alternatives to anticipate.',
+                'home.projectSectionTitle': 'Projects',
+                'home.raspberryTitle': 'Raspberry Pi project',
+                'home.raspberryDesc': 'Wi-Fi log collection and organization solution with a Raspberry Pi, Linux and Python scripts.',
+                'home.imageTitle': 'Deployment image creation',
+                'home.imageDesc': 'Preparation of a standardized Windows 11 image with VMware, Sysprep and FOG to speed up deployments.',
                 'home.detailLink': 'View details &rarr;',
                 'tag.network': 'Network',
                 'tag.security': 'Security',
