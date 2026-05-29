@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Veille techno | Mathis</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/lightbox.css">
     <style>
         * {
             margin: 0;
@@ -304,7 +305,7 @@
 
     <main class="container">
         <h1 data-i18n="watch.title">Veille techno</h1>
-        <p class="intro" data-i18n="watch.intro">Article suivi : IT-Connect annonce que Microsoft Deployment Toolkit n'est plus disponible au t&eacute;l&eacute;chargement depuis janvier 2026. Cette information est importante pour les administrateurs syst&egrave;me, car MDT &eacute;tait encore utilis&eacute; pour automatiser le d&eacute;ploiement de Windows en entreprise.</p>
+        <p class="intro" data-i18n="watch.intro">Article suivi : IT-Connect annonce que Microsoft Deployment Toolkit n'est plus disponible au t&eacute;l&eacute;chargement depuis janvier 2026. Cette information est importante pour les administrateurs syst&egrave;me, car MDT &eacute;tait encore utilis&eacute; pour automatiser le d&eacute;ploiement de Windows en entreprise, notamment pour pr&eacute;parer rapidement des postes standardis&eacute;s.</p>
         <div class="article-meta">
             <span class="pill" data-i18n="watch.source">Source : IT-Connect</span>
             <span class="pill" data-i18n="watch.date">Date : janvier 2026</span>
@@ -324,11 +325,24 @@
                 <h2 data-i18n="watch.alternativesTitle">Alternatives possibles</h2>
                 <p data-i18n="watch.alternativesText">Pour remplacer MDT, les pistes les plus logiques sont Microsoft Intune, Windows Autopilot ou Microsoft Configuration Manager. L'article cite aussi des solutions tierces comme WAPT DeployR. L'objectif est de passer vers des outils plus maintenus, plus modernes et mieux adapt&eacute;s &agrave; la gestion d'un parc informatique actuel.</p>
             </section>
+            <section class="info-card">
+                <h2 data-i18n="watch.methodTitle">M&eacute;thode de veille</h2>
+                <p data-i18n="watch.methodText">Je suis ce type d'information avec des sources sp&eacute;cialis&eacute;es, notamment via des flux RSS et des articles techniques. L'int&eacute;r&ecirc;t est de rep&eacute;rer rapidement les changements qui peuvent toucher le d&eacute;ploiement, la maintenance ou la s&eacute;curit&eacute; d'un parc informatique.</p>
+            </section>
+            <section class="info-card">
+                <h2 data-i18n="watch.atsiTitle">Lien avec mon alternance</h2>
+                <p data-i18n="watch.atsiText">Chez ATSI, la pr&eacute;paration des postes et les images Windows font partie des sujets importants. La disparition de MDT oblige &agrave; anticiper les futures m&eacute;thodes de d&eacute;ploiement afin de garder des postes homog&egrave;nes, faciles &agrave; maintenir et compatibles avec Windows 11.</p>
+            </section>
+            <section class="info-card">
+                <h2 data-i18n="watch.takeawayTitle">Ce que je retiens</h2>
+                <p data-i18n="watch.takeawayText">Cette veille montre qu'un outil tr&egrave;s utilis&eacute; peut devenir moins pertinent s'il n'est plus maintenu. Il faut donc documenter les proc&eacute;dures existantes, tester des solutions de remplacement et pr&eacute;voir une transition progressive pour &eacute;viter une rupture dans la pr&eacute;paration des postes.</p>
+            </section>
         </div>
 
         <a class="source-link" href="https://www.it-connect.fr/mdt-plus-disponible-au-telechargement-rip-janvier-2026/" target="_blank" rel="noopener" data-i18n="watch.readSource">Lire l'article source</a>
     </main>
 
+    <script src="assets/lightbox.js"></script>
     <script>
         const languageButton = document.querySelector('.language-toggle');
         const translations = {
@@ -342,7 +356,7 @@
                 'nav.company': 'Entreprise',
                 'nav.job': 'Missions en alternance',
                 'watch.title': 'Veille techno',
-                'watch.intro': 'Article suivi : IT-Connect annonce que Microsoft Deployment Toolkit n\'est plus disponible au t&eacute;l&eacute;chargement depuis janvier 2026. Cette information est importante pour les administrateurs syst&egrave;me, car MDT &eacute;tait encore utilis&eacute; pour automatiser le d&eacute;ploiement de Windows en entreprise.',
+                'watch.intro': 'Article suivi : IT-Connect annonce que Microsoft Deployment Toolkit n\'est plus disponible au t&eacute;l&eacute;chargement depuis janvier 2026. Cette information est importante pour les administrateurs syst&egrave;me, car MDT &eacute;tait encore utilis&eacute; pour automatiser le d&eacute;ploiement de Windows en entreprise, notamment pour pr&eacute;parer rapidement des postes standardis&eacute;s.',
                 'watch.source': 'Source : IT-Connect',
                 'watch.date': 'Date : janvier 2026',
                 'watch.topic': 'Sujet : d&eacute;ploiement Windows',
@@ -352,6 +366,12 @@
                 'watch.impactText': 'Les entreprises qui utilisaient MDT doivent anticiper une transition. L\'outil reste connu et appr&eacute;ci&eacute;, mais il devient moins adapt&eacute; aux versions r&eacute;centes de Windows et aux environnements modernes, notamment avec Windows 11, les d&eacute;ploiements cloud et la fin progressive de certains composants historiques.',
                 'watch.alternativesTitle': 'Alternatives possibles',
                 'watch.alternativesText': 'Pour remplacer MDT, les pistes les plus logiques sont Microsoft Intune, Windows Autopilot ou Microsoft Configuration Manager. L\'article cite aussi des solutions tierces comme WAPT DeployR. L\'objectif est de passer vers des outils plus maintenus, plus modernes et mieux adapt&eacute;s &agrave; la gestion d\'un parc informatique actuel.',
+                'watch.methodTitle': 'M&eacute;thode de veille',
+                'watch.methodText': 'Je suis ce type d\'information avec des sources sp&eacute;cialis&eacute;es, notamment via des flux RSS et des articles techniques. L\'int&eacute;r&ecirc;t est de rep&eacute;rer rapidement les changements qui peuvent toucher le d&eacute;ploiement, la maintenance ou la s&eacute;curit&eacute; d\'un parc informatique.',
+                'watch.atsiTitle': 'Lien avec mon alternance',
+                'watch.atsiText': 'Chez ATSI, la pr&eacute;paration des postes et les images Windows font partie des sujets importants. La disparition de MDT oblige &agrave; anticiper les futures m&eacute;thodes de d&eacute;ploiement afin de garder des postes homog&egrave;nes, faciles &agrave; maintenir et compatibles avec Windows 11.',
+                'watch.takeawayTitle': 'Ce que je retiens',
+                'watch.takeawayText': 'Cette veille montre qu\'un outil tr&egrave;s utilis&eacute; peut devenir moins pertinent s\'il n\'est plus maintenu. Il faut donc documenter les proc&eacute;dures existantes, tester des solutions de remplacement et pr&eacute;voir une transition progressive pour &eacute;viter une rupture dans la pr&eacute;paration des postes.',
                 'watch.readSource': 'Lire l\'article source'
             },
             en: {
@@ -364,7 +384,7 @@
                 'nav.company': 'Company',
                 'nav.job': 'Work-study missions',
                 'watch.title': 'Tech watch',
-                'watch.intro': 'Tracked article: IT-Connect reports that Microsoft Deployment Toolkit is no longer available for download as of January 2026. This matters for system administrators because MDT was still used to automate Windows deployment in business environments.',
+                'watch.intro': 'Tracked article: IT-Connect reports that Microsoft Deployment Toolkit is no longer available for download as of January 2026. This matters for system administrators because MDT was still used to automate Windows deployment in business environments, especially to prepare standardized workstations quickly.',
                 'watch.source': 'Source: IT-Connect',
                 'watch.date': 'Date: January 2026',
                 'watch.topic': 'Topic: Windows deployment',
@@ -374,6 +394,12 @@
                 'watch.impactText': 'Companies that relied on MDT need to prepare for a transition. The tool is still well known, but it is less suited to recent Windows versions and modern environments, especially with Windows 11, cloud deployment and the gradual removal of older components.',
                 'watch.alternativesTitle': 'Possible alternatives',
                 'watch.alternativesText': 'To replace MDT, the most logical options are Microsoft Intune, Windows Autopilot or Microsoft Configuration Manager. The article also mentions third-party options such as WAPT DeployR. The goal is to move toward maintained, modern tools that better fit current device management.',
+                'watch.methodTitle': 'Watch method',
+                'watch.methodText': 'I follow this type of information through specialist sources, especially RSS feeds and technical articles. The aim is to quickly spot changes that can affect deployment, maintenance or security across an IT fleet.',
+                'watch.atsiTitle': 'Link with my work-study period',
+                'watch.atsiText': 'At ATSI, workstation preparation and Windows images are important topics. MDT disappearing means future deployment methods must be anticipated to keep workstations consistent, easy to maintain and compatible with Windows 11.',
+                'watch.takeawayTitle': 'What I learned',
+                'watch.takeawayText': 'This watch shows that a widely used tool can become less relevant when it is no longer maintained. Existing procedures must therefore be documented, replacement solutions tested and a gradual transition planned to avoid disruption in workstation preparation.',
                 'watch.readSource': 'Read the source article'
             }
         };

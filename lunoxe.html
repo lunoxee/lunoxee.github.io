@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Raspberry | Documentation</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/lightbox.css">
     <style>
         :root {
             --bg-color: #112b3a;
@@ -726,6 +727,7 @@
                 <div class="fact-card" data-i18n="lunoxe.fact1"><strong>Objectif</strong> Capturer les traces sans demander d'action aux utilisateurs du Wi-Fi invité.</div>
                 <div class="fact-card" data-i18n="lunoxe.fact2"><strong>Stockage</strong> Envoyer les fichiers vers un partage NAS pour éviter le stockage local sur le Raspberry Pi.</div>
                 <div class="fact-card" data-i18n="lunoxe.fact3"><strong>Fréquence</strong> Export automatique des logs toutes les 10 minutes pendant les tests.</div>
+                <div class="fact-card" data-i18n="lunoxe.fact4"><strong>Format</strong> Fichiers exploitables dans Excel pour faciliter les recherches et les contr&ocirc;les.</div>
             </div>
         </section>
 
@@ -736,6 +738,12 @@
             <p data-i18n="lunoxe.researchText">La première piste étudiée était le portail captif, mais cette solution repose sur une action de l'utilisateur au moment de la connexion. Ce fonctionnement risquait de créer des demandes d'assistance et ne correspondait pas à l'objectif : capturer les traces sans complexifier l'accès au Wi-Fi.</p>
             <p data-i18n="lunoxe.squidText">La deuxième piste était <span class="highlight">Squid</span>, un serveur proxy capable de journaliser les connexions et de filtrer certains domaines. Il était intéressant pour le contrôle du trafic, mais insuffisant seul pour collecter toutes les informations demandées, sauf à l'associer à d'autres solutions souvent payantes ou trop limitées.</p>
             <p data-i18n="lunoxe.tcpdumpText">La solution retenue est donc <span class="highlight">tcpdump</span>, un analyseur de paquets en ligne de commande. En ajustant les filtres, il permet de capturer précisément les champs nécessaires : IP, ports, adresses MAC, date, heure et destination réseau.</p>
+        </section>
+
+        <section class="doc-section">
+            <h2 data-i18n="lunoxe.testsTitle">Tests et exploitation</h2>
+            <p data-i18n="lunoxe.testsText">J'ai d'abord test&eacute; la capture sur mon poste, puis le transfert des fichiers vers un partage r&eacute;seau. Une fois le fonctionnement valid&eacute;, les essais ont &eacute;t&eacute; reproduits sur la maquette pour contr&ocirc;ler les IP source et destination, les ports, les adresses MAC, la date et l'heure.</p>
+            <p data-i18n="lunoxe.exportText">Les logs sont export&eacute;s dans un format exploitable dans Excel, puis d&eacute;pos&eacute;s automatiquement dans un dossier partag&eacute; du NAS. Le Raspberry Pi ne conserve donc pas les donn&eacute;es localement, ce qui simplifie le stockage et la centralisation.</p>
         </section>
 
         <section class="doc-section">
@@ -788,6 +796,7 @@
         </footer>
     </div>
 
+    <script src="assets/lightbox.js"></script>
     <script>
         const languageButton = document.querySelector('.language-toggle');
         const translations = {
@@ -813,10 +822,14 @@
                 'lunoxe.fact1': '<strong>Objectif</strong> Capturer les traces sans demander d&rsquo;action aux utilisateurs du Wi-Fi invit&eacute;.',
                 'lunoxe.fact2': '<strong>Stockage</strong> Envoyer les fichiers vers un partage NAS pour &eacute;viter le stockage local sur le Raspberry Pi.',
                 'lunoxe.fact3': '<strong>Fr&eacute;quence</strong> Export automatique des logs toutes les 10 minutes pendant les tests.',
+                'lunoxe.fact4': '<strong>Format</strong> Fichiers exploitables dans Excel pour faciliter les recherches et les contr&ocirc;les.',
                 'lunoxe.researchTitle': 'Recherche de solution',
                 'lunoxe.researchText': 'La premi&egrave;re piste &eacute;tudi&eacute;e &eacute;tait le portail captif, mais cette solution repose sur une action de l&rsquo;utilisateur au moment de la connexion. Ce fonctionnement risquait de cr&eacute;er des demandes d&rsquo;assistance et ne correspondait pas &agrave; l&rsquo;objectif : capturer les traces sans complexifier l&rsquo;acc&egrave;s au Wi-Fi.',
                 'lunoxe.squidText': 'La deuxi&egrave;me piste &eacute;tait <span class="highlight">Squid</span>, un serveur proxy capable de journaliser les connexions et de filtrer certains domaines. Il &eacute;tait int&eacute;ressant pour le contr&ocirc;le du trafic, mais insuffisant seul pour collecter toutes les informations demand&eacute;es, sauf &agrave; l&rsquo;associer &agrave; d&rsquo;autres solutions souvent payantes ou trop limit&eacute;es.',
                 'lunoxe.tcpdumpText': 'La solution retenue est donc <span class="highlight">tcpdump</span>, un analyseur de paquets en ligne de commande. En ajustant les filtres, il permet de capturer pr&eacute;cis&eacute;ment les champs n&eacute;cessaires : IP, ports, adresses MAC, date, heure et destination r&eacute;seau.',
+                'lunoxe.testsTitle': 'Tests et exploitation',
+                'lunoxe.testsText': 'J&rsquo;ai d&rsquo;abord test&eacute; la capture sur mon poste, puis le transfert des fichiers vers un partage r&eacute;seau. Une fois le fonctionnement valid&eacute;, les essais ont &eacute;t&eacute; reproduits sur la maquette pour contr&ocirc;ler les IP source et destination, les ports, les adresses MAC, la date et l&rsquo;heure.',
+                'lunoxe.exportText': 'Les logs sont export&eacute;s dans un format exploitable dans Excel, puis d&eacute;pos&eacute;s automatiquement dans un dossier partag&eacute; du NAS. Le Raspberry Pi ne conserve donc pas les donn&eacute;es localement, ce qui simplifie le stockage et la centralisation.',
                 'lunoxe.environmentTitle': 'Maquette et architecture',
                 'lunoxe.environmentText': 'Les tests ont &eacute;t&eacute; r&eacute;alis&eacute;s sur une maquette proche de la configuration des centres ATSI. La seule diff&eacute;rence notable concernait le nombre de ports du switch. Comme l&rsquo;&eacute;quipe n&rsquo;a pas directement la main sur le routeur Orange, les changements li&eacute;s aux VLAN doivent passer par un ticket afin d&rsquo;&eacute;viter les erreurs de configuration et les boucles r&eacute;seau.',
                 'lunoxe.mirrorText': 'Le Raspberry Pi r&eacute;cup&egrave;re les paquets via un port miroir du switch. Cette approche permet d&rsquo;observer le trafic du Wi-Fi invit&eacute; sans modifier l&rsquo;exp&eacute;rience des utilisateurs connect&eacute;s.',
@@ -860,10 +873,14 @@
                 'lunoxe.fact1': '<strong>Goal</strong> Capture traces without requiring action from guest Wi-Fi users.',
                 'lunoxe.fact2': '<strong>Storage</strong> Send files to a NAS share to avoid local storage on the Raspberry Pi.',
                 'lunoxe.fact3': '<strong>Frequency</strong> Automatic log export every 10 minutes during testing.',
+                'lunoxe.fact4': '<strong>Format</strong> Files usable in Excel to make searches and checks easier.',
                 'lunoxe.researchTitle': 'Solution research',
                 'lunoxe.researchText': 'The first option studied was a captive portal, but that solution depends on user action during connection. This could create support requests and did not match the goal: capturing traces without making Wi-Fi access more complex.',
                 'lunoxe.squidText': 'The second option was <span class="highlight">Squid</span>, a proxy server able to log connections and filter some domains. It was useful for traffic control, but not enough on its own to collect all required information unless paired with other tools that were often paid or too limited.',
                 'lunoxe.tcpdumpText': 'The selected solution is <span class="highlight">tcpdump</span>, a command-line packet analyser. By tuning filters, it can capture the required fields precisely: IP addresses, ports, MAC addresses, date, time and network destination.',
+                'lunoxe.testsTitle': 'Tests and log use',
+                'lunoxe.testsText': 'I first tested capture on my own workstation, then transferred the files to a network share. Once the workflow was validated, tests were reproduced on the model setup to check source and destination IP addresses, ports, MAC addresses, date and time.',
+                'lunoxe.exportText': 'Logs are exported in a format usable in Excel, then automatically placed in a shared NAS folder. The Raspberry Pi therefore keeps no data locally, which simplifies storage and centralization.',
                 'lunoxe.environmentTitle': 'Test setup and architecture',
                 'lunoxe.environmentText': 'Tests were carried out on a model close to the configuration used in ATSI centres. The main difference was the number of switch ports. Because the team does not directly control the Orange router, VLAN changes must go through a ticket to avoid configuration errors and network loops.',
                 'lunoxe.mirrorText': 'The Raspberry Pi receives packets through a mirrored switch port. This approach makes it possible to observe guest Wi-Fi traffic without changing the user experience.',

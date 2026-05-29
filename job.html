@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Missions en alternance | Mathis</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/lightbox.css">
     <style>
         * {
             margin: 0;
@@ -285,7 +286,7 @@
 
     <main class="container">
         <h1 data-i18n="job.title">Missions en alternance</h1>
-        <p class="mission-intro" data-i18n="job.intro">Pendant mon alternance chez ATSI, je participe &agrave; des missions concr&egrave;tes autour du support aux utilisateurs, de la pr&eacute;paration de mat&eacute;riel, du d&eacute;ploiement et de l'administration syst&egrave;me.</p>
+        <p class="mission-intro" data-i18n="job.intro">Pendant mon alternance chez ATSI, je participe &agrave; des missions concr&egrave;tes autour du support aux utilisateurs, de la pr&eacute;paration de mat&eacute;riel, du d&eacute;ploiement, de la cybers&eacute;curit&eacute; et de l'administration syst&egrave;me et r&eacute;seau.</p>
         <div class="activity-grid">
             <section class="activity-card">
                 <h2 data-i18n="job.activity1Title">Pr&eacute;paration de tablettes</h2>
@@ -327,9 +328,32 @@
                     <p data-i18n="job.activity4Result"><strong>R&eacute;sultat :</strong> une mont&eacute;e en comp&eacute;tences progressive sur l'administration syst&egrave;me, le r&eacute;seau et le support aux utilisateurs.</p>
                 </div>
             </section>
+            <section class="activity-card">
+                <h2 data-i18n="job.activity5Title">Cybers&eacute;curit&eacute; et gestion des incidents</h2>
+                <div class="mission-details">
+                    <p data-i18n="job.activity5Context"><strong>Contexte :</strong> l'infrastructure doit rester prot&eacute;g&eacute;e, qu'il s'agisse des serveurs, des postes de travail, des applications ou des &eacute;quipements r&eacute;seau.</p>
+                    <p data-i18n="job.activity5Goal"><strong>Objectif :</strong> suivre les vuln&eacute;rabilit&eacute;s, appliquer les correctifs, traiter les alertes antivirus et sensibiliser les utilisateurs aux bonnes pratiques.</p>
+                    <p data-i18n="job.activity5Tools"><strong>Outils :</strong> flux RSS, sites sp&eacute;cialis&eacute;s comme IT-Connect, antivirus, prise en main &agrave; distance, registre des menaces et v&eacute;rifications Windows.</p>
+                    <p data-i18n="job.activity5Work"><strong>R&eacute;alisation :</strong> mise en place d'une veille sur les failles, les mises &agrave; jour d&eacute;fectueuses, les correctifs disponibles et les nouvelles alertes de s&eacute;curit&eacute;.</p>
+                    <p data-i18n="job.activity5Incident"><strong>Traitement :</strong> lors d'une alerte, contr&ocirc;le des t&acirc;ches planifi&eacute;es, analyse antivirus compl&egrave;te, suppression des fichiers malveillants, v&eacute;rification des programmes, des extensions Chrome et des &eacute;l&eacute;ments de d&eacute;marrage.</p>
+                    <p data-i18n="job.activity5Result"><strong>R&eacute;sultat :</strong> les incidents sont trac&eacute;s, les recommandations sont appliqu&eacute;es puis v&eacute;rifi&eacute;es, et les utilisateurs concern&eacute;s sont accompagn&eacute;s pour limiter les risques de r&eacute;cidive.</p>
+                </div>
+            </section>
+            <section class="activity-card">
+                <h2 data-i18n="job.activity6Title">Mise en place d'infrastructures r&eacute;seau</h2>
+                <div class="mission-details">
+                    <p data-i18n="job.activity6Context"><strong>Contexte :</strong> l'entreprise ouvre r&eacute;guli&egrave;rement de nouveaux centres qui doivent disposer d'une infrastructure r&eacute;seau compl&egrave;te.</p>
+                    <p data-i18n="job.activity6Goal"><strong>Objectif :</strong> pr&eacute;parer un routeur, un switch, au moins cinq bornes Wi-Fi et une ou deux imprimantes selon un plan d'adressage IP et des param&egrave;tres de s&eacute;curit&eacute; standardis&eacute;s.</p>
+                    <p data-i18n="job.activity6Tools"><strong>Outils :</strong> bornes Wi-Fi et switchs Netgear, routeurs Orange, imprimantes Kyocera, DNS, VLAN, authentification RADIUS, serveur d'impression, FTP, SMTP et supervision.</p>
+                    <p data-i18n="job.activity6Work"><strong>R&eacute;alisation :</strong> attribution des adresses IP, configuration des passerelles, du Wi-Fi, de la s&eacute;curit&eacute;, des DNS, de RADIUS et cr&eacute;ation des VLAN lorsque le site le n&eacute;cessite.</p>
+                    <p data-i18n="job.activity6Coordination"><strong>Coordination :</strong> les routeurs &eacute;tant g&eacute;r&eacute;s par Orange, un ticket d&eacute;taill&eacute; est transmis avec le plan d'adressage, les DNS, les r&egrave;gles de routage et les ports &agrave; ouvrir ou rediriger.</p>
+                    <p data-i18n="job.activity6Result"><strong>R&eacute;sultat :</strong> les &eacute;quipements sont exp&eacute;di&eacute;s pr&ecirc;ts &agrave; &ecirc;tre raccord&eacute;s, puis ajout&eacute;s &agrave; la supervision pour recevoir des alertes en cas de panne ou d'incident r&eacute;seau.</p>
+                </div>
+            </section>
         </div>
     </main>
 
+    <script src="assets/lightbox.js"></script>
     <script>
         const languageButton = document.querySelector('.language-toggle');
         const translations = {
@@ -343,7 +367,7 @@
                 'nav.company': 'Entreprise',
                 'nav.job': 'Missions en alternance',
                 'job.title': 'Missions en alternance',
-                'job.intro': 'Pendant mon alternance chez ATSI, je participe &agrave; des missions concr&egrave;tes autour du support aux utilisateurs, de la pr&eacute;paration de mat&eacute;riel, du d&eacute;ploiement et de l&rsquo;administration syst&egrave;me.',
+                'job.intro': 'Pendant mon alternance chez ATSI, je participe &agrave; des missions concr&egrave;tes autour du support aux utilisateurs, de la pr&eacute;paration de mat&eacute;riel, du d&eacute;ploiement, de la cybers&eacute;curit&eacute; et de l&rsquo;administration syst&egrave;me et r&eacute;seau.',
                 'job.activity1Title': 'Pr&eacute;paration de tablettes',
                 'job.activity1Context': '<strong>Contexte :</strong> environ 200 tablettes Samsung Galaxy Tab A9+ devaient &ecirc;tre pr&eacute;par&eacute;es pour les stagiaires.',
                 'job.activity1Goal': '<strong>Objectif :</strong> livrer des tablettes configur&eacute;es de mani&egrave;re identique, &eacute;tiquet&eacute;es et pr&ecirc;tes &agrave; &ecirc;tre envoy&eacute;es dans les r&eacute;gions.',
@@ -367,7 +391,21 @@
                 'job.activity4Goal': '<strong>Objectif :</strong> aider au support aux utilisateurs, &agrave; la gestion du domaine et &agrave; la pr&eacute;paration d&rsquo;&eacute;quipements r&eacute;seau.',
                 'job.activity4Tools': '<strong>Outils :</strong> Active Directory, serveurs Linux, Wi-Fi, switchs, imprimantes et outils de prise en main &agrave; distance.',
                 'job.activity4Work': '<strong>R&eacute;alisation :</strong> assistance aux utilisateurs, pr&eacute;paration de mat&eacute;riel, configuration de postes et participation &agrave; la maintenance de serveurs.',
-                'job.activity4Result': '<strong>R&eacute;sultat :</strong> une mont&eacute;e en comp&eacute;tences progressive sur l&rsquo;administration syst&egrave;me, le r&eacute;seau et le support aux utilisateurs.'
+                'job.activity4Result': '<strong>R&eacute;sultat :</strong> une mont&eacute;e en comp&eacute;tences progressive sur l&rsquo;administration syst&egrave;me, le r&eacute;seau et le support aux utilisateurs.',
+                'job.activity5Title': 'Cybers&eacute;curit&eacute; et gestion des incidents',
+                'job.activity5Context': '<strong>Contexte :</strong> l&rsquo;infrastructure doit rester prot&eacute;g&eacute;e, qu&rsquo;il s&rsquo;agisse des serveurs, des postes de travail, des applications ou des &eacute;quipements r&eacute;seau.',
+                'job.activity5Goal': '<strong>Objectif :</strong> suivre les vuln&eacute;rabilit&eacute;s, appliquer les correctifs, traiter les alertes antivirus et sensibiliser les utilisateurs aux bonnes pratiques.',
+                'job.activity5Tools': '<strong>Outils :</strong> flux RSS, sites sp&eacute;cialis&eacute;s comme IT-Connect, antivirus, prise en main &agrave; distance, registre des menaces et v&eacute;rifications Windows.',
+                'job.activity5Work': '<strong>R&eacute;alisation :</strong> mise en place d&rsquo;une veille sur les failles, les mises &agrave; jour d&eacute;fectueuses, les correctifs disponibles et les nouvelles alertes de s&eacute;curit&eacute;.',
+                'job.activity5Incident': '<strong>Traitement :</strong> lors d&rsquo;une alerte, contr&ocirc;le des t&acirc;ches planifi&eacute;es, analyse antivirus compl&egrave;te, suppression des fichiers malveillants, v&eacute;rification des programmes, des extensions Chrome et des &eacute;l&eacute;ments de d&eacute;marrage.',
+                'job.activity5Result': '<strong>R&eacute;sultat :</strong> les incidents sont trac&eacute;s, les recommandations sont appliqu&eacute;es puis v&eacute;rifi&eacute;es, et les utilisateurs concern&eacute;s sont accompagn&eacute;s pour limiter les risques de r&eacute;cidive.',
+                'job.activity6Title': 'Mise en place d&rsquo;infrastructures r&eacute;seau',
+                'job.activity6Context': '<strong>Contexte :</strong> l&rsquo;entreprise ouvre r&eacute;guli&egrave;rement de nouveaux centres qui doivent disposer d&rsquo;une infrastructure r&eacute;seau compl&egrave;te.',
+                'job.activity6Goal': '<strong>Objectif :</strong> pr&eacute;parer un routeur, un switch, au moins cinq bornes Wi-Fi et une ou deux imprimantes selon un plan d&rsquo;adressage IP et des param&egrave;tres de s&eacute;curit&eacute; standardis&eacute;s.',
+                'job.activity6Tools': '<strong>Outils :</strong> bornes Wi-Fi et switchs Netgear, routeurs Orange, imprimantes Kyocera, DNS, VLAN, authentification RADIUS, serveur d&rsquo;impression, FTP, SMTP et supervision.',
+                'job.activity6Work': '<strong>R&eacute;alisation :</strong> attribution des adresses IP, configuration des passerelles, du Wi-Fi, de la s&eacute;curit&eacute;, des DNS, de RADIUS et cr&eacute;ation des VLAN lorsque le site le n&eacute;cessite.',
+                'job.activity6Coordination': '<strong>Coordination :</strong> les routeurs &eacute;tant g&eacute;r&eacute;s par Orange, un ticket d&eacute;taill&eacute; est transmis avec le plan d&rsquo;adressage, les DNS, les r&egrave;gles de routage et les ports &agrave; ouvrir ou rediriger.',
+                'job.activity6Result': '<strong>R&eacute;sultat :</strong> les &eacute;quipements sont exp&eacute;di&eacute;s pr&ecirc;ts &agrave; &ecirc;tre raccord&eacute;s, puis ajout&eacute;s &agrave; la supervision pour recevoir des alertes en cas de panne ou d&rsquo;incident r&eacute;seau.'
             },
             en: {
                 title: 'Work-study missions | Mathis',
@@ -379,7 +417,7 @@
                 'nav.company': 'Company',
                 'nav.job': 'Work-study missions',
                 'job.title': 'Work-study missions',
-                'job.intro': 'During my work-study period at ATSI, I contribute to practical tasks involving user support, equipment preparation, deployment and system administration.',
+                'job.intro': 'During my work-study period at ATSI, I contribute to practical tasks involving user support, equipment preparation, deployment, cybersecurity, and system and network administration.',
                 'job.activity1Title': 'Tablet preparation',
                 'job.activity1Context': '<strong>Context:</strong> around 200 Samsung Galaxy Tab A9+ tablets had to be prepared for trainees.',
                 'job.activity1Goal': '<strong>Goal:</strong> deliver identically configured, labelled tablets ready to be shipped to the regions.',
@@ -403,7 +441,21 @@
                 'job.activity4Goal': '<strong>Goal:</strong> help with daily support, domain management and network equipment preparation.',
                 'job.activity4Tools': '<strong>Tools:</strong> Active Directory, Linux servers, Wi-Fi, switches, printers and remote access tools.',
                 'job.activity4Work': '<strong>Work done:</strong> user assistance, equipment preparation, workstation configuration and participation in server maintenance.',
-                'job.activity4Result': '<strong>Result:</strong> gradual progress in system administration, networking and user support skills.'
+                'job.activity4Result': '<strong>Result:</strong> gradual progress in system administration, networking and user support skills.',
+                'job.activity5Title': 'Cybersecurity and incident handling',
+                'job.activity5Context': '<strong>Context:</strong> the infrastructure must remain protected, including servers, workstations, applications and network equipment.',
+                'job.activity5Goal': '<strong>Goal:</strong> monitor vulnerabilities, apply security patches, handle antivirus alerts and raise user awareness of good practices.',
+                'job.activity5Tools': '<strong>Tools:</strong> RSS feeds, specialist websites such as IT-Connect, antivirus, remote access, threat register and Windows checks.',
+                'job.activity5Work': '<strong>Work done:</strong> set up monitoring for vulnerabilities, faulty updates, available patches and new security alerts.',
+                'job.activity5Incident': '<strong>Handling:</strong> when an alert is received, check scheduled tasks, run a full antivirus scan, remove malicious files and inspect installed programs, Chrome extensions and startup items.',
+                'job.activity5Result': '<strong>Result:</strong> incidents are tracked, recommendations are applied and verified, and affected users are supported to reduce the risk of recurrence.',
+                'job.activity6Title': 'Network infrastructure deployment',
+                'job.activity6Context': '<strong>Context:</strong> the company regularly opens new centres that need a complete network infrastructure.',
+                'job.activity6Goal': '<strong>Goal:</strong> prepare a router, a switch, at least five Wi-Fi access points and one or two printers according to an IP addressing plan and standard security settings.',
+                'job.activity6Tools': '<strong>Tools:</strong> Netgear Wi-Fi access points and switches, Orange routers, Kyocera printers, DNS, VLANs, RADIUS authentication, print server, FTP, SMTP and monitoring.',
+                'job.activity6Work': '<strong>Work done:</strong> assign IP addresses, configure gateways, Wi-Fi, security, DNS, RADIUS and create VLANs when required by the site.',
+                'job.activity6Coordination': '<strong>Coordination:</strong> because routers are managed by Orange, a detailed ticket is sent with the addressing plan, DNS, routing rules and ports to open or redirect.',
+                'job.activity6Result': '<strong>Result:</strong> equipment is shipped ready to be connected, then added to monitoring to receive alerts in case of outage or network incident.'
             }
         };
 
