@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Missions en alternance | Mathis</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/lightbox.css">
+    <link rel="stylesheet" href="assets/lightbox.css?v=2">
     <style>
         * {
             margin: 0;
@@ -193,6 +193,30 @@
             font-weight: 600;
         }
 
+        .mission-media {
+            margin-top: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .mission-media img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 360px;
+            object-fit: contain;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .mission-media figcaption {
+            padding: 10px 12px;
+            color: var(--text-sub);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
         h2 {
             font-family: 'Cinzel Decorative', serif;
             margin-bottom: 10px;
@@ -293,8 +317,8 @@
                 <div class="mission-details">
                     <p data-i18n="job.activity1Context"><strong>Contexte :</strong> environ 200 tablettes Samsung Galaxy Tab A9+ devaient &ecirc;tre pr&eacute;par&eacute;es pour les stagiaires.</p>
                     <p data-i18n="job.activity1Goal"><strong>Objectif :</strong> livrer des tablettes configur&eacute;es de mani&egrave;re identique, &eacute;tiquet&eacute;es et pr&ecirc;tes &agrave; &ecirc;tre envoy&eacute;es dans les r&eacute;gions.</p>
-                    <p data-i18n="job.activity1Tools"><strong>Outils :</strong> Android, Smart Switch, tablettes master et suivi d'inventaire.</p>
-                    <p data-i18n="job.activity1Work"><strong>R&eacute;alisation :</strong> configuration des tablettes master, copie des param&egrave;tres, contr&ocirc;le des applications, &eacute;tiquetage et pr&eacute;paration des envois.</p>
+                    <p data-i18n="job.activity1Tools"><strong>Outils :</strong> Android, Smart Switch, tablettes mod&egrave;les et suivi d'inventaire.</p>
+                    <p data-i18n="job.activity1Work"><strong>R&eacute;alisation :</strong> configuration des tablettes mod&egrave;les, copie des param&egrave;tres, contr&ocirc;le des applications, &eacute;tiquetage et pr&eacute;paration des envois.</p>
                     <p data-i18n="job.activity1Result"><strong>R&eacute;sultat :</strong> une m&eacute;thode de pr&eacute;paration plus homog&egrave;ne malgr&eacute; l'absence de solution MDM.</p>
                 </div>
             </section>
@@ -348,12 +372,16 @@
                     <p data-i18n="job.activity6Work"><strong>R&eacute;alisation :</strong> attribution des adresses IP, configuration des passerelles, du Wi-Fi, de la s&eacute;curit&eacute;, des DNS, de RADIUS et cr&eacute;ation des VLAN lorsque le site le n&eacute;cessite.</p>
                     <p data-i18n="job.activity6Coordination"><strong>Coordination :</strong> les routeurs &eacute;tant g&eacute;r&eacute;s par Orange, un ticket d&eacute;taill&eacute; est transmis avec le plan d'adressage, les DNS, les r&egrave;gles de routage et les ports &agrave; ouvrir ou rediriger.</p>
                     <p data-i18n="job.activity6Result"><strong>R&eacute;sultat :</strong> les &eacute;quipements sont exp&eacute;di&eacute;s pr&ecirc;ts &agrave; &ecirc;tre raccord&eacute;s, puis ajout&eacute;s &agrave; la supervision pour recevoir des alertes en cas de panne ou d'incident r&eacute;seau.</p>
+                    <figure class="mission-media">
+                        <img src="photo 3.png" alt="&Eacute;quipements r&eacute;seau pr&eacute;par&eacute;s pour un centre ATSI">
+                        <figcaption data-i18n="job.activity6Caption">Exemple d'&eacute;quipements r&eacute;seau pr&eacute;par&eacute;s avant exp&eacute;dition sur site.</figcaption>
+                    </figure>
                 </div>
             </section>
         </div>
     </main>
 
-    <script src="assets/lightbox.js"></script>
+    <script src="assets/lightbox.js?v=2"></script>
     <script>
         const languageButton = document.querySelector('.language-toggle');
         const translations = {
@@ -371,8 +399,8 @@
                 'job.activity1Title': 'Pr&eacute;paration de tablettes',
                 'job.activity1Context': '<strong>Contexte :</strong> environ 200 tablettes Samsung Galaxy Tab A9+ devaient &ecirc;tre pr&eacute;par&eacute;es pour les stagiaires.',
                 'job.activity1Goal': '<strong>Objectif :</strong> livrer des tablettes configur&eacute;es de mani&egrave;re identique, &eacute;tiquet&eacute;es et pr&ecirc;tes &agrave; &ecirc;tre envoy&eacute;es dans les r&eacute;gions.',
-                'job.activity1Tools': '<strong>Outils :</strong> Android, Smart Switch, tablettes master et suivi d&rsquo;inventaire.',
-                'job.activity1Work': '<strong>R&eacute;alisation :</strong> configuration des tablettes master, copie des param&egrave;tres, contr&ocirc;le des applications, &eacute;tiquetage et pr&eacute;paration des envois.',
+                'job.activity1Tools': '<strong>Outils :</strong> Android, Smart Switch, tablettes mod&egrave;les et suivi d&rsquo;inventaire.',
+                'job.activity1Work': '<strong>R&eacute;alisation :</strong> configuration des tablettes mod&egrave;les, copie des param&egrave;tres, contr&ocirc;le des applications, &eacute;tiquetage et pr&eacute;paration des envois.',
                 'job.activity1Result': '<strong>R&eacute;sultat :</strong> une m&eacute;thode de pr&eacute;paration plus homog&egrave;ne malgr&eacute; l&rsquo;absence de solution MDM.',
                 'job.activity2Title': 'Pr&eacute;paration de postes pour les formateurs',
                 'job.activity2Context': '<strong>Contexte :</strong> les nouveaux formateurs doivent recevoir un poste fiable et pr&ecirc;t &agrave; l&rsquo;emploi.',
@@ -405,7 +433,8 @@
                 'job.activity6Tools': '<strong>Outils :</strong> bornes Wi-Fi et switchs Netgear, routeurs Orange, imprimantes Kyocera, DNS, VLAN, authentification RADIUS, serveur d&rsquo;impression, FTP, SMTP et supervision.',
                 'job.activity6Work': '<strong>R&eacute;alisation :</strong> attribution des adresses IP, configuration des passerelles, du Wi-Fi, de la s&eacute;curit&eacute;, des DNS, de RADIUS et cr&eacute;ation des VLAN lorsque le site le n&eacute;cessite.',
                 'job.activity6Coordination': '<strong>Coordination :</strong> les routeurs &eacute;tant g&eacute;r&eacute;s par Orange, un ticket d&eacute;taill&eacute; est transmis avec le plan d&rsquo;adressage, les DNS, les r&egrave;gles de routage et les ports &agrave; ouvrir ou rediriger.',
-                'job.activity6Result': '<strong>R&eacute;sultat :</strong> les &eacute;quipements sont exp&eacute;di&eacute;s pr&ecirc;ts &agrave; &ecirc;tre raccord&eacute;s, puis ajout&eacute;s &agrave; la supervision pour recevoir des alertes en cas de panne ou d&rsquo;incident r&eacute;seau.'
+                'job.activity6Result': '<strong>R&eacute;sultat :</strong> les &eacute;quipements sont exp&eacute;di&eacute;s pr&ecirc;ts &agrave; &ecirc;tre raccord&eacute;s, puis ajout&eacute;s &agrave; la supervision pour recevoir des alertes en cas de panne ou d&rsquo;incident r&eacute;seau.',
+                'job.activity6Caption': 'Exemple d&rsquo;&eacute;quipements r&eacute;seau pr&eacute;par&eacute;s avant exp&eacute;dition sur site.'
             },
             en: {
                 title: 'Work-study missions | Mathis',
@@ -421,8 +450,8 @@
                 'job.activity1Title': 'Tablet preparation',
                 'job.activity1Context': '<strong>Context:</strong> around 200 Samsung Galaxy Tab A9+ tablets had to be prepared for trainees.',
                 'job.activity1Goal': '<strong>Goal:</strong> deliver identically configured, labelled tablets ready to be shipped to the regions.',
-                'job.activity1Tools': '<strong>Tools:</strong> Android, Smart Switch, master tablets and inventory tracking.',
-                'job.activity1Work': '<strong>Work done:</strong> master tablet setup, settings copy, application checks, labelling and shipment preparation.',
+                'job.activity1Tools': '<strong>Tools:</strong> Android, Smart Switch, model tablets and inventory tracking.',
+                'job.activity1Work': '<strong>Work done:</strong> model tablet setup, settings copy, application checks, labelling and shipment preparation.',
                 'job.activity1Result': '<strong>Result:</strong> a more consistent preparation method despite the lack of an MDM solution.',
                 'job.activity2Title': 'Trainer workstations',
                 'job.activity2Context': '<strong>Context:</strong> new trainers need a reliable workstation ready to use.',
@@ -455,7 +484,8 @@
                 'job.activity6Tools': '<strong>Tools:</strong> Netgear Wi-Fi access points and switches, Orange routers, Kyocera printers, DNS, VLANs, RADIUS authentication, print server, FTP, SMTP and monitoring.',
                 'job.activity6Work': '<strong>Work done:</strong> assign IP addresses, configure gateways, Wi-Fi, security, DNS, RADIUS and create VLANs when required by the site.',
                 'job.activity6Coordination': '<strong>Coordination:</strong> because routers are managed by Orange, a detailed ticket is sent with the addressing plan, DNS, routing rules and ports to open or redirect.',
-                'job.activity6Result': '<strong>Result:</strong> equipment is shipped ready to be connected, then added to monitoring to receive alerts in case of outage or network incident.'
+                'job.activity6Result': '<strong>Result:</strong> equipment is shipped ready to be connected, then added to monitoring to receive alerts in case of outage or network incident.',
+                'job.activity6Caption': 'Example of network equipment prepared before shipment to a site.'
             }
         };
 
