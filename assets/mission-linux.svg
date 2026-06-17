@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+  <title id="title">Linux migration illustration</title>
+  <desc id="desc">A rugged tablet running a terminal, with a bootable USB drive and validation checks.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101827"/>
+      <stop offset="0.5" stop-color="#173735"/>
+      <stop offset="1" stop-color="#311c3f"/>
+    </linearGradient>
+    <linearGradient id="terminal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#052e2b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#020617" flood-opacity="0.46"/>
+    </filter>
+  </defs>
+  <rect width="900" height="560" fill="url(#bg)"/>
+  <g opacity="0.62">
+    <circle cx="92" cy="90" r="2.2" fill="#fff"/>
+    <circle cx="790" cy="106" r="2" fill="#a7f3d0"/>
+    <circle cx="746" cy="452" r="2.4" fill="#fff"/>
+    <circle cx="188" cy="452" r="1.8" fill="#fbcfe8"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="206" y="100" width="488" height="320" rx="28" fill="#111827" stroke="#a7f3d0" stroke-opacity="0.34"/>
+    <rect x="240" y="138" width="420" height="234" rx="16" fill="url(#terminal)"/>
+    <circle cx="274" cy="170" r="8" fill="#ef4444"/>
+    <circle cx="302" cy="170" r="8" fill="#fbbf24"/>
+    <circle cx="330" cy="170" r="8" fill="#10b981"/>
+    <path d="M282 224l42 32-42 32" fill="none" stroke="#34d399" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M360 286h154" stroke="#d1fae5" stroke-width="14" stroke-linecap="round"/>
+    <path d="M360 226h214M360 256h126" stroke="#93c5fd" stroke-opacity="0.8" stroke-width="10" stroke-linecap="round"/>
+    <rect x="382" y="418" width="136" height="20" rx="10" fill="#334155"/>
+    <rect x="568" y="390" width="78" height="122" rx="18" fill="#0f172a" stroke="#fde68a" stroke-opacity="0.55"/>
+    <rect x="588" y="352" width="38" height="54" rx="9" fill="#fde68a"/>
+    <path d="M588 380h38" stroke="#92400e" stroke-width="8"/>
+    <circle cx="608" cy="460" r="14" fill="#34d399"/>
+    <path d="M602 460l6 7 12-17" fill="none" stroke="#ecfeff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

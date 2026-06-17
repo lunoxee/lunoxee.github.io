@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+  <title id="title">Workstation preparation illustration</title>
+  <desc id="desc">A laptop being prepared with updates, software, and remote support access.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="0.55" stop-color="#25304f"/>
+      <stop offset="1" stop-color="#2e1a38"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#020617" flood-opacity="0.46"/>
+    </filter>
+  </defs>
+  <rect width="900" height="560" fill="url(#bg)"/>
+  <g opacity="0.66">
+    <circle cx="100" cy="108" r="2" fill="#fff"/>
+    <circle cx="238" cy="76" r="1.8" fill="#c7d2fe"/>
+    <circle cx="718" cy="456" r="2.4" fill="#fff"/>
+    <circle cx="806" cy="150" r="1.8" fill="#fde68a"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="242" y="114" width="416" height="258" rx="18" fill="#111827" stroke="#dbeafe" stroke-opacity="0.28"/>
+    <rect x="276" y="148" width="348" height="180" rx="12" fill="url(#screen)"/>
+    <rect x="196" y="374" width="508" height="38" rx="12" fill="#1e293b"/>
+    <rect x="158" y="412" width="584" height="34" rx="17" fill="#0f172a"/>
+    <g fill="#f8fafc" opacity="0.72">
+      <rect x="318" y="184" width="88" height="58" rx="8"/>
+      <rect x="430" y="184" width="88" height="58" rx="8"/>
+      <rect x="318" y="262" width="88" height="28" rx="8"/>
+      <rect x="430" y="262" width="170" height="28" rx="8"/>
+    </g>
+    <circle cx="616" cy="168" r="42" fill="#10b981"/>
+    <path d="M594 168l16 17 30-38" fill="none" stroke="#ecfeff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="122" y="218" width="92" height="126" rx="14" fill="#111827" stroke="#93c5fd" stroke-opacity="0.42"/>
+    <path d="M145 262h46M145 290h30" stroke="#93c5fd" stroke-width="9" stroke-linecap="round"/>
+    <rect x="692" y="206" width="96" height="142" rx="14" fill="#111827" stroke="#fbbf24" stroke-opacity="0.46"/>
+    <path d="M716 254h48M716 284h36" stroke="#fbbf24" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Technology availability change</title>
+  <desc id="desc">A legacy deployment package fading from an official download shelf.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#3a2617"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#020617" flood-opacity="0.45"/></filter>
+  </defs>
+  <rect width="760" height="430" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <rect x="180" y="94" width="400" height="242" rx="20" fill="#0f172a" stroke="#fef3c7" stroke-opacity="0.3"/>
+    <rect x="230" y="140" width="178" height="132" rx="14" fill="#1e293b"/>
+    <path d="M319 166v78M286 214l33 34 33-34" stroke="#fbbf24" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 150l78 78M520 150l-78 78" stroke="#fb7185" stroke-width="16" stroke-linecap="round"/>
+    <rect x="230" y="292" width="300" height="14" rx="7" fill="#64748b"/>
+  </g>
+</svg>

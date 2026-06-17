@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+  <title id="title">Cybersecurity incident handling illustration</title>
+  <desc id="desc">A shield, security alert, antivirus scan, and remediation checklist.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#170f1f"/>
+      <stop offset="0.52" stop-color="#29223d"/>
+      <stop offset="1" stop-color="#12343a"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fda4af"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#020617" flood-opacity="0.46"/>
+    </filter>
+  </defs>
+  <rect width="900" height="560" fill="url(#bg)"/>
+  <g opacity="0.62">
+    <circle cx="82" cy="92" r="2" fill="#fff"/>
+    <circle cx="182" cy="458" r="2.2" fill="#fbcfe8"/>
+    <circle cx="774" cy="106" r="2.4" fill="#fff"/>
+    <circle cx="812" cy="448" r="1.8" fill="#a7f3d0"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M450 88l178 66v120c0 110-68 178-178 214-110-36-178-104-178-214V154z" fill="url(#shield)" opacity="0.95"/>
+    <path d="M450 138v266" stroke="#0f172a" stroke-opacity="0.22" stroke-width="12"/>
+    <path d="M398 284l34 35 74-94" fill="none" stroke="#ecfeff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="126" y="210" width="160" height="164" rx="18" fill="#111827" stroke="#fecaca" stroke-opacity="0.5"/>
+    <path d="M206 238l48 86h-96z" fill="#ef4444"/>
+    <circle cx="206" cy="296" r="8" fill="#fff7ed"/>
+    <path d="M206 262v22" stroke="#fff7ed" stroke-width="10" stroke-linecap="round"/>
+    <rect x="622" y="198" width="164" height="190" rx="18" fill="#111827" stroke="#a7f3d0" stroke-opacity="0.5"/>
+    <path d="M656 244h94M656 286h94M656 328h58" stroke="#d1fae5" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="636" cy="244" r="8" fill="#10b981"/>
+    <circle cx="636" cy="286" r="8" fill="#10b981"/>
+    <circle cx="636" cy="328" r="8" fill="#fbbf24"/>
+  </g>
+</svg>

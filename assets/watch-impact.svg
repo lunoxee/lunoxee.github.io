@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Business deployment impact</title>
+  <desc id="desc">Multiple business workstations connected to a warning marker.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141827"/><stop offset="1" stop-color="#243b53"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#020617" flood-opacity="0.45"/></filter>
+  </defs>
+  <rect width="760" height="430" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <path d="M380 122v88M236 254h288M236 210v44M524 210v44" stroke="#93c5fd" stroke-width="8" stroke-linecap="round"/>
+    <g fill="#0f172a" stroke="#dbeafe" stroke-opacity="0.35">
+      <rect x="148" y="256" width="176" height="92" rx="14"/>
+      <rect x="292" y="118" width="176" height="92" rx="14"/>
+      <rect x="436" y="256" width="176" height="92" rx="14"/>
+    </g>
+    <g fill="#60a5fa" opacity="0.78">
+      <rect x="182" y="284" width="108" height="34" rx="7"/>
+      <rect x="326" y="146" width="108" height="34" rx="7"/>
+      <rect x="470" y="284" width="108" height="34" rx="7"/>
+    </g>
+    <path d="M380 230l62 108H318z" fill="#fbbf24"/>
+    <path d="M380 268v32" stroke="#111827" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="380" cy="322" r="7" fill="#111827"/>
+  </g>
+</svg>

@@ -258,15 +258,32 @@
         }
 
         .info-card {
+            display: grid;
+            gap: 12px;
+            align-content: start;
             padding: 20px;
             border: 1px solid var(--border);
             border-radius: 8px;
             background: rgba(255, 255, 255, 0.06);
         }
 
+        .info-visual {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .info-visual img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
         h2 {
             font-family: 'Cinzel Decorative', serif;
-            margin-bottom: 10px;
+            margin-bottom: 0;
             font-size: 1.25rem;
             font-weight: 600;
         }
@@ -409,26 +426,44 @@
 
         <div class="info-grid">
             <section class="info-card">
+                <figure class="info-visual">
+                    <img src="assets/watch-change.svg" alt="Illustration du retrait d'un ancien outil de d&eacute;ploiement">
+                </figure>
                 <h2 data-i18n="watch.contextTitle">Ce qui change</h2>
                 <p data-i18n="watch.contextText">Microsoft Deployment Toolkit, souvent appel&eacute; MDT, permettait de cr&eacute;er et d'automatiser des images Windows. Selon l'article, Microsoft a retir&eacute; les liens de t&eacute;l&eacute;chargement officiels, alors que l'outil n'avait d&eacute;j&agrave; plus vraiment &eacute;volu&eacute; depuis plusieurs ann&eacute;es.</p>
             </section>
             <section class="info-card">
+                <figure class="info-visual">
+                    <img src="assets/watch-impact.svg" alt="Illustration de l'impact sur plusieurs postes d'entreprise">
+                </figure>
                 <h2 data-i18n="watch.impactTitle">Impact pour les entreprises</h2>
                 <p data-i18n="watch.impactText">Les entreprises qui utilisaient MDT doivent anticiper une transition. L'outil reste connu et appr&eacute;ci&eacute;, mais il devient moins adapt&eacute; aux versions r&eacute;centes de Windows et aux environnements modernes, notamment avec Windows 11, les d&eacute;ploiements cloud et la fin progressive de certains composants historiques.</p>
             </section>
             <section class="info-card">
+                <figure class="info-visual">
+                    <img src="assets/watch-alternatives.svg" alt="Illustration d'alternatives de d&eacute;ploiement modernes">
+                </figure>
                 <h2 data-i18n="watch.alternativesTitle">Alternatives possibles</h2>
                 <p data-i18n="watch.alternativesText">Pour remplacer MDT, les pistes les plus logiques sont Microsoft Intune, Windows Autopilot ou Microsoft Configuration Manager. L'article cite aussi des solutions tierces comme WAPT DeployR. L'objectif est de passer vers des outils plus maintenus, plus modernes et mieux adapt&eacute;s &agrave; la gestion d'un parc informatique actuel.</p>
             </section>
             <section class="info-card">
+                <figure class="info-visual">
+                    <img src="assets/watch-method.svg" alt="Illustration d'une m&eacute;thode de veille avec flux et checklist">
+                </figure>
                 <h2 data-i18n="watch.methodTitle">M&eacute;thode de veille</h2>
                 <p data-i18n="watch.methodText">Je suis ce type d'information avec des sources sp&eacute;cialis&eacute;es, notamment via des flux RSS et des articles techniques. L'int&eacute;r&ecirc;t est de rep&eacute;rer rapidement les changements qui peuvent toucher le d&eacute;ploiement, la maintenance ou la s&eacute;curit&eacute; d'un parc informatique.</p>
             </section>
             <section class="info-card">
+                <figure class="info-visual">
+                    <img src="assets/watch-atsi-link.svg" alt="Illustration du lien entre la veille et la pr&eacute;paration de postes en entreprise">
+                </figure>
                 <h2 data-i18n="watch.atsiTitle">Lien avec mon alternance</h2>
                 <p data-i18n="watch.atsiText">Chez ATSI, la pr&eacute;paration des postes et les images Windows font partie des sujets importants. La disparition de MDT oblige &agrave; anticiper les futures m&eacute;thodes de d&eacute;ploiement afin de garder des postes homog&egrave;nes, faciles &agrave; maintenir et compatibles avec Windows 11.</p>
             </section>
             <section class="info-card">
+                <figure class="info-visual">
+                    <img src="assets/watch-takeaway.svg" alt="Illustration d'une transition progressive document&eacute;e et test&eacute;e">
+                </figure>
                 <h2 data-i18n="watch.takeawayTitle">Ce que je retiens</h2>
                 <p data-i18n="watch.takeawayText">Cette veille montre qu'un outil tr&egrave;s utilis&eacute; peut devenir moins pertinent s'il n'est plus maintenu. Il faut donc documenter les proc&eacute;dures existantes, tester des solutions de remplacement et pr&eacute;voir une transition progressive pour &eacute;viter une rupture dans la pr&eacute;paration des postes.</p>
             </section>

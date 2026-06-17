@@ -248,6 +248,10 @@
             background: rgba(255, 255, 255, 0.06);
         }
 
+        .mission-thumb {
+            margin: 0 0 16px;
+        }
+
         .mission-media img {
             display: block;
             width: 100%;
@@ -255,6 +259,12 @@
             max-height: 360px;
             object-fit: contain;
             background: rgba(255, 255, 255, 0.04);
+        }
+
+        .mission-thumb img {
+            aspect-ratio: 16 / 10;
+            max-height: 220px;
+            object-fit: cover;
         }
 
         .mission-media figcaption {
@@ -388,6 +398,9 @@
             </section>
             <section class="activity-card">
                 <h2 data-i18n="job.activity1Title">Pr&eacute;paration de tablettes</h2>
+                <figure class="mission-media mission-thumb">
+                    <img src="assets/mission-tablettes.svg" alt="Illustration de tablettes pr&eacute;par&eacute;es en s&eacute;rie">
+                </figure>
                 <div class="mission-details">
                     <p data-i18n="job.activity1Context"><strong>Contexte :</strong> environ 200 tablettes Samsung Galaxy Tab A9+ devaient &ecirc;tre pr&eacute;par&eacute;es pour les stagiaires.</p>
                     <p data-i18n="job.activity1Goal"><strong>Objectif :</strong> livrer des tablettes configur&eacute;es de mani&egrave;re identique, &eacute;tiquet&eacute;es et pr&ecirc;tes &agrave; &ecirc;tre envoy&eacute;es dans les r&eacute;gions.</p>
@@ -398,6 +411,9 @@
             </section>
             <section class="activity-card">
                 <h2 data-i18n="job.activity2Title">Pr&eacute;paration de postes pour les formateurs</h2>
+                <figure class="mission-media mission-thumb">
+                    <img src="assets/mission-postes.svg" alt="Illustration d'un poste en cours de pr&eacute;paration">
+                </figure>
                 <div class="mission-details">
                     <p data-i18n="job.activity2Context"><strong>Contexte :</strong> les nouveaux formateurs doivent recevoir un poste fiable et pr&ecirc;t &agrave; l'emploi.</p>
                     <p data-i18n="job.activity2Goal"><strong>Objectif :</strong> pr&eacute;parer les HP ProBook 455 G10 avec l'environnement Windows, les applications utiles et l'acc&egrave;s &agrave; distance.</p>
@@ -408,6 +424,9 @@
             </section>
             <section class="activity-card">
                 <h2 data-i18n="job.activity3Title">Migration Linux</h2>
+                <figure class="mission-media mission-thumb">
+                    <img src="assets/mission-linux.svg" alt="Illustration d'une tablette test&eacute;e avec un terminal Linux">
+                </figure>
                 <div class="mission-details">
                     <p data-i18n="job.activity3Context"><strong>Contexte :</strong> une tablette Getac T800 devait &ecirc;tre test&eacute;e avec un syst&egrave;me Linux pour prolonger son utilisation.</p>
                     <p data-i18n="job.activity3Goal"><strong>Objectif :</strong> identifier une distribution stable et adapt&eacute;e au mat&eacute;riel.</p>
@@ -418,6 +437,9 @@
             </section>
             <section class="activity-card">
                 <h2 data-i18n="job.activity4Title">Support, domaine et r&eacute;seau</h2>
+                <figure class="mission-media mission-thumb">
+                    <img src="assets/mission-support-domain.svg" alt="Illustration du support utilisateur et de l'administration de domaine">
+                </figure>
                 <div class="mission-details">
                     <p data-i18n="job.activity4Context"><strong>Contexte :</strong> le service informatique doit accompagner les utilisateurs et maintenir les &eacute;quipements internes.</p>
                     <p data-i18n="job.activity4Goal"><strong>Objectif :</strong> aider au support aux utilisateurs, &agrave; la gestion du domaine et &agrave; la pr&eacute;paration d'&eacute;quipements r&eacute;seau.</p>
@@ -428,6 +450,9 @@
             </section>
             <section class="activity-card">
                 <h2 data-i18n="job.activity5Title">Cybers&eacute;curit&eacute; et gestion des incidents</h2>
+                <figure class="mission-media mission-thumb">
+                    <img src="assets/mission-cyber-incident.svg" alt="Illustration de traitement d'alerte cybers&eacute;curit&eacute;">
+                </figure>
                 <div class="mission-details">
                     <p data-i18n="job.activity5Context"><strong>Contexte :</strong> l'infrastructure doit rester prot&eacute;g&eacute;e, qu'il s'agisse des serveurs, des postes de travail, des applications ou des &eacute;quipements r&eacute;seau.</p>
                     <p data-i18n="job.activity5Goal"><strong>Objectif :</strong> suivre les vuln&eacute;rabilit&eacute;s, appliquer les correctifs, traiter les alertes antivirus et sensibiliser les utilisateurs aux bonnes pratiques.</p>
@@ -439,6 +464,9 @@
             </section>
             <section class="activity-card">
                 <h2 data-i18n="job.activity6Title">Mise en place d'infrastructures r&eacute;seau</h2>
+                <figure class="mission-media mission-thumb">
+                    <img src="photo 3.png" alt="&Eacute;quipements r&eacute;seau pr&eacute;par&eacute;s pour un centre ATSI">
+                </figure>
                 <div class="mission-details">
                     <p data-i18n="job.activity6Context"><strong>Contexte :</strong> l'entreprise ouvre r&eacute;guli&egrave;rement de nouveaux centres qui doivent disposer d'une infrastructure r&eacute;seau compl&egrave;te.</p>
                     <p data-i18n="job.activity6Goal"><strong>Objectif :</strong> pr&eacute;parer un routeur, un switch, au moins cinq bornes Wi-Fi et une ou deux imprimantes selon un plan d'adressage IP et des param&egrave;tres de s&eacute;curit&eacute; standardis&eacute;s.</p>
@@ -446,10 +474,6 @@
                     <p data-i18n="job.activity6Work"><strong>R&eacute;alisation :</strong> attribution des adresses IP, configuration des passerelles, du Wi-Fi, de la s&eacute;curit&eacute;, des DNS, de RADIUS et cr&eacute;ation des VLAN lorsque le site le n&eacute;cessite.</p>
                     <p data-i18n="job.activity6Coordination"><strong>Coordination :</strong> les routeurs &eacute;tant g&eacute;r&eacute;s par Orange, un ticket d&eacute;taill&eacute; est transmis avec le plan d'adressage, les DNS, les r&egrave;gles de routage et les ports &agrave; ouvrir ou rediriger.</p>
                     <p data-i18n="job.activity6Result"><strong>R&eacute;sultat :</strong> les &eacute;quipements sont exp&eacute;di&eacute;s pr&ecirc;ts &agrave; &ecirc;tre raccord&eacute;s, puis ajout&eacute;s &agrave; la supervision pour recevoir des alertes en cas de panne ou d'incident r&eacute;seau.</p>
-                    <figure class="mission-media">
-                        <img src="photo 3.png" alt="&Eacute;quipements r&eacute;seau pr&eacute;par&eacute;s pour un centre ATSI">
-                        <figcaption data-i18n="job.activity6Caption">Exemple d'&eacute;quipements r&eacute;seau pr&eacute;par&eacute;s avant exp&eacute;dition sur site.</figcaption>
-                    </figure>
                 </div>
             </section>
         </div>
