@@ -179,6 +179,53 @@
             background: rgba(255, 255, 255, 0.06);
         }
 
+        .activity-card.featured-mission {
+            grid-column: 1 / -1;
+            padding: clamp(20px, 4vw, 32px);
+            background:
+                linear-gradient(135deg, rgba(126, 211, 255, 0.12), rgba(255, 125, 187, 0.08)),
+                rgba(255, 255, 255, 0.06);
+        }
+
+        .mission-visual-grid {
+            display: grid;
+            grid-template-columns: minmax(260px, 0.9fr) minmax(280px, 1.1fr);
+            gap: clamp(18px, 4vw, 30px);
+            align-items: center;
+        }
+
+        .mission-visual-grid .mission-details {
+            gap: 10px;
+        }
+
+        .mission-visual-grid .mission-media {
+            margin: 0;
+        }
+
+        .mission-visual-grid .mission-media img {
+            aspect-ratio: 16 / 10;
+            height: 100%;
+            max-height: none;
+            object-fit: cover;
+        }
+
+        .mission-facts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 2px 0 4px;
+        }
+
+        .fact-pill {
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 999px;
+            padding: 6px 10px;
+            color: var(--text-sub);
+            background: rgba(255, 255, 255, 0.08);
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+
         .mission-details {
             display: grid;
             gap: 12px;
@@ -240,6 +287,10 @@
 
             .site-nav a {
                 font-size: 0.82rem;
+            }
+
+            .mission-visual-grid {
+                grid-template-columns: 1fr;
             }
         }
         body::before {
@@ -312,6 +363,29 @@
         <h1 data-i18n="job.title">Missions en alternance</h1>
         <p class="mission-intro" data-i18n="job.intro">Pendant mon alternance chez ATSI, je participe &agrave; des missions concr&egrave;tes autour du support aux utilisateurs, de la pr&eacute;paration de mat&eacute;riel, du d&eacute;ploiement, de la cybers&eacute;curit&eacute; et de l'administration syst&egrave;me et r&eacute;seau.</p>
         <div class="activity-grid">
+            <section class="activity-card featured-mission">
+                <div class="mission-visual-grid">
+                    <figure class="mission-media">
+                        <img src="assets/mission-san-raid.svg" alt="Sch&eacute;ma d'une baie SAN en RAID avec disque d&eacute;fectueux et disque spare">
+                        <figcaption data-i18n="job.activity7Caption">Sch&eacute;ma de l'intervention : disque en d&eacute;faut, remplacement &agrave; chaud, reconstruction RAID et ajout d'un spare.</figcaption>
+                    </figure>
+                    <div class="mission-details">
+                        <h2 data-i18n="job.activity7Title">Maintenance baie SAN en RAID 6</h2>
+                        <div class="mission-facts" aria-label="Technologies utilis&eacute;es">
+                            <span class="fact-pill">Dell PowerVault ME4</span>
+                            <span class="fact-pill">RAID 6</span>
+                            <span class="fact-pill">Hyper-V</span>
+                            <span class="fact-pill">Hot-swap</span>
+                        </div>
+                        <p data-i18n="job.activity7Context"><strong>Contexte :</strong> le cluster Hyper-V s'appuie sur une baie SAN Dell PowerVault ME4 configur&eacute;e en RAID 6. Un disque a &eacute;t&eacute; signal&eacute; en d&eacute;faut, ce qui n&eacute;cessitait une intervention ma&icirc;tris&eacute;e pour maintenir la disponibilit&eacute; du stockage.</p>
+                        <p data-i18n="job.activity7Goal"><strong>Objectif :</strong> remplacer le disque d&eacute;fectueux sans interruption de service lorsque les conditions de remplacement &agrave; chaud &eacute;taient valid&eacute;es, puis suivre la reconstruction du groupe RAID.</p>
+                        <p data-i18n="job.activity7Method"><strong>Pr&eacute;paration :</strong> analyse de la documentation constructeur Dell, contr&ocirc;le de l'&eacute;tat du pool, identification pr&eacute;cise de l'emplacement du disque et v&eacute;rification du comportement attendu de reconstruction automatique.</p>
+                        <p data-i18n="job.activity7Work"><strong>R&eacute;alisation :</strong> remplacement du disque en respectant les pr&eacute;cautions constructeur, contr&ocirc;le dans l'interface d'administration, surveillance du rebuild et validation du retour &agrave; un &eacute;tat sain.</p>
+                        <p data-i18n="job.activity7Next"><strong>&Eacute;volution :</strong> ajout pr&eacute;vu d'un disque spare afin qu'en cas de nouvelle d&eacute;faillance, la baie puisse utiliser automatiquement le disque de secours et lancer la reconstruction plus rapidement.</p>
+                        <p data-i18n="job.activity7Result"><strong>R&eacute;sultat :</strong> l'intervention a &eacute;t&eacute; r&eacute;alis&eacute;e en continuit&eacute; de service, avec une meilleure anticipation de la tol&eacute;rance de panne du stockage.</p>
+                    </div>
+                </div>
+            </section>
             <section class="activity-card">
                 <h2 data-i18n="job.activity1Title">Pr&eacute;paration de tablettes</h2>
                 <div class="mission-details">
@@ -434,7 +508,15 @@
                 'job.activity6Work': '<strong>R&eacute;alisation :</strong> attribution des adresses IP, configuration des passerelles, du Wi-Fi, de la s&eacute;curit&eacute;, des DNS, de RADIUS et cr&eacute;ation des VLAN lorsque le site le n&eacute;cessite.',
                 'job.activity6Coordination': '<strong>Coordination :</strong> les routeurs &eacute;tant g&eacute;r&eacute;s par Orange, un ticket d&eacute;taill&eacute; est transmis avec le plan d&rsquo;adressage, les DNS, les r&egrave;gles de routage et les ports &agrave; ouvrir ou rediriger.',
                 'job.activity6Result': '<strong>R&eacute;sultat :</strong> les &eacute;quipements sont exp&eacute;di&eacute;s pr&ecirc;ts &agrave; &ecirc;tre raccord&eacute;s, puis ajout&eacute;s &agrave; la supervision pour recevoir des alertes en cas de panne ou d&rsquo;incident r&eacute;seau.',
-                'job.activity6Caption': 'Exemple d&rsquo;&eacute;quipements r&eacute;seau pr&eacute;par&eacute;s avant exp&eacute;dition sur site.'
+                'job.activity6Caption': 'Exemple d&rsquo;&eacute;quipements r&eacute;seau pr&eacute;par&eacute;s avant exp&eacute;dition sur site.',
+                'job.activity7Title': 'Maintenance baie SAN en RAID 6',
+                'job.activity7Context': '<strong>Contexte :</strong> le cluster Hyper-V s&rsquo;appuie sur une baie SAN Dell PowerVault ME4 configur&eacute;e en RAID 6. Un disque a &eacute;t&eacute; signal&eacute; en d&eacute;faut, ce qui n&eacute;cessitait une intervention ma&icirc;tris&eacute;e pour maintenir la disponibilit&eacute; du stockage.',
+                'job.activity7Goal': '<strong>Objectif :</strong> remplacer le disque d&eacute;fectueux sans interruption de service lorsque les conditions de remplacement &agrave; chaud &eacute;taient valid&eacute;es, puis suivre la reconstruction du groupe RAID.',
+                'job.activity7Method': '<strong>Pr&eacute;paration :</strong> analyse de la documentation constructeur Dell, contr&ocirc;le de l&rsquo;&eacute;tat du pool, identification pr&eacute;cise de l&rsquo;emplacement du disque et v&eacute;rification du comportement attendu de reconstruction automatique.',
+                'job.activity7Work': '<strong>R&eacute;alisation :</strong> remplacement du disque en respectant les pr&eacute;cautions constructeur, contr&ocirc;le dans l&rsquo;interface d&rsquo;administration, surveillance du rebuild et validation du retour &agrave; un &eacute;tat sain.',
+                'job.activity7Next': '<strong>&Eacute;volution :</strong> ajout pr&eacute;vu d&rsquo;un disque spare afin qu&rsquo;en cas de nouvelle d&eacute;faillance, la baie puisse utiliser automatiquement le disque de secours et lancer la reconstruction plus rapidement.',
+                'job.activity7Result': '<strong>R&eacute;sultat :</strong> l&rsquo;intervention a &eacute;t&eacute; r&eacute;alis&eacute;e en continuit&eacute; de service, avec une meilleure anticipation de la tol&eacute;rance de panne du stockage.',
+                'job.activity7Caption': 'Sch&eacute;ma de l&rsquo;intervention : disque en d&eacute;faut, remplacement &agrave; chaud, reconstruction RAID et ajout d&rsquo;un spare.'
             },
             en: {
                 title: 'Work-study missions | Mathis',
@@ -485,7 +567,15 @@
                 'job.activity6Work': '<strong>Work done:</strong> assign IP addresses, configure gateways, Wi-Fi, security, DNS, RADIUS and create VLANs when required by the site.',
                 'job.activity6Coordination': '<strong>Coordination:</strong> because routers are managed by Orange, a detailed ticket is sent with the addressing plan, DNS, routing rules and ports to open or redirect.',
                 'job.activity6Result': '<strong>Result:</strong> equipment is shipped ready to be connected, then added to monitoring to receive alerts in case of outage or network incident.',
-                'job.activity6Caption': 'Example of network equipment prepared before shipment to a site.'
+                'job.activity6Caption': 'Example of network equipment prepared before shipment to a site.',
+                'job.activity7Title': 'SAN array maintenance in RAID 6',
+                'job.activity7Context': '<strong>Context:</strong> the Hyper-V cluster relies on a Dell PowerVault ME4 SAN array configured in RAID 6. A disk was reported as faulty, requiring a controlled operation to maintain storage availability.',
+                'job.activity7Goal': '<strong>Goal:</strong> replace the faulty disk without service interruption once hot-swap conditions were validated, then monitor the RAID group rebuild.',
+                'job.activity7Method': '<strong>Preparation:</strong> reviewed Dell manufacturer documentation, checked pool health, identified the exact disk slot and verified the expected automatic rebuild behavior.',
+                'job.activity7Work': '<strong>Work done:</strong> replaced the disk following manufacturer precautions, checked the administration interface, monitored the rebuild and confirmed the return to a healthy state.',
+                'job.activity7Next': '<strong>Next step:</strong> add a spare disk so that, if another disk fails, the array can automatically use the spare and start rebuilding more quickly.',
+                'job.activity7Result': '<strong>Result:</strong> the operation was completed with service continuity and improved preparation for storage fault tolerance.',
+                'job.activity7Caption': 'Operation diagram: failed disk, hot-swap replacement, RAID rebuild and spare disk addition.'
             }
         };
 

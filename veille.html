@@ -173,6 +173,74 @@
             margin-bottom: 24px;
         }
 
+        .watch-hero {
+            display: grid;
+            grid-template-columns: minmax(280px, 1.05fr) minmax(260px, 0.95fr);
+            gap: clamp(20px, 4vw, 34px);
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .watch-hero .article-meta {
+            margin-bottom: 0;
+        }
+
+        .watch-visual {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .watch-visual img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+        }
+
+        .watch-visual figcaption {
+            padding: 10px 12px;
+            color: var(--text-sub);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .watch-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 0 0 24px;
+        }
+
+        .watch-point {
+            min-height: 138px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .watch-point::before {
+            content: "";
+            display: block;
+            width: 34px;
+            height: 4px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            background: linear-gradient(90deg, #fbbf24, #60a5fa);
+        }
+
+        .watch-point h2 {
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .watch-point p {
+            font-size: 0.94rem;
+            line-height: 1.55;
+        }
+
         .pill {
             border: 1px solid var(--border);
             border-radius: 999px;
@@ -235,6 +303,10 @@
 
             .site-nav a {
                 font-size: 0.78rem;
+            }
+
+            .watch-hero {
+                grid-template-columns: 1fr;
             }
         }
         body::before {
@@ -304,13 +376,36 @@
     <div class="moon-bottom"></div>
 
     <main class="container">
-        <h1 data-i18n="watch.title">Veille techno</h1>
-        <p class="intro" data-i18n="watch.intro">Article suivi : IT-Connect annonce que Microsoft Deployment Toolkit n'est plus disponible au t&eacute;l&eacute;chargement depuis janvier 2026. Cette information est importante pour les administrateurs syst&egrave;me, car MDT &eacute;tait encore utilis&eacute; pour automatiser le d&eacute;ploiement de Windows en entreprise, notamment pour pr&eacute;parer rapidement des postes standardis&eacute;s.</p>
-        <div class="article-meta">
-            <span class="pill" data-i18n="watch.source">Source : IT-Connect</span>
-            <span class="pill" data-i18n="watch.date">Date : janvier 2026</span>
-            <span class="pill" data-i18n="watch.topic">Sujet : d&eacute;ploiement Windows</span>
-        </div>
+        <section class="watch-hero">
+            <div>
+                <h1 data-i18n="watch.title">Veille techno</h1>
+                <p class="intro" data-i18n="watch.intro">Article suivi : IT-Connect annonce que Microsoft Deployment Toolkit n'est plus disponible au t&eacute;l&eacute;chargement depuis janvier 2026. Cette information est importante pour les administrateurs syst&egrave;me, car MDT &eacute;tait encore utilis&eacute; pour automatiser le d&eacute;ploiement de Windows en entreprise, notamment pour pr&eacute;parer rapidement des postes standardis&eacute;s.</p>
+                <div class="article-meta">
+                    <span class="pill" data-i18n="watch.source">Source : IT-Connect</span>
+                    <span class="pill" data-i18n="watch.date">Date : janvier 2026</span>
+                    <span class="pill" data-i18n="watch.topic">Sujet : d&eacute;ploiement Windows</span>
+                </div>
+            </div>
+            <figure class="watch-visual">
+                <img src="assets/watch-mdt-transition.svg" alt="Illustration d'une transition entre un d&eacute;ploiement historique et des outils modernes">
+                <figcaption data-i18n="watch.heroCaption">De la m&eacute;thode MDT historique vers des solutions de d&eacute;ploiement plus maintenues.</figcaption>
+            </figure>
+        </section>
+
+        <section class="watch-summary" aria-label="Synth&egrave;se de la veille">
+            <article class="watch-point">
+                <h2 data-i18n="watch.summary1Title">Signal faible</h2>
+                <p data-i18n="watch.summary1Text">Un outil encore pr&eacute;sent dans les habitudes d'administration devient moins accessible et moins maintenu.</p>
+            </article>
+            <article class="watch-point">
+                <h2 data-i18n="watch.summary2Title">Risque</h2>
+                <p data-i18n="watch.summary2Text">Une proc&eacute;dure de d&eacute;ploiement trop d&eacute;pendante de MDT peut devenir difficile &agrave; maintenir avec Windows 11.</p>
+            </article>
+            <article class="watch-point">
+                <h2 data-i18n="watch.summary3Title">Action</h2>
+                <p data-i18n="watch.summary3Text">Documenter l'existant, tester des alternatives et pr&eacute;voir une transition progressive.</p>
+            </article>
+        </section>
 
         <div class="info-grid">
             <section class="info-card">
@@ -360,6 +455,13 @@
                 'watch.source': 'Source : IT-Connect',
                 'watch.date': 'Date : janvier 2026',
                 'watch.topic': 'Sujet : d&eacute;ploiement Windows',
+                'watch.heroCaption': 'De la m&eacute;thode MDT historique vers des solutions de d&eacute;ploiement plus maintenues.',
+                'watch.summary1Title': 'Signal faible',
+                'watch.summary1Text': 'Un outil encore pr&eacute;sent dans les habitudes d&rsquo;administration devient moins accessible et moins maintenu.',
+                'watch.summary2Title': 'Risque',
+                'watch.summary2Text': 'Une proc&eacute;dure de d&eacute;ploiement trop d&eacute;pendante de MDT peut devenir difficile &agrave; maintenir avec Windows 11.',
+                'watch.summary3Title': 'Action',
+                'watch.summary3Text': 'Documenter l&rsquo;existant, tester des alternatives et pr&eacute;voir une transition progressive.',
                 'watch.contextTitle': 'Ce qui change',
                 'watch.contextText': 'Microsoft Deployment Toolkit, souvent appel&eacute; MDT, permettait de cr&eacute;er et d\'automatiser des images Windows. Selon l\'article, Microsoft a retir&eacute; les liens de t&eacute;l&eacute;chargement officiels, alors que l\'outil n\'avait d&eacute;j&agrave; plus vraiment &eacute;volu&eacute; depuis plusieurs ann&eacute;es.',
                 'watch.impactTitle': 'Impact pour les entreprises',
@@ -388,6 +490,13 @@
                 'watch.source': 'Source: IT-Connect',
                 'watch.date': 'Date: January 2026',
                 'watch.topic': 'Topic: Windows deployment',
+                'watch.heroCaption': 'From the historical MDT method toward better-maintained deployment solutions.',
+                'watch.summary1Title': 'Early signal',
+                'watch.summary1Text': 'A tool still present in administration habits is becoming less accessible and less maintained.',
+                'watch.summary2Title': 'Risk',
+                'watch.summary2Text': 'A deployment procedure that relies too heavily on MDT may become difficult to maintain with Windows 11.',
+                'watch.summary3Title': 'Action',
+                'watch.summary3Text': 'Document the existing process, test alternatives and plan a gradual transition.',
                 'watch.contextTitle': 'What changed',
                 'watch.contextText': 'Microsoft Deployment Toolkit, usually called MDT, was used to create and automate Windows images. According to the article, Microsoft removed the official download links, while the tool had already seen little evolution for several years.',
                 'watch.impactTitle': 'Business impact',
