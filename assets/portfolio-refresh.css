@@ -645,6 +645,8 @@ figcaption { padding-left: 4px; color: var(--muted); font-size: 12px; }
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   background-color: var(--paper);
   background-image:
     radial-gradient(ellipse at 91% 4%, rgba(216, 240, 218, .62), transparent 25%),
@@ -884,6 +886,20 @@ body {
   background-attachment: fixed;
 }
 
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: -10%;
+  background:
+    radial-gradient(ellipse at 18% 24%, rgba(166, 217, 187, .22), transparent 25%),
+    radial-gradient(ellipse at 78% 39%, rgba(215, 232, 177, .18), transparent 30%),
+    radial-gradient(ellipse at 65% 82%, rgba(244, 205, 186, .14), transparent 24%);
+  content: "";
+  pointer-events: none;
+  transform: translate3d(-1%, -.5%, 0);
+  animation: ambient-drift 28s ease-in-out infinite alternate;
+}
+
 .site-nav {
   border-bottom-color: rgba(205, 222, 215, .9);
   box-shadow: 0 5px 25px rgba(27, 62, 70, .045);
@@ -1032,13 +1048,24 @@ h1 .hero-name::after {
   border-top-color: rgba(205, 222, 215, .78);
 }
 
-#bts-sio { background: linear-gradient(180deg, #eef5f0, #f8faf7); }
-#a-propos { background: rgba(255, 255, 255, .84); }
-#entreprise { background: linear-gradient(180deg, #f5f4e9, #fbfaf5); }
-#mes-projets { background: linear-gradient(180deg, #edf4f6, #f8faf8); }
-#mes-certifs { background: rgba(255, 255, 255, .88); }
-#veille { background: linear-gradient(180deg, #eef5ee, #f8faf7); }
-#tcs { background: rgba(255, 255, 255, .88); }
+.section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 88% 16%, rgba(255, 255, 255, .56), transparent 33%);
+  content: "";
+  opacity: .8;
+  pointer-events: none;
+  animation: section-glow 22s ease-in-out infinite alternate;
+}
+
+#bts-sio { background: linear-gradient(180deg, rgba(238, 245, 240, .91), rgba(248, 250, 247, .82)); }
+#a-propos { background: rgba(255, 255, 255, .76); }
+#entreprise { background: linear-gradient(180deg, rgba(245, 244, 233, .91), rgba(251, 250, 245, .82)); }
+#mes-projets { background: linear-gradient(180deg, rgba(237, 244, 246, .92), rgba(248, 250, 248, .82)); }
+#mes-certifs { background: rgba(255, 255, 255, .78); }
+#veille { background: linear-gradient(180deg, rgba(238, 245, 238, .91), rgba(248, 250, 247, .82)); }
+#tcs { background: rgba(255, 255, 255, .78); }
 
 .section-head { margin-bottom: 42px; }
 .section-head::before {
@@ -1133,6 +1160,10 @@ h1 .hero-name::after {
   border-radius: 16px 76px 16px 16px;
   background: linear-gradient(120deg, #173f54, #1d5b68 72%, #236c70);
   box-shadow: 0 22px 48px rgba(23, 63, 84, .19);
+}
+
+#entreprise .mission-cards .mission-card:first-child {
+  background: linear-gradient(120deg, #173f54, #1d5b68 72%, #236c70);
 }
 
 .mission-cards .mission-card:first-child::before {
@@ -1311,6 +1342,16 @@ h1 .hero-name::after {
   50% { opacity: 1; transform: translateY(-50%) scale(1.03); }
 }
 
+@keyframes ambient-drift {
+  from { transform: translate3d(-1%, -.5%, 0) scale(1); }
+  to { transform: translate3d(1.2%, 1%, 0) scale(1.035); }
+}
+
+@keyframes section-glow {
+  from { opacity: .52; background-position: 0 0; }
+  to { opacity: .92; background-position: 8% 12%; }
+}
+
 @media (max-width: 1000px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(310px, .92fr); gap: 30px; }
   .hero-aside { min-height: 460px; border-radius: 18px 120px 18px 18px; }
@@ -1368,6 +1409,8 @@ h1 .hero-name::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .section::before { animation: none; }
   .mission-cards .mission-card:first-child::after { animation: none; }
   .mission-cards .mission-card:not(:first-child):hover { transform: none; }
   .hero-aside, .card, .company-gallery img, .button, .button::after { transition: none; }
