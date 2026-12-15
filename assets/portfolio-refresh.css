@@ -1415,3 +1415,8 @@ h1 .hero-name::after {
   .mission-cards .mission-card:not(:first-child):hover { transform: none; }
   .hero-aside, .card, .company-gallery img, .button, .button::after { transition: none; }
 }
+
+/* Align section links just below the sticky navigation. */
+html { scroll-padding-top: 92px; }
+.section { scroll-margin-top: 0; }
+@media (max-width: 600px) { html { scroll-padding-top: 96px; } }
